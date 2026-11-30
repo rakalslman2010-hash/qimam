@@ -59,9 +59,9 @@ var D=[["الحضور",5],["التسميع",20],["المراجعة",15],["الم
 var CFG={items:D.map(function(t,i){return{id:"i"+(i+1),n:t[0],w:t[1]}}),ni:8},HL=[],SC={},TM={};
 var fs,au,user=null,isAdm=false,T=1,M="",SEL="",delId=null,TOK=null,ready=false,unsubs=[];
 var d0=new Date();M=d0.getFullYear()+"-"+String(d0.getMonth()+1).padStart(2,"0");
-var mt=/^#t-([a-z0-9]+)$/.exec(location.hash||"");if(mt)TOK=mt[1];try{if(mt)localStorage.setItem("qk",TOK);else if(localStorage.getItem("qk"))TOK=localStorage.getItem("qk")}catch(e){}
-var LV='<p class="mu np"><a href="#" onclick="leave();return false">دخول المشرف</a></p>';
-function leave(){try{localStorage.removeItem("qk")}catch(e){}history.replaceState(null,"",location.pathname+location.search);location.reload()}
+var mt=/^#t-([a-z0-9]+)$/.exec(location.hash||"");if(location.hash=="#admin"){try{localStorage.removeItem("qk")}catch(e){}history.replaceState(null,"",location.pathname+location.search)}
+if(mt)TOK=mt[1];try{if(mt)localStorage.setItem("qk",TOK);else if(localStorage.getItem("qk"))TOK=localStorage.getItem("qk")}catch(e){}
+var LV='';
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function mname(m){var p=m.split("-");return new Date(+p[0],+p[1]-1,1).toLocaleDateString("ar-SA-u-ca-gregory",{month:"long",year:"numeric"})}
 function clone(o){return JSON.parse(JSON.stringify(o))}
