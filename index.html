@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قمم الحلقات</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f4a37">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="قمم الحلقات">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f4ee;--card:#fff;--tx:#1d2a24;--mu:#6b7a72;--pr:#1f6b4f;--pt:#fff;--bd:#dcd8cb;--hl:#e8f2ec;--er:#c0392b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a17;--card:#1d2621;--tx:#e8eee9;--mu:#93a39a;--pr:#3fa57c;--pt:#0d1511;--bd:#33413a;--hl:#24352c;--er:#ff7b6b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+.w{max-width:980px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:4px 0 12px;color:var(--pr)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1}
+button,input,select{font:inherit;color:var(--tx)}
+button{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;cursor:pointer}
+button.on,button.p{background:var(--pr);color:var(--pt);border-color:var(--pr)}
+button.d{color:var(--er)}
+input,select{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 8px;width:100%}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.row>*{flex:1;min-width:110px}.row>.f{flex:0 0 auto;min-width:0}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--bd);padding:6px;text-align:center;white-space:nowrap}
+th{background:var(--hl)}
+td input{min-width:80px;text-align:center;padding:5px}
+.mu{color:var(--mu);font-size:.85rem}.er{color:var(--er)}
+tr.t1 td{font-weight:700;background:var(--hl)}
+a.wa{display:inline-block;background:#25d366;color:#fff;border-radius:10px;padding:8px 12px;text-decoration:none;flex:0 0 auto;min-width:0}
+.pt{display:none}
+@media print{body{background:#fff;color:#000}.np{display:none!important}.pt{display:block;text-align:center}.c{border:0;padding:0}th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}:root{padding:0}}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<div class="w">
+<h1 class="np">⛰️ قمم الحلقات</h1>
+<div class="tabs np" id="tb" style="display:none">
+<button id="t0" onclick="tab(0)">الحلقات والبنود</button>
+<button id="t1" onclick="tab(1)">إدخال الدرجات</button>
+<button id="t2" onclick="tab(2)">الترتيب</button>
+</div>
+<div id="v"><p class="mu">جارٍ التحميل…</p></div>
+</div>
+<script>
+/* ===== الصق هنا إعدادات Firebase (firebaseConfig) ===== */
+var FIREBASE_CONFIG={apiKey:"AIzaSyBZtC-nugoqWPbZqiV1UpYAScuMDF4iRBU",authDomain:"gmam-93aec.firebaseapp.com",projectId:"gmam-93aec",storageBucket:"gmam-93aec.firebasestorage.app",messagingSenderId:"518119061144",appId:"1:518119061144:web:3f10f56b33b8c8cfcc02ed"};
+/* ====================================================== */
+var D=[["الحضور",5],["التسميع",20],["المراجعة",15],["المشاركات في الأنشطة",15],["المشاركة في مسابقات داخلية (السلمان)",10],["ميزان إتقان",10],["اختبار المستوى",25]];
+var CFG={items:D.map(function(t,i){return{id:"i"+(i+1),n:t[0],w:t[1]}}),ni:8},HL=[],SC={},TM={};
+var fs,au,user=null,isAdm=false,T=1,M="",SEL="",delId=null,TOK=null,ready=false,unsubs=[];
+var d0=new Date();M=d0.getFullYear()+"-"+String(d0.getMonth()+1).padStart(2,"0");
+var mt=/^#t-([a-z0-9]+)$/.exec(location.hash||"");if(mt)TOK=mt[1];try{if(mt)localStorage.setItem("qk",TOK);else if(localStorage.getItem("qk"))TOK=localStorage.getItem("qk")}catch(e){}
+var LV='<p class="mu np"><a href="#" onclick="leave();return false">دخول المشرف</a></p>';
+function leave(){try{localStorage.removeItem("qk")}catch(e){}history.replaceState(null,"",location.pathname+location.search);location.reload()}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function mname(m){var p=m.split("-");return new Date(+p[0],+p[1]-1,1).toLocaleDateString("ar-SA-u-ca-gregory",{month:"long",year:"numeric"})}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function H(id){return HL.filter(function(x){return x.id==id})[0]}
+function stat(t,e){var s=document.getElementById("st");if(s){s.textContent=t;s.className="mu"+(e?" er":"")}}
+function later(k,fn){clearTimeout(TM[k]);TM[k]=setTimeout(function(){TM[k]=null;fn()},500)}
+function err(e){stat("تعذّر الحفظ، تحقق من الاتصال",1);console.error(e)}
+function wsum(){return CFG.items.reduce(function(a,t){return a+(parseFloat(t.w)||0)},0)}
+function saveCfg(){fs.doc("config/main").set(clone(CFG)).then(function(){stat("تم الحفظ ✓")}).catch(err)}
+function tab(i){T=i;draw()}
+/* ---- بنود وحلقات (المشرف) ---- */
+function addItem(){CFG.items.push({id:"i"+CFG.ni++,n:"بند جديد",w:0});saveCfg();draw()}
+function upItem(id,k,v){CFG.items.forEach(function(t){if(t.id==id)t[k]=k=="w"?(parseFloat(v)||0):v});saveCfg();draw()}
+function delItem(id){CFG.items=CFG.items.filter(function(t){return t.id!=id});saveCfg();draw()}
+function tok(){var a=new Uint8Array(12),s="";crypto.getRandomValues(a);for(var i=0;i<12;i++)s+=(a[i]%36).toString(36);return s}
+function addH(){var n=document.getElementById("hn").value.trim(),c=parseInt(document.getElementById("hc").value);
+ if(!n||!(c>0))return alert("اكتب اسم الحلقة وعدد الطلاب");
+ fs.doc("halaqat/"+tok()).set({name:n,teacher:document.getElementById("ht").value.trim(),n:c,c:Date.now()}).catch(err)}
+function upH(id,k,v){var o={};o[k]=k=="n"?Math.max(1,parseInt(v)||1):v;fs.doc("halaqat/"+id).update(o).catch(err)}
+function delH(id){if(delId!=id){delId=id;draw();return}delId=null;fs.doc("halaqat/"+id).delete().catch(err)}
+function link(h){return location.href.split("#")[0]+"#t-"+h.id}
+function cp(id,b){var i=document.getElementById("lk"+id);i.select();try{navigator.clipboard.writeText(i.value).then(function(){b.textContent="تم النسخ ✓"},function(){b.textContent="حدّد النص وانسخه"})}catch(e){b.textContent="حدّد النص وانسخه"}}
+function cfgView(){
+ var it=CFG.items.map(function(t){return '<div class="row"><input value="'+esc(t.n)+'" onchange="upItem(\''+t.id+'\',\'n\',this.value)"><input type="number" step="any" class="f" style="width:80px" value="'+t.w+'" onchange="upItem(\''+t.id+'\',\'w\',this.value)"><button class="d f" onclick="delItem(\''+t.id+'\')">حذف</button></div>'}).join("");
+ var w=wsum(),hs=HL.map(function(x){var m=encodeURIComponent("رابط تقييم حلقة "+x.name+":\n"+link(x));
+  return '<div class="c"><div class="row" style="margin-top:0"><input value="'+esc(x.name)+'" onchange="upH(\''+x.id+'\',\'name\',this.value)" placeholder="الحلقة"><input value="'+esc(x.teacher)+'" onchange="upH(\''+x.id+'\',\'teacher\',this.value)" placeholder="المعلم"><input type="number" min="1" class="f" style="width:80px" value="'+x.n+'" onchange="upH(\''+x.id+'\',\'n\',this.value)"><button class="d f" onclick="delH(\''+x.id+'\')">'+(delId==x.id?"تأكيد الحذف؟":"حذف")+'</button></div><div class="row"><input id="lk'+x.id+'" readonly value="'+esc(link(x))+'" onclick="this.select()" dir="ltr"><button class="f" onclick="cp(\''+x.id+'\',this)">نسخ الرابط</button><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text='+m+'">واتساب</a></div></div>'}).join("");
+ return '<div class="c"><b>البنود ونسبها</b>'+it+'<div class="row"><button class="f" onclick="addItem()">+ بند</button><span class="'+(w==100?"mu":"er")+'">مجموع النسب: '+w+(w==100?"":" (يُفضّل أن يكون 100)")+'</span></div></div>'+
+ '<div class="c"><b>إضافة حلقة</b><div class="row"><input id="hn" placeholder="اسم الحلقة"><input id="ht" placeholder="المعلم (اختياري)"><input id="hc" type="number" min="1" placeholder="عدد الطلاب"><button class="p f" onclick="addH()">إضافة</button></div></div>'+(hs||'<p class="mu">لا توجد حلقات بعد.</p>')+'<p class="mu">لكل حلقة رابط خاص يُرسل للمعلم، ولا يحتاج المعلم لأي حساب.</p><div class="c"><b>تغيير رمز المشرف</b><div class="row"><input id="nc" placeholder="الرمز الجديد" dir="ltr" autocomplete="off"><button class="f" onclick="setCode()">تغيير</button></div><p id="cm" class="mu">حروف إنجليزية وأرقام فقط. الأجهزة المسجّلة حالياً تبقى مفتوحة.</p></div><button onclick="au.signOut()">تسجيل الخروج</button>'
+}
+/* ---- إدخال الدرجات ---- */
+function key(hid){return hid+"_"+M}
+function tv(hid,id){var s=SC[key(hid)];return s&&s.t&&s.t[id]!=null?s.t[id]:""}
+function setT(hid,id,v){var k=key(hid);SC[k]=SC[k]||{t:{},tk:hid,m:M};SC[k].t=SC[k].t||{};if(v==="")delete SC[k].t[id];else SC[k].t[id]=parseFloat(v);var e=document.getElementById("a"+id),h=H(hid);if(e&&h)e.textContent=((parseFloat(v)||0)/h.n).toFixed(2);stat("جارٍ الحفظ…");later(k,function(){fs.doc("scores/"+k).set(clone(SC[k])).then(function(){stat("تم الحفظ ✓")}).catch(err)})}
+function setM(v){M=v||M;if(TOK)loadTeacher();else draw()}
+function entry(){
+ if(!HL.length)return '<p class="mu">أضف حلقة أولاً.</p>';
+ if(!H(SEL))SEL=HL[0].id;
+ var h=H(SEL),rows=CFG.items.map(function(t){var v=tv(h.id,t.id);return '<tr><td style="text-align:right;white-space:normal">'+esc(t.n)+' <span class="mu">('+esc(t.w)+')</span></td><td><input type="number" inputmode="decimal" step="any" value="'+v+'" oninput="setT(\''+h.id+'\',\''+t.id+'\',this.value)"></td><td id="a'+t.id+'">'+((parseFloat(v)||0)/h.n).toFixed(2)+'</td></tr>'}).join("");
+ var sel=TOK?'<b>حلقة '+esc(h.name)+(h.teacher?" — "+esc(h.teacher):"")+'</b>':'<select onchange="SEL=this.value;draw()">'+HL.map(function(x){return '<option value="'+x.id+'"'+(x.id==SEL?" selected":"")+'>'+esc(x.name)+'</option>'}).join("")+'</select>';
+ return '<div class="c"><div class="row" style="margin-top:0">'+sel+'<input type="month" value="'+M+'" onchange="setM(this.value)"></div><p class="mu">عدد الطلاب: '+h.n+' — اكتب مجموع درجات جميع الطلاب في كل بند، والبرنامج يحسب المتوسط.</p></div><div class="c sc" id="grid"><table><tr><th>البند</th><th>مجموع درجات الحلقة</th><th>متوسط الطالب</th></tr>'+rows+'</table></div><p id="st" class="mu">تُحفظ تلقائياً. البند الفارغ يُحسب صفراً.</p>'
+}
+/* ---- الترتيب ---- */
+function sums(h){var t={},s=SC[key(h.id)];CFG.items.forEach(function(it){t[it.id]=parseFloat(s&&s.t&&s.t[it.id])||0});return t}
+function rank(){
+ var av=HL.map(function(h){var s=sums(h),o={};CFG.items.forEach(function(t){o[t.id]=s[t.id]/h.n});return o});
+ var mx={};CFG.items.forEach(function(t){mx[t.id]=Math.max.apply(null,av.map(function(a){return a[t.id]}))});
+ return HL.map(function(h,k){var p=CFG.items.map(function(t){return mx[t.id]>0?av[k][t.id]/mx[t.id]*(parseFloat(t.w)||0):0});return{h:h,p:p,t:p.reduce(function(a,b){return a+b},0)}}).sort(function(a,b){return b.t-a.t})
+}
+function rankView(){
+ var hd='<div class="c np"><div class="row" style="margin-top:0"><input type="month" value="'+M+'" onchange="setM(this.value)"><button class="p" onclick="window.print()">🖨️ طباعة</button></div></div>';
+ if(!HL.length)return hd+'<p class="mu">لا توجد حلقات.</p>';
+ var r=rank(),W=wsum(),th=CFG.items.map(function(t){return '<th>'+esc(t.n)+'<br>('+esc(t.w)+')</th>'}).join("");
+ var rows=r.map(function(x,i){return '<tr class="'+(i==0?"t1":"")+'"><td>'+(i+1)+'</td><td>'+esc(x.h.name)+'</td><td>'+esc(x.h.teacher)+'</td>'+x.p.map(function(v){return '<td>'+v.toFixed(2)+'</td>'}).join("")+'<td><b>'+x.t.toFixed(2)+'</b></td></tr>'}).join("");
+ return hd+'<div class="c"><div class="pt"><h2>قمم الحلقات — نتيجة مسابقة الحلقة الأفضل</h2><h3>'+mname(M)+'</h3></div><h3 class="np">ترتيب شهر '+mname(M)+'</h3><div class="sc"><table><tr><th>المركز</th><th>الحلقة</th><th>المعلم</th>'+th+'<th>المجموع من '+W+'</th></tr>'+rows+'</table></div><p class="mu">درجة كل بند = (متوسط الطالب في الحلقة ÷ أعلى متوسط بين الحلقات) × وزن البند.</p></div>'
+}
+/* ---- العرض والمزامنة ---- */
+function draw(){
+ var v=document.getElementById("v"),tb=document.getElementById("tb");
+ if(!ready){v.innerHTML='<p class="mu">جارٍ التحميل…</p>';return}
+ if(TOK){tb.style.display="none";var h=H(TOK);
+  if(!h){v.innerHTML='<div class="c er">الرابط غير صحيح أو أُلغيت الحلقة. اطلب رابطاً جديداً من المشرف.</div>'+LV;return}
+  SEL=h.id;v.innerHTML=entry()+LV;return}
+ if(!isAdm){tb.style.display="none";v.innerHTML='<div class="c"><b>دخول المشرف</b><div class="row"><input id="cd" type="password" placeholder="رمز المشرف" dir="ltr" autocomplete="off"><button class="p f" onclick="login()">دخول</button></div><p id="le" class="er"></p></div>';return}
+ tb.style.display="flex";[0,1,2].forEach(function(k){document.getElementById("t"+k).className=k==T?"on":""});
+ v.innerHTML=[cfgView,entry,rankView][T]()
+}
+function setCode(){var n=document.getElementById("nc").value.trim(),m=document.getElementById("cm");
+ if(!/^[A-Za-z0-9]{4,}$/.test(n)){m.textContent="الرمز: حروف إنجليزية أو أرقام فقط، 4 خانات على الأقل";m.className="mu er";return}
+ fs.collection("adm").get().then(function(q){return fs.doc("adm/"+n).set({x:1}).then(function(){return Promise.all(q.docs.filter(function(d){return d.id!=n}).map(function(d){return d.ref.delete()}))})})
+ .then(function(){m.textContent="تم تغيير الرمز ✓ استخدم الرمز الجديد عند الدخول من أي جهاز آخر";m.className="mu"}).catch(function(){m.textContent="تعذّر التغيير، تحقق من القواعد";m.className="mu er"})}
+function msg(t){var e=document.getElementById("le");if(e)e.textContent=t}
+function login(){var c=document.getElementById("cd").value.trim();if(!c)return;msg("جارٍ التحقق…");
+ (au.currentUser?Promise.resolve(au.currentUser):au.signInAnonymously().then(function(r){return r.user}))
+ .then(function(u){return fs.doc("admins/"+u.uid).set({code:c}).then(function(){afterAuth(u)})})
+ .catch(function(){msg("الرمز غير صحيح")})}
+function afterAuth(u){user=u;unsubs.forEach(function(f){f()});unsubs=[];
+ if(!u){isAdm=false;ready=true;HL=[];SC={};draw();return}
+ fs.doc("admins/"+u.uid).get().then(function(x){isAdm=x.exists;if(isAdm){ready=false;startAdmin()}else{ready=true;draw()}}).catch(function(){isAdm=false;ready=true;draw()})}
+function busy(){var a=document.activeElement;return a&&a.tagName=="INPUT"&&a.closest&&a.closest("#grid")}
+function snap(){if(!busy())draw()}
+function loadTeacher(){
+ ready=false;draw();
+ Promise.all([fs.doc("config/main").get(),fs.doc("halaqat/"+TOK).get(),fs.doc("scores/"+key(TOK)).get()]).then(function(r){
+  if(r[0].exists)CFG=r[0].data();
+  HL=r[1].exists?[Object.assign({id:TOK},r[1].data())]:[];
+  if(r[2].exists&&!TM[key(TOK)])SC[key(TOK)]=r[2].data();
+  ready=true;draw()}).catch(function(e){ready=true;document.getElementById("v").innerHTML='<div class="c er">تعذّر تحميل البيانات، تحقق من الاتصال.</div>'})
+}
+function startAdmin(){
+ unsubs.push(fs.doc("config/main").onSnapshot(function(s){if(s.exists)CFG=s.data();ready=true;snap()},function(e){console.error(e)}));
+ unsubs.push(fs.collection("halaqat").onSnapshot(function(q){HL=q.docs.map(function(d){return Object.assign({id:d.id},d.data())}).sort(function(a,b){return(a.c||0)-(b.c||0)});ready=true;snap()},function(e){console.error(e)}));
+ unsubs.push(fs.collection("scores").onSnapshot(function(q){var n={};q.docs.forEach(function(d){n[d.id]=d.data()});Object.keys(SC).forEach(function(k){if(TM[k])n[k]=SC[k]});SC=n;snap()},function(e){console.error(e)}))
+}
+if(!FIREBASE_CONFIG.projectId){document.getElementById("v").innerHTML='<div class="c er">لم تُضف إعدادات Firebase بعد. راجع خطوات الإعداد.</div>'}
+else{
+ firebase.initializeApp(FIREBASE_CONFIG);fs=firebase.firestore();au=firebase.auth();
+ if(TOK)loadTeacher();
+ else au.onAuthStateChanged(afterAuth)
+}
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+</script>
+</body>
+</html>
