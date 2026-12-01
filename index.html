@@ -48,6 +48,7 @@ a.wa{display:inline-block;background:#25d366;color:#fff;border-radius:10px;paddi
 <button id="t0" onclick="tab(0)">الحلقات والبنود</button>
 <button id="t1" onclick="tab(1)">إدخال الدرجات</button>
 <button id="t2" onclick="tab(2)">الترتيب</button>
+<button id="t3" onclick="tab(3)" style="display:none">الإدارة</button>
 </div>
 <div id="v"><p class="mu">جارٍ التحميل…</p></div>
 </div>
@@ -57,7 +58,7 @@ var FIREBASE_CONFIG={apiKey:"AIzaSyBZtC-nugoqWPbZqiV1UpYAScuMDF4iRBU",authDomain
 /* ====================================================== */
 var D=[["الحضور",5],["التسميع",20],["المراجعة",15],["المشاركات في الأنشطة",15],["المشاركة في مسابقات داخلية (السلمان)",10],["ميزان إتقان",10],["اختبار المستوى",25]];
 var CFG={items:D.map(function(t,i){return{id:"i"+(i+1),n:t[0],w:t[1]}}),ni:8},HL=[],SC={},TM={};
-var fs,au,user=null,isAdm=false,T=1,M="",SEL="",delId=null,TOK=null,ready=false,unsubs=[];
+var fs,au,user=null,isAdm=false,OWN=false,T=1,M="",SEL="",delId=null,TOK=null,ready=false,unsubs=[];
 var d0=new Date();M=d0.getFullYear()+"-"+String(d0.getMonth()+1).padStart(2,"0");
 var mt=/^#t-([a-z0-9]+)$/.exec(location.hash||"");if(location.hash=="#admin"){try{localStorage.removeItem("qk")}catch(e){}history.replaceState(null,"",location.pathname+location.search)}
 if(mt)TOK=mt[1];try{if(mt)localStorage.setItem("qk",TOK);else if(localStorage.getItem("qk"))TOK=localStorage.getItem("qk")}catch(e){}
@@ -111,12 +112,78 @@ function rank(){
  return HL.map(function(h,k){var p=CFG.items.map(function(t){return mx[t.id]>0?av[k][t.id]/mx[t.id]*(parseFloat(t.w)||0):0});return{h:h,p:p,t:p.reduce(function(a,b){return a+b},0)}}).sort(function(a,b){return b.t-a.t})
 }
 function rankView(){
- var hd='<div class="c np"><div class="row" style="margin-top:0"><input type="month" value="'+M+'" onchange="setM(this.value)"><button class="p" onclick="window.print()">🖨️ طباعة</button></div></div>';
+ var hd='<div class="c np"><div class="row" style="margin-top:0"><input type="month" value="'+M+'" onchange="setM(this.value)"><button class="p" onclick="doPrint()">🖨️ طباعة</button><button onclick="shareImg()">📷 حفظ كصورة</button></div></div>';
  if(!HL.length)return hd+'<p class="mu">لا توجد حلقات.</p>';
  var r=rank(),W=wsum(),th=CFG.items.map(function(t){return '<th>'+esc(t.n)+'<br>('+esc(t.w)+')</th>'}).join("");
  var rows=r.map(function(x,i){return '<tr class="'+(i==0?"t1":"")+'"><td>'+(i+1)+'</td><td>'+esc(x.h.name)+'</td><td>'+esc(x.h.teacher)+'</td>'+x.p.map(function(v){return '<td>'+v.toFixed(2)+'</td>'}).join("")+'<td><b>'+x.t.toFixed(2)+'</b></td></tr>'}).join("");
  return hd+'<div class="c"><div class="pt"><h2>قمم الحلقات — نتيجة مسابقة الحلقة الأفضل</h2><h3>'+mname(M)+'</h3></div><h3 class="np">ترتيب شهر '+mname(M)+'</h3><div class="sc"><table><tr><th>المركز</th><th>الحلقة</th><th>المعلم</th>'+th+'<th>المجموع من '+W+'</th></tr>'+rows+'</table></div><p class="mu">درجة كل بند = (متوسط الطالب في الحلقة ÷ أعلى متوسط بين الحلقات) × وزن البند.</p></div>'
 }
+function isStd(){return navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)}
+function doPrint(){if(isStd()){shareImg();return}try{window.print()}catch(e){shareImg()}}
+function showImg(u){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;overflow:auto;padding:12px;text-align:center";o.innerHTML='<button class="p" onclick="this.parentNode.remove()">إغلاق</button><p style="color:#ddd;font-size:.9rem">اضغط مطولاً على الصورة ثم احفظها أو اطبعها</p><img src="'+u+'" style="max-width:100%;background:#fff">';document.body.appendChild(o)}
+function shareImg(){
+ if(!HL.length)return;
+ var r=rank(),it=CFG.items,W=wsum(),F="Tahoma,system-ui,Arial,sans-serif";
+ var cw=[80,230,190].concat(it.map(function(){return 150})).concat([150]);
+ var hdr=["المركز","الحلقة","المعلم"].concat(it.map(function(t){return t.n+" ("+t.w+")"})).concat(["المجموع من "+W]);
+ var G=30,tw=cw.reduce(function(a,b){return a+b},0),cvW=tw+G*2,rowH=64,hH=150,top=150,cvH=top+hH+r.length*rowH+G;
+ var c=document.createElement("canvas");c.width=cvW;c.height=cvH;var x=c.getContext("2d");
+ x.fillStyle="#fff";x.fillRect(0,0,cvW,cvH);x.direction="rtl";x.textAlign="center";x.textBaseline="middle";
+ x.fillStyle="#14503a";x.font="bold 40px "+F;x.fillText("قمم الحلقات — نتيجة مسابقة الحلقة الأفضل",cvW/2,52);
+ x.fillStyle="#555";x.font="28px "+F;x.fillText(mname(M),cvW/2,104);
+ function colX(i){var xr=cvW-G;for(var k=0;k<i;k++)xr-=cw[k];return xr-cw[i]/2}
+ function wrap(t,cx,cy,w,lh,font){x.font=font;var ws=String(t).split(" "),ln=[],cur="";ws.forEach(function(wd){var tt=cur?cur+" "+wd:wd;if(cur&&x.measureText(tt).width>w-14){ln.push(cur);cur=wd}else cur=tt});ln.push(cur);var y0=cy-(ln.length-1)*lh/2;ln.forEach(function(l,i){x.fillText(l,cx,y0+i*lh)})}
+ x.fillStyle="#1f6b4f";x.fillRect(G,top,tw,hH);
+ x.fillStyle="#fff";hdr.forEach(function(h,i){wrap(h,colX(i),top+hH/2,cw[i],28,"bold 22px "+F)});
+ r.forEach(function(row,k){var y=top+hH+k*rowH;x.fillStyle=k==0?"#fff3cf":(k%2?"#f4f6f4":"#fff");x.fillRect(G,y,tw,rowH);
+  var vals=[String(k+1),row.h.name,row.h.teacher||"-"].concat(row.p.map(function(v){return v.toFixed(2)})).concat([row.t.toFixed(2)]);
+  x.fillStyle="#1d2a24";vals.forEach(function(v,i){wrap(v,colX(i),y+rowH/2,cw[i],26,((i==0||i==vals.length-1)?"bold ":"")+"24px "+F)})});
+ x.strokeStyle="#c5cdc8";x.lineWidth=1;
+ for(var k=0;k<=r.length;k++){var yy=top+hH+k*rowH;x.beginPath();x.moveTo(G,yy);x.lineTo(G+tw,yy);x.stroke()}
+ var xx=cvW-G;for(var i=0;i<=cw.length;i++){x.beginPath();x.moveTo(xx,top);x.lineTo(xx,cvH-G);x.stroke();xx-=cw[i]||0}
+ c.toBlob(function(b){var f;try{f=new File([b],"qimam-"+M+".png",{type:"image/png"})}catch(e){}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:"قمم الحلقات"}).catch(function(){});
+  else showImg(URL.createObjectURL(b))},"image/png")
+}
+/* ---- الصفحة الإدارية (المالك) ---- */
+function crc32(u){var t=crc32.t;if(!t){t=crc32.t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=t[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function mkZip(files){var enc=new TextEncoder(),loc=[],cen=[],off=0,dt=new Date(),tm=(dt.getHours()<<11)|(dt.getMinutes()<<5)|(dt.getSeconds()>>1),dd=((dt.getFullYear()-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate();
+ files.forEach(function(f){var nm=enc.encode(f.n),cr=crc32(f.d),h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,tm,true);h.setUint16(12,dd,true);h.setUint32(14,cr,true);h.setUint32(18,f.d.length,true);h.setUint32(22,f.d.length,true);h.setUint16(26,nm.length,true);
+  loc.push(new Uint8Array(h.buffer),nm,f.d);
+  var c=new DataView(new ArrayBuffer(46));
+  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(12,tm,true);c.setUint16(14,dd,true);c.setUint32(16,cr,true);c.setUint32(20,f.d.length,true);c.setUint32(24,f.d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+  cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+f.d.length});
+ var cs=cen.reduce(function(a,b){return a+b.length},0),e=new DataView(new ArrayBuffer(22));
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob(loc.concat(cen,[new Uint8Array(e.buffer)]),{type:"application/zip"})}
+function saveBlob(b,name){var f;try{f=new File([b],name,{type:b.type})}catch(e){}
+ if(f&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:name}).catch(function(){});
+ var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+var README="قمم الحلقات — نسخة كاملة\n\nالمحتويات:\n- index.html وباقي الملفات: البرنامج نفسه (PWA).\n- data.json: كل البيانات المسجّلة (البنود والحلقات والدرجات). فيه روابط المعلمين فاحفظه في مكان خاص.\n\nالتشغيل على Vercel:\n1) ارفع محتويات هذا المجلد (بعد فك الضغط) إلى مستودع GitHub جديد.\n2) في vercel.com اختر Add New ← Project ← Import للمستودع، واترك الإعدادات كما هي (Framework: Other) ثم Deploy.\n3) البرنامج يقرأ نفس قاعدة Firebase فتظهر كل البيانات المسجّلة كما هي.\n4) إذا ظهر خطأ دخول، أضف نطاق الموقع في Firebase ← Authentication ← Settings ← Authorized domains.\nتصلح أيضاً أي استضافة ثابتة: Netlify Drop وGitHub Pages.\n\nالنقل إلى مشروع Firebase جديد:\n1) أنشئ المشروع وفعّل Firestore وDelete/Anonymous كما في الإعداد الأول، وانشر القواعد.\n2) استبدل FIREBASE_CONFIG داخل index.html بإعدادات المشروع الجديد، وأنشئ مستندي adm برمزي المشرف والإدارة.\n3) ادخل بالرمز الإداري ← تبويب الإدارة ← استيراد، واختر data.json.\n\nللتطوير: أرسل ملف ZIP هذا إلى Claude مع ما تريد تعديله.\n";
+function dlZip(){var m=document.getElementById("oz"),names=["index.html","sw.js","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"];
+ m.textContent="جارٍ تجهيز النسخة…";m.className="mu";
+ Promise.all([Promise.all(names.map(function(n){return fetch(n,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){return{n:n,d:new Uint8Array(b)}})})),fs.collection("scores").get(),fs.collection("halaqat").get()]).then(function(r){
+  var sc={};r[1].docs.forEach(function(d){sc[d.id]=d.data()});
+  var hl=r[2].docs.map(function(d){return Object.assign({id:d.id},d.data())});
+  var data={v:1,exported:new Date().toISOString(),config:CFG,halaqat:hl,scores:sc},enc=new TextEncoder();
+  var files=r[0].concat([{n:"data.json",d:enc.encode(JSON.stringify(data,null,1))},{n:"README.txt",d:enc.encode(README)}]);
+  saveBlob(mkZip(files),"qimam-halaqat-"+new Date().toISOString().slice(0,10)+".zip");
+  m.textContent="تم تجهيز الملف ✓ ("+hl.length+" حلقة، "+Object.keys(sc).length+" سجل درجات)"}).catch(function(){m.textContent="تعذّر تجهيز النسخة، تأكد من الاتصال";m.className="mu er"})}
+function imp(){var f=document.getElementById("imf").files[0],m=document.getElementById("oi");if(!f){m.textContent="اختر ملف data.json أولاً";return}
+ f.text().then(function(t){var d=JSON.parse(t);if(!d.config||!d.halaqat)throw 0;
+  var ops=[["config/main",d.config]];d.halaqat.forEach(function(h){var o=Object.assign({},h),id=o.id;delete o.id;ops.push(["halaqat/"+id,o])});
+  Object.keys(d.scores||{}).forEach(function(k){ops.push(["scores/"+k,d.scores[k]])});
+  var p=Promise.resolve();for(var i=0;i<ops.length;i+=400)(function(ch){p=p.then(function(){var b=fs.batch();ch.forEach(function(o){b.set(fs.doc(o[0]),o[1])});return b.commit()})})(ops.slice(i,i+400));
+  return p.then(function(){m.textContent="تم الاستيراد ✓ ("+ops.length+" سجلاً)";m.className="mu"})}).catch(function(){m.textContent="الملف غير صالح أو تعذّر الاستيراد";m.className="mu er"})}
+function isOwnDoc(d){var v=d.data()||{};return v.o==1||(d.id=="4455"&&!v.s)}
+function chgOwner(){var n=document.getElementById("oc").value.trim(),m=document.getElementById("ocm");
+ if(!/^[A-Za-z0-9]{4,}$/.test(n)){m.textContent="الرمز: حروف إنجليزية أو أرقام فقط، 4 خانات على الأقل";m.className="mu er";return}
+ fs.collection("adm").get().then(function(q){if(q.docs.some(function(d){return d.id==n&&!isOwnDoc(d)}))throw 0;
+  return fs.doc("adm/"+n).set({o:1}).then(function(){return Promise.all(q.docs.filter(function(d){return d.id!=n&&isOwnDoc(d)}).map(function(d){return d.ref.delete()}))})})
+ .then(function(){m.textContent="تم تغيير الرمز الإداري ✓ سيُسجَّل خروجك الآن، ادخل بالرمز الجديد";m.className="mu";setTimeout(function(){au.signOut()},2000)})
+ .catch(function(){m.textContent="تعذّر التغيير (الرمز مستخدم كرمز مشرف؟)";m.className="mu er"})}
+function ownView(){return '<div class="c"><b>الصفحة الإدارية</b><p class="mu">نسخة كاملة من البرنامج مع كل البيانات المسجّلة (ZIP). انشرها على Vercel أو أي استضافة فتعمل بنفس المعلومات، أو أرسلها لـ Claude لتطويرها.</p><button class="p" onclick="dlZip()">⬇️ تنزيل النسخة الكاملة (ZIP)</button><p id="oz" class="mu"></p></div><div class="c"><b>استيراد بيانات</b><p class="mu">اختر ملف data.json من نسخة محفوظة لاستعادة الحلقات والدرجات (يستبدل السجلات المطابقة).</p><div class="row"><input type="file" id="imf" accept=".json,application/json"><button class="f" onclick="imp()">استيراد</button></div><p id="oi" class="mu"></p></div><div class="c"><b>تغيير الرمز الإداري</b><div class="row"><input id="oc" placeholder="الرمز الإداري الجديد" dir="ltr" autocomplete="off"><button class="f" onclick="chgOwner()">تغيير</button></div><p id="ocm" class="mu">حروف إنجليزية وأرقام فقط. بعد التغيير تحتاج الدخول بالرمز الجديد، وتفقد الأجهزة الأخرى الصفحة الإدارية.</p></div><p class="mu">الحلقات: '+HL.length+' — سجلات الدرجات: '+Object.keys(SC).length+'</p>'}
 /* ---- العرض والمزامنة ---- */
 function draw(){
  var v=document.getElementById("v"),tb=document.getElementById("tb");
@@ -125,21 +192,21 @@ function draw(){
   if(!h){v.innerHTML='<div class="c er">الرابط غير صحيح أو أُلغيت الحلقة. اطلب رابطاً جديداً من المشرف.</div>'+LV;return}
   SEL=h.id;v.innerHTML=entry()+LV;return}
  if(!isAdm){tb.style.display="none";v.innerHTML='<div class="c"><b>دخول المشرف</b><div class="row"><input id="cd" type="password" placeholder="رمز المشرف" dir="ltr" autocomplete="off"><button class="p f" onclick="login()">دخول</button></div><p id="le" class="er"></p></div>';return}
- tb.style.display="flex";[0,1,2].forEach(function(k){document.getElementById("t"+k).className=k==T?"on":""});
- v.innerHTML=[cfgView,entry,rankView][T]()
+ if(T==3&&!OWN)T=1;tb.style.display="flex";document.getElementById("t3").style.display=OWN?"":"none";[0,1,2,3].forEach(function(k){document.getElementById("t"+k).className=k==T?"on":""});
+ v.innerHTML=[cfgView,entry,rankView,ownView][T]()
 }
 function setCode(){var n=document.getElementById("nc").value.trim(),m=document.getElementById("cm");
  if(!/^[A-Za-z0-9]{4,}$/.test(n)){m.textContent="الرمز: حروف إنجليزية أو أرقام فقط، 4 خانات على الأقل";m.className="mu er";return}
- fs.collection("adm").get().then(function(q){return fs.doc("adm/"+n).set({x:1}).then(function(){return Promise.all(q.docs.filter(function(d){return d.id!=n}).map(function(d){return d.ref.delete()}))})})
- .then(function(){m.textContent="تم تغيير الرمز ✓ استخدم الرمز الجديد عند الدخول من أي جهاز آخر";m.className="mu"}).catch(function(){m.textContent="تعذّر التغيير، تحقق من القواعد";m.className="mu er"})}
+ fs.collection("adm").get().then(function(q){if(q.docs.some(function(d){return d.id==n&&isOwnDoc(d)}))throw 0;return fs.doc("adm/"+n).set({s:1}).then(function(){return Promise.all(q.docs.filter(function(d){return d.id!=n&&!isOwnDoc(d)}).map(function(d){return d.ref.delete()}))})})
+ .then(function(){m.textContent="تم تغيير الرمز ✓ استخدم الرمز الجديد عند الدخول من أي جهاز آخر";m.className="mu"}).catch(function(){m.textContent="تعذّر التغيير (قد يكون الرمز محجوزاً)";m.className="mu er"})}
 function msg(t){var e=document.getElementById("le");if(e)e.textContent=t}
 function login(){var c=document.getElementById("cd").value.trim();if(!c)return;msg("جارٍ التحقق…");
  (au.currentUser?Promise.resolve(au.currentUser):au.signInAnonymously().then(function(r){return r.user}))
  .then(function(u){return fs.doc("admins/"+u.uid).set({code:c}).then(function(){afterAuth(u)})})
  .catch(function(){msg("الرمز غير صحيح")})}
 function afterAuth(u){user=u;unsubs.forEach(function(f){f()});unsubs=[];
- if(!u){isAdm=false;ready=true;HL=[];SC={};draw();return}
- fs.doc("admins/"+u.uid).get().then(function(x){isAdm=x.exists;if(isAdm){ready=false;startAdmin()}else{ready=true;draw()}}).catch(function(){isAdm=false;ready=true;draw()})}
+ if(!u){isAdm=false;OWN=false;ready=true;HL=[];SC={};draw();return}
+ fs.doc("admins/"+u.uid).get().then(function(x){isAdm=x.exists;if(!isAdm){ready=true;draw();return}var c=(x.data()||{}).code;return fs.doc("adm/"+c).get().then(function(a){OWN=a.exists&&isOwnDoc(a);ready=false;startAdmin()})}).catch(function(){isAdm=false;ready=true;draw()})}
 function busy(){var a=document.activeElement;return a&&a.tagName=="INPUT"&&a.closest&&a.closest("#grid")}
 function snap(){if(!busy())draw()}
 function loadTeacher(){
