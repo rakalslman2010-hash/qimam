@@ -319,10 +319,14 @@ function startAdmin(){
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&TOK&&ready)loadTeacher()});
 /* ---- إعداد Firebase والتشغيل ---- */
 var FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""};
+try{var _sv=JSON.parse(localStorage.getItem("qimam_fb")||"null");if(_sv&&_sv.apiKey&&!FIREBASE_CONFIG.apiKey)FIREBASE_CONFIG=_sv}catch(e){}
+function parseCfg(t){var o={};["apiKey","authDomain","projectId","storageBucket","messagingSenderId","appId"].forEach(function(k){var m=t.match(new RegExp("[\"']?"+k+"[\"']?\\s*:\\s*[\"']([^\"']+)[\"']"));if(m)o[k]=m[1]});return o}
+function saveCfg(){var o=parseCfg($("fbt").value);if(!o.apiKey||!o.projectId||!o.appId){$("fbe").textContent="الإعدادات ناقصة: تأكد من نسخ كل المتغير firebaseConfig كما هو من Firebase.";return}localStorage.setItem("qimam_fb",JSON.stringify(o));location.reload()}
+function resetCfg(){localStorage.removeItem("qimam_fb");location.reload()}
 function net(){var e=$("ol");if(e)e.style.display=navigator.onLine?"none":"block"}
 window.addEventListener("online",net);window.addEventListener("offline",net);net();
 (function(){
- if(!FIREBASE_CONFIG.apiKey||typeof firebase=="undefined"){ready=true;$("v").innerHTML='<div class="c emp"><div class="ic">⚙️</div><h3>إعدادات Firebase غير مضبوطة</h3><p class="mu">افتح index.html وضع إعدادات مشروعك في المتغير FIREBASE_CONFIG (Firebase ← Project settings ← Your apps ← Web).</p></div>';return}
+ if(!FIREBASE_CONFIG.apiKey||typeof firebase=="undefined"){ready=true;$("v").innerHTML='<div class="c emp"><div class="ic">⚙️</div><h3>إعدادات Firebase غير مضبوطة</h3><p class="mu">من Firebase ← Project settings ← Your apps ← Web انسخ المتغير firebaseConfig كاملاً والصقه هنا:</p><textarea id="fbt" dir="ltr" rows="8" placeholder="const firebaseConfig = { apiKey: ..., projectId: ..., appId: ... }" style="width:100%;margin:10px 0;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 10px;color:inherit;font:inherit"></textarea><div id="fbe" class="er"></div><button class="p f" onclick="saveCfg()">حفظ وتشغيل</button></div>';return}
  firebase.initializeApp(FIREBASE_CONFIG);fs=firebase.firestore();au=firebase.auth();
  au.onAuthStateChanged(function(u){
   if(TOK){if(!u){au.signInAnonymously().catch(function(e){console.error(e);ready=true;$("v").innerHTML='<div class="c er">تعذّر الاتصال بالخادم، تحقق من الإنترنت ثم حدّث الصفحة.</div>'});return}user=u;loadTeacher();return}
