@@ -86,6 +86,7 @@ a.wa{display:inline-block;background:#25d366;color:#fff;border-radius:12px;paddi
 </head>
 <body>
 <header class="hd np"><div><img src="icon-192.png" alt=""><div><h1>قمم الحلقات</h1><p id="sub">مسابقة الحلقة الأفضل</p></div></div></header>
+<div id="ol" class="np" style="display:none;background:var(--wn);color:#fff;text-align:center;padding:6px;font-size:.85rem">لا يوجد اتصال بالإنترنت — لن يُعتمد أي تقييم حتى يعود الاتصال</div>
 <main class="w">
 <div id="v"><div class="c emp"><p class="mu">جارٍ التحميل…</p></div></div>
 </main>
@@ -153,9 +154,13 @@ function sd(h,k){return SC[key(h,k)]||null}
 function isDone(h,k){var x=sd(h,k);return !!(x&&x.d)}
 function tv(h,k,id){var x=sd(h,k);return x&&x.t&&x.t[id]!=null?x.t[id]:""}
 function put(h,k){var kk=key(h,k);fs.doc("scores/"+kk).set(clone(SC[kk])).then(function(){stat("تم الحفظ ✓")}).catch(err)}
-function setT(h,k,id,v){var kk=key(h,k),o=SC[kk]=SC[kk]||{t:{},tk:h,m:k};o.t=o.t||{};if(v==="")delete o.t[id];else o.t[id]=parseFloat(v);
+function setT(h,k,id,v,el){var x0=H(h),t0=CFG.items.filter(function(i){return i.id==id})[0],mx=x0&&t0?x0.n*(parseFloat(t0.w)||0):0;
+ if(v!==""&&(isNaN(+v)||+v<0||+v>mx)){if(el)el.style.borderColor="var(--er)";stat("القيمة يجب أن تكون بين 0 و "+mx+" (عدد الطلاب × وزن البند)",1);return}if(el)el.style.borderColor="";
+ var kk=key(h,k),o=SC[kk]=SC[kk]||{t:{},tk:h,m:k};o.t=o.t||{};if(v==="")delete o.t[id];else o.t[id]=parseFloat(v);
  var e=$("a"+id),x=H(h);if(e&&x)e.textContent=((parseFloat(v)||0)/x.n).toFixed(2);stat("جارٍ الحفظ…");later(kk,function(){put(h,k)})}
-function mk(h,k){var kk=key(h,k);SC[kk]=SC[kk]||{t:{},tk:h,m:k};SC[kk].d=SC[kk].d?0:1;clearTimeout(TM[kk]);TM[kk]=null;put(h,k);draw()}
+function mk(h,k){var kk=key(h,k);SC[kk]=SC[kk]||{t:{},tk:h,m:k};var pv=SC[kk].d?1:0;if(!pv&&!confirm("اعتماد تقييم هذا الأسبوع؟ بعد الاعتماد يُحتسب في النتائج."))return;
+ SC[kk].d=pv?0:1;clearTimeout(TM[kk]);TM[kk]=null;stat("جارٍ الحفظ…");
+ fs.doc("scores/"+kk).set(clone(SC[kk])).then(function(){draw();stat("تم الحفظ ✓")}).catch(function(e){SC[kk].d=pv;draw();err(e)})}
 function late(h){var o=openW();return o.filter(function(w){return !isDone(h,w.k)&&o.some(function(x){return x.k>w.k})})}
 /* ---- المعلم ---- */
 function tView(h){var o=openW();
@@ -169,7 +174,7 @@ function tView(h){var o=openW();
   return '<button class="wc'+(w.k==WK?" on":"")+'" onclick="WK=\''+w.k+'\';draw()"><b>الأسبوع '+w.n+'</b><span>'+wl(w)+'</span><i class="ch '+(d?"ok":l?"er":"wn")+'">'+(d?"معتمد":l?"متأخر":"بانتظارك")+'</i></button>'}).join("");
  return al+'<div class="wcs">'+wc+'</div>'+entry(h,WK)+'<div class="row np"><button onclick="loadTeacher()">🔄 تحديث</button></div>'}
 function entry(h,k){var w=wby(k),dn=isDone(h.id,k);
- var rows=CFG.items.map(function(t){var v=tv(h.id,k,t.id);return '<tr><td class="nm">'+esc(t.n)+' <span class="mu">('+esc(t.w)+')</span></td><td><input type="number" inputmode="decimal" step="any" value="'+v+'" oninput="setT(\''+h.id+'\',\''+k+'\',\''+t.id+'\',this.value)"></td><td id="a'+t.id+'">'+((parseFloat(v)||0)/h.n).toFixed(2)+'</td></tr>'}).join("");
+ var rows=CFG.items.map(function(t){var v=tv(h.id,k,t.id);return '<tr><td class="nm">'+esc(t.n)+' <span class="mu">('+esc(t.w)+')</span></td><td><input type="number" inputmode="decimal" step="any" value="'+v+'" oninput="setT(\''+h.id+'\',\''+k+'\',\''+t.id+'\',this.value,this)"></td><td id="a'+t.id+'">'+((parseFloat(v)||0)/h.n).toFixed(2)+'</td></tr>'}).join("");
  return '<div class="c"><div class="eh"><div><b>حلقة '+esc(h.name)+'</b><div class="mu">'+esc(h.teacher||"")+'</div></div><span class="ch '+(dn?"ok":"wn")+'">'+(dn?"معتمد ✓":"غير معتمد")+'</span></div><p class="mu" style="margin:10px 0 0">الأسبوع '+w.n+' · '+wl(w)+' · عدد الطلاب '+h.n+'. اكتب مجموع درجات جميع الطلاب في كل بند، والمتوسط يُحسب تلقائياً.</p></div>'+
  '<div class="c sc" id="grid"><table><tr><th>البند</th><th>مجموع درجات الحلقة</th><th>متوسط الطالب</th></tr>'+rows+'</table></div><div class="row"><button class="p" onclick="mk(\''+h.id+'\',\''+k+'\')">'+(dn?"إلغاء الاعتماد":"اعتماد تقييم هذا الأسبوع")+'</button></div><p id="st" class="mu">تُحفظ تلقائياً. البند الفارغ يُحسب صفراً.</p>'}
 /* ---- المشرف: الأسابيع ---- */
@@ -183,7 +188,9 @@ function wkView(){var ws=weeks();
  var st='<div class="kp"><div><b>'+ws.length+'</b><span>أسبوع</span></div><div><b>'+on+'</b><span>مفتوح للتقييم</span></div><div><b>'+HL.length+'</b><span>حلقة</span></div></div>';
  var rows=ws.map(function(w){var dn=HL.filter(function(h){return isDone(h.id,w.k)}).length,o=isOpen(w.k);
   return '<tr class="'+(o?"op":"")+'"><td>'+w.n+'</td><td>'+wl(w)+'</td><td><label class="sw"><input type="checkbox" '+(o?"checked":"")+' onchange="tg(\''+w.k+'\')"><span></span></label></td><td>'+(o?'<span class="ch '+(dn==HL.length&&dn?"ok":"wn")+'">'+dn+' / '+HL.length+'</span>':"—")+'</td><td><button onclick="RS=\''+w.k+'\';tab(3)">النتيجة</button></td></tr>'}).join("");
- return top+st+'<div class="c sc"><table><tr><th>#</th><th>التاريخ</th><th>السماح بالتقييم</th><th>المعتمد</th><th></th></tr>'+rows+'</table></div><div class="row"><button onclick="opAll(1)">فتح كل الأسابيع</button><button onclick="opAll(0)">إغلاق الكل</button><button class="p" onclick="RS=\'all\';tab(3)">نتيجة المدة</button></div><p class="mu">السماح جماعي لكل الحلقات. إذا تُرك أسبوع مفتوح بلا تقييم وفُتح الذي بعده، يظهر للمعلم تنبيه «متأخر في التقييم» ويقيّم كل أسبوع على حدة.</p>'}
+ return top+st+'<div class="c sc"><table><tr><th>#</th><th>التاريخ</th><th>السماح بالتقييم</th><th>المعتمد</th><th></th></tr>'+rows+'</table></div><div class="row"><button onclick="opAll(1)">فتح كل الأسابيع</button><button onclick="opAll(0)">إغلاق الكل</button><button class="p" onclick="RS=\'all\';tab(3)">نتيجة المدة</button></div>'+follow()+'<p class="mu">السماح جماعي لكل الحلقات. إذا تُرك أسبوع مفتوح بلا تقييم وفُتح الذي بعده، يظهر للمعلم تنبيه «متأخر في التقييم» ويقيّم كل أسبوع على حدة.</p>'}
+function follow(){var o=openW();if(!o.length||!HL.length)return"";
+ return '<div class="c sc"><b>متابعة المعلمين</b><table><tr><th>الحلقة</th><th>المعلم</th><th>المعتمد</th><th>الحالة</th></tr>'+HL.map(function(h){var d=o.filter(function(w){return isDone(h.id,w.k)}).length,l=late(h.id).length;return '<tr><td class="nm">'+esc(h.name)+'</td><td>'+esc(h.teacher||"")+'</td><td>'+d+' / '+o.length+'</td><td><span class="ch '+(d==o.length?"ok":l?"er":"wn")+'">'+(d==o.length?"مكتمل":l?"متأخر "+l:"بانتظار")+'</span></td></tr>'}).join("")+'</table></div>'}
 function adminEntry(){if(!HL.length)return '<p class="mu">أضف حلقة أولاً.</p>';var ws=weeks();
  if(!ws.length)return '<div class="c emp"><div class="ic">🗓️</div><p class="mu">حدّد مدة التقويم من تبويب «الأسابيع» أولاً.</p></div>';
  if(!H(HS))HS=HL[0].id;if(!wby(WK))WK=ws[0].k;
@@ -193,10 +200,11 @@ function adminEntry(){if(!HL.length)return '<p class="mu">أضف حلقة أول
 /* ---- النتائج ---- */
 function RW(){return RS=="all"?openW():weeks().filter(function(w){return w.k==RS})}
 function PL(){var w=RW();if(RS=="all")return "المدة "+fd(pd(CFG.ps))+" – "+fd(pd(CFG.pe))+" ("+w.length+" أسابيع)";return w[0]?"الأسبوع "+w[0].n+" ("+wl(w[0])+")":""}
-function rank(){var ws=RW(),n=Math.max(ws.length,1);
- var av=HL.map(function(h){var o={};CFG.items.forEach(function(t){var q=0;ws.forEach(function(w){var d=sd(h.id,w.k);q+=parseFloat(d&&d.t&&d.t[t.id])||0});o[t.id]=q/h.n/n});return o});
- var mx={};CFG.items.forEach(function(t){mx[t.id]=Math.max.apply(null,av.map(function(a){return a[t.id]}))});
- return HL.map(function(h,k){var p=CFG.items.map(function(t){return mx[t.id]>0?av[k][t.id]/mx[t.id]*(parseFloat(t.w)||0):0});return{h:h,p:p,t:p.reduce(function(a,b){return a+b},0)}}).sort(function(a,b){return b.t-a.t})}
+function rank(){var ws=RW();
+ var av=HL.map(function(h){var a=ws.filter(function(w){return isDone(h.id,w.k)}),o={};
+  CFG.items.forEach(function(t){var q=0;a.forEach(function(w){q+=parseFloat(((sd(h.id,w.k).t)||{})[t.id])||0});o[t.id]=a.length?q/h.n/a.length:0});return{o:o,c:a.length}});
+ var mx={};CFG.items.forEach(function(t){mx[t.id]=Math.max.apply(null,av.filter(function(a){return a.c}).map(function(a){return a.o[t.id]}).concat([0]))});
+ return HL.map(function(h,k){var p=CFG.items.map(function(t){return mx[t.id]>0?av[k].o[t.id]/mx[t.id]*(parseFloat(t.w)||0):0});return{h:h,p:p,c:av[k].c,t:p.reduce(function(a,b){return a+b},0)}}).sort(function(a,b){return(b.c>0)-(a.c>0)||b.t-a.t})}
 function setRS(v){RS=v;draw()}
 function rankView(){var ws=weeks();
  if(!ws.length)return '<div class="c emp"><div class="ic">🏆</div><p class="mu">حدّد مدة التقويم من تبويب «الأسابيع» لتظهر النتائج.</p></div>';
@@ -204,16 +212,16 @@ function rankView(){var ws=weeks();
  var hd='<div class="c np"><div class="row" style="margin-top:0">'+sel+'</div><div class="row"><button class="p" onclick="doPrint()">🖨️ طباعة</button><button onclick="shareImg()">📷 حفظ كصورة</button></div></div>';
  if(!HL.length)return hd+'<p class="mu">لا توجد حلقات.</p>';
  if(!RW().length)return hd+'<div class="c emp"><div class="ic">🔒</div><p class="mu">لا توجد أسابيع مفتوحة ضمن المدة. افتح أسبوعاً من تبويب «الأسابيع».</p></div>';
- var r=rank(),W=wsum(),th=CFG.items.map(function(t){return '<th>'+esc(t.n)+'<br>('+esc(t.w)+')</th>'}).join("");
+ var ra=rank(),r=ra.filter(function(x){return x.c}),W=wsum(),th=CFG.items.map(function(t){return '<th>'+esc(t.n)+'<br>('+esc(t.w)+')</th>'}).join("");
  var pod='<div class="pod np">'+[1,0,2].map(function(i){return r[i]?'<div class="pdm p'+(i+1)+'"><span class="md">'+(i+1)+'</span><b>'+esc(r[i].h.name)+'</b><small>'+esc(r[i].h.teacher||"")+'</small><em>'+r[i].t.toFixed(1)+'</em><div class="bar"></div></div>':""}).join("")+'</div>';
- var rows=r.map(function(x,i){return '<tr class="'+(i==0?"t1":"")+'"><td>'+(i+1)+'</td><td class="nm">'+esc(x.h.name)+'</td><td>'+esc(x.h.teacher)+'</td>'+x.p.map(function(v){return '<td>'+v.toFixed(2)+'</td>'}).join("")+'<td><b>'+x.t.toFixed(2)+'</b></td></tr>'}).join("");
- return hd+pod+'<div class="c"><div class="pt"><h2>قمم الحلقات — نتيجة مسابقة الحلقة الأفضل</h2><h3>'+PL()+'</h3></div><h3 class="np" style="margin:0 0 10px">'+PL()+'</h3><div class="sc"><table><tr><th>المركز</th><th>الحلقة</th><th>المعلم</th>'+th+'<th>المجموع من '+W+'</th></tr>'+rows+'</table></div><p class="mu">درجة كل بند = (متوسط الطالب في الحلقة خلال الأسابيع ÷ أعلى متوسط بين الحلقات) × وزن البند. الأسبوع غير المقيَّم يُحسب صفراً.</p></div>'}
+ var rows=ra.map(function(x,i){return '<tr class="'+(i==0&&x.c?"t1":"")+'"><td>'+(x.c?i+1:"—")+'</td><td class="nm">'+esc(x.h.name)+'</td><td>'+esc(x.h.teacher)+'</td>'+x.p.map(function(v){return '<td>'+(x.c?v.toFixed(2):"—")+'</td>'}).join("")+'<td><b>'+(x.c?x.t.toFixed(2):"—")+'</b></td><td><span class="ch '+(x.c==RW().length?"ok":x.c?"wn":"er")+'">'+x.c+' / '+RW().length+'</span></td></tr>'}).join("");
+ return hd+pod+'<div class="c"><div class="pt"><h2>قمم الحلقات — نتيجة مسابقة الحلقة الأفضل</h2><h3>'+PL()+'</h3></div><h3 class="np" style="margin:0 0 10px">'+PL()+'</h3><div class="sc"><table><tr><th>المركز</th><th>الحلقة</th><th>المعلم</th>'+th+'<th>المجموع من '+W+'</th><th>الأسابيع</th></tr>'+rows+'</table></div><p class="mu">درجة كل بند = (متوسط الطالب في الحلقة خلال الأسابيع ÷ أعلى متوسط بين الحلقات) × وزن البند. تُحتسب الأسابيع المعتمدة فقط لكل حلقة؛ الأسبوع غير المعتمد لا يُحسب صفراً بل يُستبعد حتى يُعتمد، وعمود «الأسابيع» يوضح عدد الأسابيع المستخدمة. الحلقة بلا أسبوع معتمد تظهر بلا ترتيب.</p></div>'}
 function isStd(){return navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)}
 function doPrint(){if(isStd()){shareImg();return}try{window.print()}catch(e){shareImg()}}
 function showImg(u){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;overflow:auto;padding:12px;text-align:center";o.innerHTML='<button class="p" onclick="this.parentNode.remove()">إغلاق</button><p style="color:#ddd;font-size:.9rem">اضغط مطولاً على الصورة ثم احفظها أو اطبعها</p><img src="'+u+'" style="max-width:100%;background:#fff">';document.body.appendChild(o)}
 function shareImg(){
  if(!HL.length)return;
- var r=rank(),it=CFG.items,W=wsum(),F="Tahoma,system-ui,Arial,sans-serif";
+ var r=rank().filter(function(x){return x.c}),it=CFG.items,W=wsum(),F="Tahoma,system-ui,Arial,sans-serif";
  var cw=[80,230,190].concat(it.map(function(){return 150})).concat([150]);
  var hdr=["المركز","الحلقة","المعلم"].concat(it.map(function(t){return t.n+" ("+t.w+")"})).concat(["المجموع من "+W]);
  var G=30,tw=cw.reduce(function(a,b){return a+b},0),cvW=tw+G*2,rowH=64,hH=150,top=150,cvH=top+hH+r.length*rowH+G;
@@ -309,6 +317,19 @@ function startAdmin(){
  unsubs.push(fs.collection("halaqat").onSnapshot(function(q){HL=q.docs.map(function(d){return Object.assign({id:d.id},d.data())}).sort(function(a,b){return(a.c||0)-(b.c||0)});ready=true;snap()},function(e){console.error(e)}));
  unsubs.push(fs.collection("scores").onSnapshot(function(q){var n={};q.docs.forEach(function(d){n[d.id]=d.data()});Object.keys(SC).forEach(function(k){if(TM[k])n[k]=SC[k]});SC=n;snap()},function(e){console.error(e)}))}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&TOK&&ready)loadTeacher()});
+/* ---- إعداد Firebase والتشغيل ---- */
+var FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""};
+function net(){var e=$("ol");if(e)e.style.display=navigator.onLine?"none":"block"}
+window.addEventListener("online",net);window.addEventListener("offline",net);net();
+(function(){
+ if(!FIREBASE_CONFIG.apiKey||typeof firebase=="undefined"){ready=true;$("v").innerHTML='<div class="c emp"><div class="ic">⚙️</div><h3>إعدادات Firebase غير مضبوطة</h3><p class="mu">افتح index.html وضع إعدادات مشروعك في المتغير FIREBASE_CONFIG (Firebase ← Project settings ← Your apps ← Web).</p></div>';return}
+ firebase.initializeApp(FIREBASE_CONFIG);fs=firebase.firestore();au=firebase.auth();
+ au.onAuthStateChanged(function(u){
+  if(TOK){if(!u){au.signInAnonymously().catch(function(e){console.error(e);ready=true;$("v").innerHTML='<div class="c er">تعذّر الاتصال بالخادم، تحقق من الإنترنت ثم حدّث الصفحة.</div>'});return}user=u;loadTeacher();return}
+  afterAuth(u)});
+ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+})();
+
 </script>
 </body>
 </html>
