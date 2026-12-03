@@ -5,57 +5,98 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>قمم الحلقات</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0f4a37">
+<meta name="theme-color" content="#0a3b2b">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="قمم الحلقات">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f4ee;--card:#fff;--tx:#1d2a24;--mu:#6b7a72;--pr:#1f6b4f;--pt:#fff;--bd:#dcd8cb;--hl:#e8f2ec;--er:#c0392b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a17;--card:#1d2621;--tx:#e8eee9;--mu:#93a39a;--pr:#3fa57c;--pt:#0d1511;--bd:#33413a;--hl:#24352c;--er:#ff7b6b}}
+:root{box-sizing:border-box;--bg:#f1f4f2;--card:#fff;--tx:#14231c;--mu:#62766b;--pr:#14664a;--pd:#0a3b2b;--pt:#fff;--bd:#dce5df;--hl:#e8f2ec;--er:#c0392b;--go:#b8903a;--gl:#f7efd8;--ok:#1b8558;--wn:#a86d0f;--sh:0 1px 2px rgba(10,59,43,.06),0 8px 24px rgba(10,59,43,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1512;--card:#18211c;--tx:#e8eee9;--mu:#92a39a;--pr:#3fa57c;--pd:#0c3a2a;--pt:#07110c;--bd:#2c3a33;--hl:#213228;--er:#ff7b6b;--go:#d9b45a;--gl:#2d2916;--ok:#4cc58f;--wn:#e0a951;--sh:0 1px 2px rgba(0,0,0,.3)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
-.w{max-width:980px;margin:0 auto;padding:14px}
-h1{font-size:1.3rem;margin:4px 0 12px;color:var(--pr)}
-.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;font-size:16px}
+.hd{position:relative;background:linear-gradient(135deg,var(--pd),var(--pr));color:#fff;padding:calc(env(safe-area-inset-top,0px) + 20px) 18px 62px;overflow:hidden}
+.hd:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 5l7 16 16 7-16 7-7 16-7-16-16-7 16-7z' fill='none' stroke='%23fff' stroke-opacity='.11' stroke-width='1.2'/%3E%3C/svg%3E")}
+.hd>div{position:relative;max-width:980px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.hd img{width:52px;height:52px;border-radius:14px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.hd h1{margin:0;font-size:1.55rem;font-weight:800;letter-spacing:.2px}
+.hd p{margin:0;opacity:.82;font-size:.92rem}
+.w{max-width:980px;margin:-38px auto 0;padding:0 14px 110px;position:relative}
 button,input,select{font:inherit;color:var(--tx)}
-button{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;cursor:pointer}
-button.on,button.p{background:var(--pr);color:var(--pt);border-color:var(--pr)}
+button{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:500}
+button:active{transform:scale(.98)}
+button.p,button.on{background:var(--pr);color:var(--pt);border-color:var(--pr)}
 button.d{color:var(--er)}
-input,select{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 8px;width:100%}
-.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.row>*{flex:1;min-width:110px}.row>.f{flex:0 0 auto;min-width:0}
-.sc{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{border:1px solid var(--bd);padding:6px;text-align:center;white-space:nowrap}
-th{background:var(--hl)}
-td input{min-width:80px;text-align:center;padding:5px}
-.mu{color:var(--mu);font-size:.85rem}.er{color:var(--er)}
-tr.t1 td{font-weight:700;background:var(--hl)}
-a.wa{display:inline-block;background:#25d366;color:#fff;border-radius:10px;padding:8px 12px;text-decoration:none;flex:0 0 auto;min-width:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+input,select{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 10px;width:100%}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.c>b:first-child{font-size:1.05rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.row>*{flex:1;min-width:120px}.row>.f{flex:0 0 auto;min-width:0}
+.fl{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mu)}
+.sc{overflow-x:auto;padding:6px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border-bottom:1px solid var(--bd);padding:9px 8px;text-align:center;white-space:nowrap}
+th{background:var(--hl);font-weight:700;font-size:.85rem}
+td.nm{text-align:right;white-space:normal;min-width:130px}
+td input{min-width:90px;text-align:center;padding:7px;font-weight:700}
+tr.op td{background:var(--hl)}
+tr.t1 td{font-weight:800;background:var(--gl)}
+.mu{color:var(--mu);font-size:.88rem}.er{color:var(--er)}
+.ch{display:inline-block;font-style:normal;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--hl);color:var(--mu)}
+.ch.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.ch.wn{background:color-mix(in srgb,var(--wn) 16%,transparent);color:var(--wn)}
+.ch.er{background:color-mix(in srgb,var(--er) 15%,transparent);color:var(--er)}
+.eh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.emp,.lg{text-align:center;padding:30px 16px}.emp h3{margin:6px 0}.ic{font-size:2.4rem;margin-bottom:4px}
+.lg .row{max-width:380px;margin:14px auto 0}
+.al{border-radius:14px;padding:12px 16px;margin-bottom:14px;border:1px solid;box-shadow:var(--sh)}
+.al p{margin:2px 0 0;font-size:.9rem}
+.al.er{background:color-mix(in srgb,var(--er) 11%,var(--card));border-color:var(--er);color:var(--er)}
+.al.in{background:var(--gl);border-color:var(--go)}
+.al.ok{background:color-mix(in srgb,var(--ok) 11%,var(--card));border-color:var(--ok)}
+.wcs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px}
+.wc{flex:0 0 auto;min-width:150px;display:flex;flex-direction:column;gap:4px;text-align:right;border-radius:14px;padding:12px;box-shadow:var(--sh)}
+.wc span{font-size:.8rem;color:var(--mu)}
+.wc.on{border:2px solid var(--pr);background:var(--hl)}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kp div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;text-align:center;box-shadow:var(--sh)}
+.kp b{display:block;font-size:1.6rem;color:var(--pr);line-height:1.2}.kp span{font-size:.8rem;color:var(--mu)}
+.sw input{display:none}.sw span{display:inline-block;width:46px;height:26px;border-radius:99px;background:var(--bd);position:relative;cursor:pointer;transition:.2s}
+.sw span:after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:var(--pr)}.sw input:checked+span:after{right:23px}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:6px 0 16px;direction:rtl}
+.pdm{flex:1;max-width:210px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pdm b{font-size:.95rem}.pdm small{color:var(--mu);font-size:.78rem}.pdm em{font-style:normal;font-weight:800;color:var(--pr);font-size:1.1rem}
+.md{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--mu)}
+.bar{width:100%;border-radius:12px 12px 0 0;background:var(--hl);border:1px solid var(--bd);border-bottom:0}
+.p1 .md{background:var(--go)}.p1 .bar{height:96px;background:var(--gl);border-color:var(--go)}.p2 .bar{height:66px}.p3 .bar{height:46px}
+.p2 .md{background:#8a98a0}.p3 .md{background:#a8714a}
+a.wa{display:inline-block;background:#25d366;color:#fff;border-radius:12px;padding:9px 14px;text-decoration:none;flex:0 0 auto;min-width:0}
+.tabs{position:fixed;bottom:0;inset-inline:0;display:flex;gap:4px;justify-content:center;background:var(--card);border-top:1px solid var(--bd);padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);z-index:20}
+.tabs button{flex:1;max-width:190px;border:0;background:none;padding:9px 4px;font-size:.85rem;color:var(--mu);font-weight:700}
+.tabs button.on{background:var(--hl);color:var(--pr)}
 .pt{display:none}
-@media print{body{background:#fff;color:#000}.np{display:none!important}.pt{display:block;text-align:center}.c{border:0;padding:0}th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}:root{padding:0}}
+@media print{body{background:#fff;color:#000}.np{display:none!important}.hd{display:none}.w{margin:0;padding:0}.pt{display:block;text-align:center}.c{border:0;padding:0;box-shadow:none}th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
-<div class="w">
-<h1 class="np">⛰️ قمم الحلقات</h1>
-<div class="tabs np" id="tb" style="display:none">
+<header class="hd np"><div><img src="icon-192.png" alt=""><div><h1>قمم الحلقات</h1><p id="sub">مسابقة الحلقة الأفضل</p></div></div></header>
+<main class="w">
+<div id="v"><div class="c emp"><p class="mu">جارٍ التحميل…</p></div></div>
+</main>
+<nav class="tabs np" id="tb" style="display:none">
 <button id="t0" onclick="tab(0)">الحلقات والبنود</button>
-<button id="t1" onclick="tab(1)">إدخال الدرجات</button>
-<button id="t2" onclick="tab(2)">الترتيب</button>
-<button id="t3" onclick="tab(3)" style="display:none">الإدارة</button>
-</div>
-<div id="v"><p class="mu">جارٍ التحميل…</p></div>
-</div>
+<button id="t1" onclick="tab(1)">الأسابيع</button>
+<button id="t2" onclick="tab(2)">الإدخال</button>
+<button id="t3" onclick="tab(3)">النتائج</button>
+<button id="t4" onclick="tab(4)" style="display:none">الإدارة</button>
+</nav>
 <script>
-/* ===== الصق هنا إعدادات Firebase (firebaseConfig) ===== */
-var FIREBASE_CONFIG={apiKey:"AIzaSyBZtC-nugoqWPbZqiV1UpYAScuMDF4iRBU",authDomain:"gmam-93aec.firebaseapp.com",projectId:"gmam-93aec",storageBucket:"gmam-93aec.firebasestorage.app",messagingSenderId:"518119061144",appId:"1:518119061144:web:3f10f56b33b8c8cfcc02ed"};
-/* ====================================================== */
 var D=[["الحضور",5],["التسميع",20],["المراجعة",15],["المشاركات في الأنشطة",15],["المشاركة في مسابقات داخلية (السلمان)",10],["ميزان إتقان",10],["اختبار المستوى",25]];
 var CFG={items:D.map(function(t,i){return{id:"i"+(i+1),n:t[0],w:t[1]}}),ni:8},HL=[],SC={},TM={};
 var fs,au,user=null,isAdm=false,OWN=false,T=1,M="",SEL="",delId=null,TOK=null,ready=false,unsubs=[];
@@ -92,32 +133,81 @@ function cfgView(){
  return '<div class="c"><b>البنود ونسبها</b>'+it+'<div class="row"><button class="f" onclick="addItem()">+ بند</button><span class="'+(w==100?"mu":"er")+'">مجموع النسب: '+w+(w==100?"":" (يُفضّل أن يكون 100)")+'</span></div></div>'+
  '<div class="c"><b>إضافة حلقة</b><div class="row"><input id="hn" placeholder="اسم الحلقة"><input id="ht" placeholder="المعلم (اختياري)"><input id="hc" type="number" min="1" placeholder="عدد الطلاب"><button class="p f" onclick="addH()">إضافة</button></div></div>'+(hs||'<p class="mu">لا توجد حلقات بعد.</p>')+'<p class="mu">لكل حلقة رابط خاص يُرسل للمعلم، ولا يحتاج المعلم لأي حساب.</p><div class="c"><b>تغيير رمز المشرف</b><div class="row"><input id="nc" placeholder="الرمز الجديد" dir="ltr" autocomplete="off"><button class="f" onclick="setCode()">تغيير</button></div><p id="cm" class="mu">حروف إنجليزية وأرقام فقط. الأجهزة المسجّلة حالياً تبقى مفتوحة.</p></div><button onclick="au.signOut()">تسجيل الخروج</button>'
 }
-/* ---- إدخال الدرجات ---- */
-function key(hid){return hid+"_"+M}
-function tv(hid,id){var s=SC[key(hid)];return s&&s.t&&s.t[id]!=null?s.t[id]:""}
-function setT(hid,id,v){var k=key(hid);SC[k]=SC[k]||{t:{},tk:hid,m:M};SC[k].t=SC[k].t||{};if(v==="")delete SC[k].t[id];else SC[k].t[id]=parseFloat(v);var e=document.getElementById("a"+id),h=H(hid);if(e&&h)e.textContent=((parseFloat(v)||0)/h.n).toFixed(2);stat("جارٍ الحفظ…");later(k,function(){fs.doc("scores/"+k).set(clone(SC[k])).then(function(){stat("تم الحفظ ✓")}).catch(err)})}
-function setM(v){M=v||M;if(TOK)loadTeacher();else draw()}
-function entry(){
- if(!HL.length)return '<p class="mu">أضف حلقة أولاً.</p>';
- if(!H(SEL))SEL=HL[0].id;
- var h=H(SEL),rows=CFG.items.map(function(t){var v=tv(h.id,t.id);return '<tr><td style="text-align:right;white-space:normal">'+esc(t.n)+' <span class="mu">('+esc(t.w)+')</span></td><td><input type="number" inputmode="decimal" step="any" value="'+v+'" oninput="setT(\''+h.id+'\',\''+t.id+'\',this.value)"></td><td id="a'+t.id+'">'+((parseFloat(v)||0)/h.n).toFixed(2)+'</td></tr>'}).join("");
- var sel=TOK?'<b>حلقة '+esc(h.name)+(h.teacher?" — "+esc(h.teacher):"")+'</b>':'<select onchange="SEL=this.value;draw()">'+HL.map(function(x){return '<option value="'+x.id+'"'+(x.id==SEL?" selected":"")+'>'+esc(x.name)+'</option>'}).join("")+'</select>';
- return '<div class="c"><div class="row" style="margin-top:0">'+sel+'<input type="month" value="'+M+'" onchange="setM(this.value)"></div><p class="mu">عدد الطلاب: '+h.n+' — اكتب مجموع درجات جميع الطلاب في كل بند، والبرنامج يحسب المتوسط.</p></div><div class="c sc" id="grid"><table><tr><th>البند</th><th>مجموع درجات الحلقة</th><th>متوسط الطالب</th></tr>'+rows+'</table></div><p id="st" class="mu">تُحفظ تلقائياً. البند الفارغ يُحسب صفراً.</p>'
-}
-/* ---- الترتيب ---- */
-function sums(h){var t={},s=SC[key(h.id)];CFG.items.forEach(function(it){t[it.id]=parseFloat(s&&s.t&&s.t[it.id])||0});return t}
-function rank(){
- var av=HL.map(function(h){var s=sums(h),o={};CFG.items.forEach(function(t){o[t.id]=s[t.id]/h.n});return o});
+
+var WK="",RS="all",HS="";
+function $(i){return document.getElementById(i)}
+function fx(c){c.wk=c.wk||{};c.ps=c.ps||"";c.pe=c.pe||"";return c}
+fx(CFG);
+function p2(n){return String(n).padStart(2,"0")}
+function ds(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function pd(x){var a=x.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
+function fd(d){return d.toLocaleDateString("ar-SA-u-ca-gregory",{day:"numeric",month:"short"})}
+function weeks(){if(!CFG.ps||!CFG.pe)return[];var s=pd(CFG.ps),e=pd(CFG.pe),r=[],i=1;s.setDate(s.getDate()-s.getDay());
+ while(s<=e&&i<=60){var en=new Date(s);en.setDate(en.getDate()+6);r.push({k:ds(s),n:i++,s:new Date(s),e:en});s.setDate(s.getDate()+7)}return r}
+function wl(w){return fd(w.s)+" – "+fd(w.e)}
+function wby(k){return weeks().filter(function(w){return w.k==k})[0]}
+function isOpen(k){return !!CFG.wk[k]}
+function openW(){return weeks().filter(function(w){return isOpen(w.k)})}
+function key(h,k){return h+"_w"+k}
+function sd(h,k){return SC[key(h,k)]||null}
+function isDone(h,k){var x=sd(h,k);return !!(x&&x.d)}
+function tv(h,k,id){var x=sd(h,k);return x&&x.t&&x.t[id]!=null?x.t[id]:""}
+function put(h,k){var kk=key(h,k);fs.doc("scores/"+kk).set(clone(SC[kk])).then(function(){stat("تم الحفظ ✓")}).catch(err)}
+function setT(h,k,id,v){var kk=key(h,k),o=SC[kk]=SC[kk]||{t:{},tk:h,m:k};o.t=o.t||{};if(v==="")delete o.t[id];else o.t[id]=parseFloat(v);
+ var e=$("a"+id),x=H(h);if(e&&x)e.textContent=((parseFloat(v)||0)/x.n).toFixed(2);stat("جارٍ الحفظ…");later(kk,function(){put(h,k)})}
+function mk(h,k){var kk=key(h,k);SC[kk]=SC[kk]||{t:{},tk:h,m:k};SC[kk].d=SC[kk].d?0:1;clearTimeout(TM[kk]);TM[kk]=null;put(h,k);draw()}
+function late(h){var o=openW();return o.filter(function(w){return !isDone(h,w.k)&&o.some(function(x){return x.k>w.k})})}
+/* ---- المعلم ---- */
+function tView(h){var o=openW();
+ if(!o.length)return '<div class="c emp"><div class="ic">⏳</div><h3>لم يُفتح التقييم بعد</h3><p class="mu">سيسمح المشرف بالتقييم لجميع الحلقات دفعة واحدة، وعند ذلك يظهر لك أسبوع التقييم هنا.</p><button class="p" onclick="loadTeacher()">تحديث الصفحة</button></div>';
+ var pend=o.filter(function(w){return !isDone(h.id,w.k)}),lt=late(h.id);
+ if(!wby(WK)||!isOpen(WK))WK=(pend[0]||o[o.length-1]).k;
+ var names=pend.map(function(w){return "الأسبوع "+w.n}).join("، ");
+ var al=lt.length?'<div class="al er"><b>⚠️ متأخر في التقييم</b><p>يلزمك تقييم '+pend.length+' أسابيع: '+names+'. كل أسبوع يُقيَّم بشكل منفصل.</p></div>':
+  pend.length?'<div class="al in"><b>التقييم مفتوح</b><p>بانتظار تقييم: '+names+'.</p></div>':'<div class="al ok"><b>أحسنت ✓</b><p>جميع الأسابيع المفتوحة معتمدة. سيصلك إشعار هنا عند فتح أسبوع جديد.</p></div>';
+ var wc=o.map(function(w){var d=isDone(h.id,w.k),l=lt.some(function(x){return x.k==w.k});
+  return '<button class="wc'+(w.k==WK?" on":"")+'" onclick="WK=\''+w.k+'\';draw()"><b>الأسبوع '+w.n+'</b><span>'+wl(w)+'</span><i class="ch '+(d?"ok":l?"er":"wn")+'">'+(d?"معتمد":l?"متأخر":"بانتظارك")+'</i></button>'}).join("");
+ return al+'<div class="wcs">'+wc+'</div>'+entry(h,WK)+'<div class="row np"><button onclick="loadTeacher()">🔄 تحديث</button></div>'}
+function entry(h,k){var w=wby(k),dn=isDone(h.id,k);
+ var rows=CFG.items.map(function(t){var v=tv(h.id,k,t.id);return '<tr><td class="nm">'+esc(t.n)+' <span class="mu">('+esc(t.w)+')</span></td><td><input type="number" inputmode="decimal" step="any" value="'+v+'" oninput="setT(\''+h.id+'\',\''+k+'\',\''+t.id+'\',this.value)"></td><td id="a'+t.id+'">'+((parseFloat(v)||0)/h.n).toFixed(2)+'</td></tr>'}).join("");
+ return '<div class="c"><div class="eh"><div><b>حلقة '+esc(h.name)+'</b><div class="mu">'+esc(h.teacher||"")+'</div></div><span class="ch '+(dn?"ok":"wn")+'">'+(dn?"معتمد ✓":"غير معتمد")+'</span></div><p class="mu" style="margin:10px 0 0">الأسبوع '+w.n+' · '+wl(w)+' · عدد الطلاب '+h.n+'. اكتب مجموع درجات جميع الطلاب في كل بند، والمتوسط يُحسب تلقائياً.</p></div>'+
+ '<div class="c sc" id="grid"><table><tr><th>البند</th><th>مجموع درجات الحلقة</th><th>متوسط الطالب</th></tr>'+rows+'</table></div><div class="row"><button class="p" onclick="mk(\''+h.id+'\',\''+k+'\')">'+(dn?"إلغاء الاعتماد":"اعتماد تقييم هذا الأسبوع")+'</button></div><p id="st" class="mu">تُحفظ تلقائياً. البند الفارغ يُحسب صفراً.</p>'}
+/* ---- المشرف: الأسابيع ---- */
+function setP(){var a=$("ps").value,b=$("pe").value;if(a&&b&&b<a)return alert("تاريخ النهاية قبل البداية");CFG.ps=a;CFG.pe=b;saveCfg();draw()}
+function tg(k){if(CFG.wk[k])delete CFG.wk[k];else CFG.wk[k]=1;saveCfg();draw()}
+function opAll(v){weeks().forEach(function(w){if(v)CFG.wk[w.k]=1;else delete CFG.wk[w.k]});saveCfg();draw()}
+function wkView(){var ws=weeks();
+ var top='<div class="c"><b>مدة التقويم</b><p class="mu">حدّد بداية المدة ونهايتها وسيُقسَّم تلقائياً إلى أسابيع (من الأحد إلى السبت).</p><div class="row"><label class="fl">من<input type="date" id="ps" value="'+CFG.ps+'" onchange="setP()"></label><label class="fl">إلى<input type="date" id="pe" value="'+CFG.pe+'" onchange="setP()"></label></div></div>';
+ if(!ws.length)return top+'<div class="c emp"><div class="ic">🗓️</div><p class="mu">اختر المدة لتظهر جدول الأسابيع هنا.</p></div>';
+ var on=ws.filter(function(w){return isOpen(w.k)}).length;
+ var st='<div class="kp"><div><b>'+ws.length+'</b><span>أسبوع</span></div><div><b>'+on+'</b><span>مفتوح للتقييم</span></div><div><b>'+HL.length+'</b><span>حلقة</span></div></div>';
+ var rows=ws.map(function(w){var dn=HL.filter(function(h){return isDone(h.id,w.k)}).length,o=isOpen(w.k);
+  return '<tr class="'+(o?"op":"")+'"><td>'+w.n+'</td><td>'+wl(w)+'</td><td><label class="sw"><input type="checkbox" '+(o?"checked":"")+' onchange="tg(\''+w.k+'\')"><span></span></label></td><td>'+(o?'<span class="ch '+(dn==HL.length&&dn?"ok":"wn")+'">'+dn+' / '+HL.length+'</span>':"—")+'</td><td><button onclick="RS=\''+w.k+'\';tab(3)">النتيجة</button></td></tr>'}).join("");
+ return top+st+'<div class="c sc"><table><tr><th>#</th><th>التاريخ</th><th>السماح بالتقييم</th><th>المعتمد</th><th></th></tr>'+rows+'</table></div><div class="row"><button onclick="opAll(1)">فتح كل الأسابيع</button><button onclick="opAll(0)">إغلاق الكل</button><button class="p" onclick="RS=\'all\';tab(3)">نتيجة المدة</button></div><p class="mu">السماح جماعي لكل الحلقات. إذا تُرك أسبوع مفتوح بلا تقييم وفُتح الذي بعده، يظهر للمعلم تنبيه «متأخر في التقييم» ويقيّم كل أسبوع على حدة.</p>'}
+function adminEntry(){if(!HL.length)return '<p class="mu">أضف حلقة أولاً.</p>';var ws=weeks();
+ if(!ws.length)return '<div class="c emp"><div class="ic">🗓️</div><p class="mu">حدّد مدة التقويم من تبويب «الأسابيع» أولاً.</p></div>';
+ if(!H(HS))HS=HL[0].id;if(!wby(WK))WK=ws[0].k;
+ var a='<select onchange="HS=this.value;draw()">'+HL.map(function(x){return '<option value="'+x.id+'"'+(x.id==HS?" selected":"")+'>'+esc(x.name)+'</option>'}).join("")+'</select>',
+ b='<select onchange="WK=this.value;draw()">'+ws.map(function(w){return '<option value="'+w.k+'"'+(w.k==WK?" selected":"")+'>الأسبوع '+w.n+' — '+wl(w)+(isOpen(w.k)?"":" (مغلق)")+'</option>'}).join("")+'</select>';
+ return '<div class="c"><div class="row" style="margin-top:0">'+a+b+'</div></div>'+entry(H(HS),WK)}
+/* ---- النتائج ---- */
+function RW(){return RS=="all"?openW():weeks().filter(function(w){return w.k==RS})}
+function PL(){var w=RW();if(RS=="all")return "المدة "+fd(pd(CFG.ps))+" – "+fd(pd(CFG.pe))+" ("+w.length+" أسابيع)";return w[0]?"الأسبوع "+w[0].n+" ("+wl(w[0])+")":""}
+function rank(){var ws=RW(),n=Math.max(ws.length,1);
+ var av=HL.map(function(h){var o={};CFG.items.forEach(function(t){var q=0;ws.forEach(function(w){var d=sd(h.id,w.k);q+=parseFloat(d&&d.t&&d.t[t.id])||0});o[t.id]=q/h.n/n});return o});
  var mx={};CFG.items.forEach(function(t){mx[t.id]=Math.max.apply(null,av.map(function(a){return a[t.id]}))});
- return HL.map(function(h,k){var p=CFG.items.map(function(t){return mx[t.id]>0?av[k][t.id]/mx[t.id]*(parseFloat(t.w)||0):0});return{h:h,p:p,t:p.reduce(function(a,b){return a+b},0)}}).sort(function(a,b){return b.t-a.t})
-}
-function rankView(){
- var hd='<div class="c np"><div class="row" style="margin-top:0"><input type="month" value="'+M+'" onchange="setM(this.value)"><button class="p" onclick="doPrint()">🖨️ طباعة</button><button onclick="shareImg()">📷 حفظ كصورة</button></div></div>';
+ return HL.map(function(h,k){var p=CFG.items.map(function(t){return mx[t.id]>0?av[k][t.id]/mx[t.id]*(parseFloat(t.w)||0):0});return{h:h,p:p,t:p.reduce(function(a,b){return a+b},0)}}).sort(function(a,b){return b.t-a.t})}
+function setRS(v){RS=v;draw()}
+function rankView(){var ws=weeks();
+ if(!ws.length)return '<div class="c emp"><div class="ic">🏆</div><p class="mu">حدّد مدة التقويم من تبويب «الأسابيع» لتظهر النتائج.</p></div>';
+ var sel='<select onchange="setRS(this.value)"><option value="all"'+(RS=="all"?" selected":"")+'>نتيجة المدة كاملة (الأسابيع المفتوحة)</option>'+ws.map(function(w){return '<option value="'+w.k+'"'+(RS==w.k?" selected":"")+'>الأسبوع '+w.n+' — '+wl(w)+'</option>'}).join("")+'</select>';
+ var hd='<div class="c np"><div class="row" style="margin-top:0">'+sel+'</div><div class="row"><button class="p" onclick="doPrint()">🖨️ طباعة</button><button onclick="shareImg()">📷 حفظ كصورة</button></div></div>';
  if(!HL.length)return hd+'<p class="mu">لا توجد حلقات.</p>';
+ if(!RW().length)return hd+'<div class="c emp"><div class="ic">🔒</div><p class="mu">لا توجد أسابيع مفتوحة ضمن المدة. افتح أسبوعاً من تبويب «الأسابيع».</p></div>';
  var r=rank(),W=wsum(),th=CFG.items.map(function(t){return '<th>'+esc(t.n)+'<br>('+esc(t.w)+')</th>'}).join("");
- var rows=r.map(function(x,i){return '<tr class="'+(i==0?"t1":"")+'"><td>'+(i+1)+'</td><td>'+esc(x.h.name)+'</td><td>'+esc(x.h.teacher)+'</td>'+x.p.map(function(v){return '<td>'+v.toFixed(2)+'</td>'}).join("")+'<td><b>'+x.t.toFixed(2)+'</b></td></tr>'}).join("");
- return hd+'<div class="c"><div class="pt"><h2>قمم الحلقات — نتيجة مسابقة الحلقة الأفضل</h2><h3>'+mname(M)+'</h3></div><h3 class="np">ترتيب شهر '+mname(M)+'</h3><div class="sc"><table><tr><th>المركز</th><th>الحلقة</th><th>المعلم</th>'+th+'<th>المجموع من '+W+'</th></tr>'+rows+'</table></div><p class="mu">درجة كل بند = (متوسط الطالب في الحلقة ÷ أعلى متوسط بين الحلقات) × وزن البند.</p></div>'
-}
+ var pod='<div class="pod np">'+[1,0,2].map(function(i){return r[i]?'<div class="pdm p'+(i+1)+'"><span class="md">'+(i+1)+'</span><b>'+esc(r[i].h.name)+'</b><small>'+esc(r[i].h.teacher||"")+'</small><em>'+r[i].t.toFixed(1)+'</em><div class="bar"></div></div>':""}).join("")+'</div>';
+ var rows=r.map(function(x,i){return '<tr class="'+(i==0?"t1":"")+'"><td>'+(i+1)+'</td><td class="nm">'+esc(x.h.name)+'</td><td>'+esc(x.h.teacher)+'</td>'+x.p.map(function(v){return '<td>'+v.toFixed(2)+'</td>'}).join("")+'<td><b>'+x.t.toFixed(2)+'</b></td></tr>'}).join("");
+ return hd+pod+'<div class="c"><div class="pt"><h2>قمم الحلقات — نتيجة مسابقة الحلقة الأفضل</h2><h3>'+PL()+'</h3></div><h3 class="np" style="margin:0 0 10px">'+PL()+'</h3><div class="sc"><table><tr><th>المركز</th><th>الحلقة</th><th>المعلم</th>'+th+'<th>المجموع من '+W+'</th></tr>'+rows+'</table></div><p class="mu">درجة كل بند = (متوسط الطالب في الحلقة خلال الأسابيع ÷ أعلى متوسط بين الحلقات) × وزن البند. الأسبوع غير المقيَّم يُحسب صفراً.</p></div>'}
 function isStd(){return navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)}
 function doPrint(){if(isStd()){shareImg();return}try{window.print()}catch(e){shareImg()}}
 function showImg(u){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;overflow:auto;padding:12px;text-align:center";o.innerHTML='<button class="p" onclick="this.parentNode.remove()">إغلاق</button><p style="color:#ddd;font-size:.9rem">اضغط مطولاً على الصورة ثم احفظها أو اطبعها</p><img src="'+u+'" style="max-width:100%;background:#fff">';document.body.appendChild(o)}
@@ -130,7 +220,7 @@ function shareImg(){
  var c=document.createElement("canvas");c.width=cvW;c.height=cvH;var x=c.getContext("2d");
  x.fillStyle="#fff";x.fillRect(0,0,cvW,cvH);x.direction="rtl";x.textAlign="center";x.textBaseline="middle";
  x.fillStyle="#14503a";x.font="bold 40px "+F;x.fillText("قمم الحلقات — نتيجة مسابقة الحلقة الأفضل",cvW/2,52);
- x.fillStyle="#555";x.font="28px "+F;x.fillText(mname(M),cvW/2,104);
+ x.fillStyle="#555";x.font="28px "+F;x.fillText(PL(),cvW/2,104);
  function colX(i){var xr=cvW-G;for(var k=0;k<i;k++)xr-=cw[k];return xr-cw[i]/2}
  function wrap(t,cx,cy,w,lh,font){x.font=font;var ws=String(t).split(" "),ln=[],cur="";ws.forEach(function(wd){var tt=cur?cur+" "+wd:wd;if(cur&&x.measureText(tt).width>w-14){ln.push(cur);cur=wd}else cur=tt});ln.push(cur);var y0=cy-(ln.length-1)*lh/2;ln.forEach(function(l,i){x.fillText(l,cx,y0+i*lh)})}
  x.fillStyle="#1f6b4f";x.fillRect(G,top,tw,hH);
@@ -141,7 +231,7 @@ function shareImg(){
  x.strokeStyle="#c5cdc8";x.lineWidth=1;
  for(var k=0;k<=r.length;k++){var yy=top+hH+k*rowH;x.beginPath();x.moveTo(G,yy);x.lineTo(G+tw,yy);x.stroke()}
  var xx=cvW-G;for(var i=0;i<=cw.length;i++){x.beginPath();x.moveTo(xx,top);x.lineTo(xx,cvH-G);x.stroke();xx-=cw[i]||0}
- c.toBlob(function(b){var f;try{f=new File([b],"qimam-"+M+".png",{type:"image/png"})}catch(e){}
+ c.toBlob(function(b){var f;try{f=new File([b],"qimam-result.png",{type:"image/png"})}catch(e){}
   if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:"قمم الحلقات"}).catch(function(){});
   else showImg(URL.createObjectURL(b))},"image/png")
 }
@@ -184,17 +274,6 @@ function chgOwner(){var n=document.getElementById("oc").value.trim(),m=document.
  .then(function(){m.textContent="تم تغيير الرمز الإداري ✓ سيُسجَّل خروجك الآن، ادخل بالرمز الجديد";m.className="mu";setTimeout(function(){au.signOut()},2000)})
  .catch(function(){m.textContent="تعذّر التغيير (الرمز مستخدم كرمز مشرف؟)";m.className="mu er"})}
 function ownView(){return '<div class="c"><b>الصفحة الإدارية</b><p class="mu">نسخة كاملة من البرنامج مع كل البيانات المسجّلة (ZIP). انشرها على Vercel أو أي استضافة فتعمل بنفس المعلومات، أو أرسلها لـ Claude لتطويرها.</p><button class="p" onclick="dlZip()">⬇️ تنزيل النسخة الكاملة (ZIP)</button><p id="oz" class="mu"></p></div><div class="c"><b>استيراد بيانات</b><p class="mu">اختر ملف data.json من نسخة محفوظة لاستعادة الحلقات والدرجات (يستبدل السجلات المطابقة).</p><div class="row"><input type="file" id="imf" accept=".json,application/json"><button class="f" onclick="imp()">استيراد</button></div><p id="oi" class="mu"></p></div><div class="c"><b>تغيير الرمز الإداري</b><div class="row"><input id="oc" placeholder="الرمز الإداري الجديد" dir="ltr" autocomplete="off"><button class="f" onclick="chgOwner()">تغيير</button></div><p id="ocm" class="mu">حروف إنجليزية وأرقام فقط. بعد التغيير تحتاج الدخول بالرمز الجديد، وتفقد الأجهزة الأخرى الصفحة الإدارية.</p></div><p class="mu">الحلقات: '+HL.length+' — سجلات الدرجات: '+Object.keys(SC).length+'</p>'}
-/* ---- العرض والمزامنة ---- */
-function draw(){
- var v=document.getElementById("v"),tb=document.getElementById("tb");
- if(!ready){v.innerHTML='<p class="mu">جارٍ التحميل…</p>';return}
- if(TOK){tb.style.display="none";var h=H(TOK);
-  if(!h){v.innerHTML='<div class="c er">الرابط غير صحيح أو أُلغيت الحلقة. اطلب رابطاً جديداً من المشرف.</div>'+LV;return}
-  SEL=h.id;v.innerHTML=entry()+LV;return}
- if(!isAdm){tb.style.display="none";v.innerHTML='<div class="c"><b>دخول المشرف</b><div class="row"><input id="cd" type="password" placeholder="رمز المشرف" dir="ltr" autocomplete="off"><button class="p f" onclick="login()">دخول</button></div><p id="le" class="er"></p></div>';return}
- if(T==3&&!OWN)T=1;tb.style.display="flex";document.getElementById("t3").style.display=OWN?"":"none";[0,1,2,3].forEach(function(k){document.getElementById("t"+k).className=k==T?"on":""});
- v.innerHTML=[cfgView,entry,rankView,ownView][T]()
-}
 function setCode(){var n=document.getElementById("nc").value.trim(),m=document.getElementById("cm");
  if(!/^[A-Za-z0-9]{4,}$/.test(n)){m.textContent="الرمز: حروف إنجليزية أو أرقام فقط، 4 خانات على الأقل";m.className="mu er";return}
  fs.collection("adm").get().then(function(q){if(q.docs.some(function(d){return d.id==n&&isOwnDoc(d)}))throw 0;return fs.doc("adm/"+n).set({s:1}).then(function(){return Promise.all(q.docs.filter(function(d){return d.id!=n&&!isOwnDoc(d)}).map(function(d){return d.ref.delete()}))})})
@@ -209,26 +288,27 @@ function afterAuth(u){user=u;unsubs.forEach(function(f){f()});unsubs=[];
  fs.doc("admins/"+u.uid).get().then(function(x){isAdm=x.exists;if(!isAdm){ready=true;draw();return}var c=(x.data()||{}).code;return fs.doc("adm/"+c).get().then(function(a){OWN=a.exists&&isOwnDoc(a);ready=false;startAdmin()})}).catch(function(){isAdm=false;ready=true;draw()})}
 function busy(){var a=document.activeElement;return a&&a.tagName=="INPUT"&&a.closest&&a.closest("#grid")}
 function snap(){if(!busy())draw()}
-function loadTeacher(){
- ready=false;draw();
- Promise.all([fs.doc("config/main").get(),fs.doc("halaqat/"+TOK).get(),fs.doc("scores/"+key(TOK)).get()]).then(function(r){
-  if(r[0].exists)CFG=r[0].data();
-  HL=r[1].exists?[Object.assign({id:TOK},r[1].data())]:[];
-  if(r[2].exists&&!TM[key(TOK)])SC[key(TOK)]=r[2].data();
-  ready=true;draw()}).catch(function(e){ready=true;document.getElementById("v").innerHTML='<div class="c er">تعذّر تحميل البيانات، تحقق من الاتصال.</div>'})
-}
+
+/* ---- العرض والمزامنة ---- */
+function draw(){var v=$("v"),tb=$("tb");
+ if(!ready){v.innerHTML='<div class="c emp"><p class="mu">جارٍ التحميل…</p></div>';return}
+ if(TOK){tb.style.display="none";var h=H(TOK);
+  if(!h){v.innerHTML='<div class="c er">الرابط غير صحيح أو أُلغيت الحلقة. اطلب رابطاً جديداً من المشرف.</div>'+LV;return}
+  $("sub").textContent="حلقة "+h.name+(h.teacher?" — "+h.teacher:"");v.innerHTML=tView(h)+LV;return}
+ if(!isAdm){tb.style.display="none";v.innerHTML='<div class="c lg"><div class="ic">🔐</div><b>دخول المشرف</b><div class="row"><input id="cd" type="password" placeholder="رمز المشرف" dir="ltr" autocomplete="off"><button class="p f" onclick="login()">دخول</button></div><p id="le" class="er"></p></div>';return}
+ if(T==4&&!OWN)T=1;tb.style.display="flex";$("t4").style.display=OWN?"":"none";[0,1,2,3,4].forEach(function(k){$("t"+k).className=k==T?"on":""});
+ $("sub").textContent="لوحة المشرف";v.innerHTML=[cfgView,wkView,adminEntry,rankView,ownView][T]()}
+
+function loadTeacher(){if(!ready){draw()}
+ fs.doc("config/main").get().then(function(r){if(r.exists)CFG=r.data();fx(CFG);return fs.doc("halaqat/"+TOK).get()}).then(function(hs){
+  HL=hs.exists?[Object.assign({id:TOK},hs.data())]:[];
+  return Promise.all(openW().map(function(w){var kk=key(TOK,w.k);return fs.doc("scores/"+kk).get().then(function(x){if(x.exists&&!TM[kk])SC[kk]=x.data()})}))}).then(function(){ready=true;if(!busy())draw()})
+ .catch(function(e){console.error(e);ready=true;$("v").innerHTML='<div class="c er">تعذّر تحميل البيانات، تحقق من الاتصال.</div>'})}
 function startAdmin(){
- unsubs.push(fs.doc("config/main").onSnapshot(function(s){if(s.exists)CFG=s.data();ready=true;snap()},function(e){console.error(e)}));
+ unsubs.push(fs.doc("config/main").onSnapshot(function(x){if(x.exists)CFG=fx(x.data());ready=true;snap()},function(e){console.error(e)}));
  unsubs.push(fs.collection("halaqat").onSnapshot(function(q){HL=q.docs.map(function(d){return Object.assign({id:d.id},d.data())}).sort(function(a,b){return(a.c||0)-(b.c||0)});ready=true;snap()},function(e){console.error(e)}));
- unsubs.push(fs.collection("scores").onSnapshot(function(q){var n={};q.docs.forEach(function(d){n[d.id]=d.data()});Object.keys(SC).forEach(function(k){if(TM[k])n[k]=SC[k]});SC=n;snap()},function(e){console.error(e)}))
-}
-if(!FIREBASE_CONFIG.projectId){document.getElementById("v").innerHTML='<div class="c er">لم تُضف إعدادات Firebase بعد. راجع خطوات الإعداد.</div>'}
-else{
- firebase.initializeApp(FIREBASE_CONFIG);fs=firebase.firestore();au=firebase.auth();
- if(TOK)loadTeacher();
- else au.onAuthStateChanged(afterAuth)
-}
-if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+ unsubs.push(fs.collection("scores").onSnapshot(function(q){var n={};q.docs.forEach(function(d){n[d.id]=d.data()});Object.keys(SC).forEach(function(k){if(TM[k])n[k]=SC[k]});SC=n;snap()},function(e){console.error(e)}))}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&TOK&&ready)loadTeacher()});
 </script>
 </body>
 </html>
