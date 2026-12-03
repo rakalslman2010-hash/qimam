@@ -318,7 +318,7 @@ function startAdmin(){
  unsubs.push(fs.collection("scores").onSnapshot(function(q){var n={};q.docs.forEach(function(d){n[d.id]=d.data()});Object.keys(SC).forEach(function(k){if(TM[k])n[k]=SC[k]});SC=n;snap()},function(e){console.error(e)}))}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&TOK&&ready)loadTeacher()});
 /* ---- إعداد Firebase والتشغيل ---- */
-var FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""};
+var FIREBASE_CONFIG={apiKey:"AIzaSyBZtC-nugoqWPbZqiV1UpYAScuMDF4iRBU",authDomain:"gmam-93aec.firebaseapp.com",projectId:"gmam-93aec",storageBucket:"gmam-93aec.firebasestorage.app",messagingSenderId:"518119061144",appId:"1:518119061144:web:3f10f56b33b8c8cfcc02ed"};
 try{var _sv=JSON.parse(localStorage.getItem("qimam_fb")||"null");if(_sv&&_sv.apiKey&&!FIREBASE_CONFIG.apiKey)FIREBASE_CONFIG=_sv}catch(e){}
 function parseCfg(t){var o={};["apiKey","authDomain","projectId","storageBucket","messagingSenderId","appId"].forEach(function(k){var m=t.match(new RegExp("[\"']?"+k+"[\"']?\\s*:\\s*[\"']([^\"']+)[\"']"));if(m)o[k]=m[1]});return o}
 function saveCfg(){var o=parseCfg($("fbt").value);if(!o.apiKey||!o.projectId||!o.appId){$("fbe").textContent="الإعدادات ناقصة: تأكد من نسخ كل المتغير firebaseConfig كما هو من Firebase.";return}localStorage.setItem("qimam_fb",JSON.stringify(o));location.reload()}
