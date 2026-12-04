@@ -1,0 +1,2888 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>قمم الحلقات | نظام إدارة وتقييم حلقات تحفيظ القرآن الكريم</title>
+  <meta name="theme-color" content="#0F4A37" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="قمم الحلقات" />
+  <link id="dynamic-manifest" rel="manifest" />
+
+  <!-- الخط العربي الاحترافي: IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'Tahoma', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0F4A37',
+              primary: '#1F6B4F',
+              medium: '#2B8A67',
+              light: '#E8F2EC',
+              beige: '#F6F4EE',
+              beigeDark: '#ECE8DD',
+              gold: '#C59B27',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Firebase Compat SDKs (المشروع المعتمد: gmam-93aec) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <style>
+    :root {
+      --bg-main: #F6F4EE;
+      --bg-card: #FFFFFF;
+      --text-main: #182620;
+      --text-muted: #5C6B63;
+      --border-color: #E2DDD0;
+    }
+    .dark {
+      --bg-main: #0D1411;
+      --bg-card: #15201B;
+      --text-main: #EAF1ED;
+      --text-muted: #93A59C;
+      --border-color: #25362E;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: 'IBM Plex Sans Arabic', 'Tahoma', system-ui, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    /* منع تداخل الأرقام والجداول */
+    table {
+      border-collapse: collapse;
+    }
+    th, td {
+      vertical-align: middle;
+    }
+    /* شريط تمرير أنيق */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(31, 107, 79, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(31, 107, 79, 0.65); }
+
+    /* تنسيقات الطباعة الاحترافية */
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .card-surface { box-shadow: none !important; border: 1px solid #CBD5E1 !important; background: #FFFFFF !important; }
+      table { font-size: 11px !important; width: 100% !important; }
+      th { background-color: #E8F2EC !important; color: #0F4A37 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-primary selection:text-white">
+
+  <!-- حاوية التطبيق الرئيسية -->
+  <div id="app" class="flex-1 flex flex-col min-w-0"></div>
+
+  <!-- حاوية النوافذ المنبثقة (Modals) -->
+  <div id="modal-root"></div>
+
+  <!-- حاوية الإشعارات العائمة (Toasts) -->
+  <div id="toast-root" class="fixed bottom-20 lg:bottom-5 left-4 right-4 sm:right-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <script>
+    /**
+     * ============================================================================
+     * منصة «قمم الحلقات» - النظام الإداري المتكامل لإدارة وتقييم حلقات التحفيظ
+     * ============================================================================
+     */
+
+    // 1. إعدادات Firebase الدائمة للمشروع (gmam-93aec)
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBZtC-nugoqWPbZqiV1UpYAScuMDF4iRBU",
+      authDomain: "gmam-93aec.firebaseapp.com",
+      projectId: "gmam-93aec",
+      storageBucket: "gmam-93aec.firebasestorage.app",
+      messagingSenderId: "518119061144",
+      appId: "1:518119061144:web:3f10f56b33b8c8cfcc02ed"
+    };
+
+    // 2. البنود الافتراضية السبعة (مجموعها 100%)
+    const DEFAULT_ITEMS = [
+      { id: "i1", n: "الحضور", w: 5 },
+      { id: "i2", n: "التسميع", w: 20 },
+      { id: "i3", n: "المراجعة", w: 15 },
+      { id: "i4", n: "المشاركات في الأنشطة", w: 15 },
+      { id: "i5", n: "المشاركة في مسابقات داخلية (السلمان)", w: 10 },
+      { id: "i6", n: "ميزان إتقان", w: 10 },
+      { id: "i7", n: "اختبار المستوى", w: 25 }
+    ];
+
+    // 3. الحالة المركزية للتطبيق (State)
+    const STATE = {
+      online: navigator.onLine,
+      cloudState: "connecting", // "connecting" | "connected" | "offline"
+      authLoading: true,
+      dark: localStorage.getItem("qimam_dark") === "1",
+      role: "guest", // "guest" | "supervisor" | "owner" | "teacher"
+      currentCode: null,
+      teacherToken: null,
+      teacherLoaded: false,
+      activeTab: "dashboard", // dashboard | halaqat | criteria | weekly | reports | history | admin
+      selectedHalaqaHistory: null,
+      showArchived: false,
+      reportPreset: "4w", // 1w | 2w | 3w | 4w | 1m | custom
+      reportCustomStart: "",
+      reportCustomEnd: "",
+      lastBackupAt: localStorage.getItem("qimam_last_backup") || null,
+      // البيانات السحابية المتزامنة
+      config: {
+        items: JSON.parse(JSON.stringify(DEFAULT_ITEMS)),
+        ni: 8,
+        weightsUpdatedAt: new Date().toISOString()
+      },
+      halaqat: [],
+      weeks: [],
+      evaluations: {}, // key: `${hid}_${weekId}`
+      legacyScores: {}, // السجلات الشهرية القديمة من scores
+      auditLogs: [],
+      admDocs: [] // مستندات adm من Firestore
+    };
+
+    // مراجع Firebase
+    let fbApp = null, fs = null, au = null, fbUnsubs = [];
+
+    // 4. أيقونات SVG موحدة ونظيفة
+    const ICONS = {
+      logo: `<svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#1F6B4F"/><path d="M32 13L46 39H18L32 13Z" fill="#D4A838"/><path d="M21 24L31 41H11L21 24Z" fill="#B88E26"/><path d="M43 26L53 41H33L43 26Z" fill="#B88E26"/><path d="M14 43C20 40 27 41 32 44C37 41 44 40 50 43V50C44 47 37 48 32 51C27 48 20 47 14 50V43Z" fill="#F6F4EE"/></svg>`,
+      dashboard: `<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>`,
+      halaqat: `<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
+      criteria: `<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>`,
+      weekly: `<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>`,
+      reports: `<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>`,
+      history: `<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`,
+      admin: `<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
+      moon: `<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`,
+      sun: `<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`,
+      copy: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`,
+      warn: `<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`,
+      trophy: `<svg class="w-5 h-5 shrink-0 text-brand-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M5 3a2 2 0 00-2 2v2a4 4 0 004 4h.1A5.002 5.002 0 009 13.9V16H7a1 1 0 100 2h6a1 1 0 100-2h-2v-2.1A5.002 5.002 0 0012.9 11h.1a4 4 0 004-4V5a2 2 0 00-2-2H5zm0 2h1v3.8A2 2 0 015 7V5zm10 0v2a2 2 0 01-1 1.8V5h1z"/></svg>`,
+      lock: `<svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>`
+    };
+
+    // 5. أدوات مساعدة عامة
+    function esc(str) {
+      return String(str == null ? "" : str).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function clone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function generateToken() {
+      const arr = new Uint8Array(10);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, b => (b % 36).toString(36)).join("");
+    }
+
+    function formatDateAr(iso) {
+      if (!iso) return "—";
+      try {
+        return new Date(iso).toLocaleDateString("ar-SA-u-ca-gregory", {
+          year: "numeric", month: "short", day: "numeric"
+        });
+      } catch (e) { return iso; }
+    }
+
+    function formatDateTimeAr(iso) {
+      if (!iso) return "—";
+      try {
+        return new Date(iso).toLocaleString("ar-SA-u-ca-gregory", {
+          month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
+        });
+      } catch (e) { return iso; }
+    }
+
+    function getHalaqaLink(id) {
+      const base = location.href.split("#")[0];
+      return `${base}#t-${id}`;
+    }
+
+    // إشعار عائم Toast
+    function showToast(message, type = "success") {
+      const root = document.getElementById("toast-root");
+      if (!root) return;
+      const el = document.createElement("div");
+      const styles = {
+        success: "bg-brand-dark text-white border-brand-medium",
+        error: "bg-red-700 text-white border-red-500",
+        warn: "bg-amber-600 text-white border-amber-400",
+        info: "bg-slate-800 text-white border-slate-600"
+      };
+      el.className = `pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type] || styles.success}`;
+      el.innerHTML = `<span class="leading-snug">${esc(message)}</span><button onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100 text-xs shrink-0 p-1">✕</button>`;
+      root.appendChild(el);
+      requestAnimationFrame(() => {
+        el.classList.remove("translate-y-2", "opacity-0");
+      });
+      setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    // نسخ آمن إلى الحافظة
+    function copyTextSafe(text, successMsg = "تم نسخ الرابط بنجاح ✓") {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg, "success");
+      } catch (e) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg, "success"));
+        }
+      }
+      ta.remove();
+    }
+
+    // نافذة تأكيد مخصصة (بديل آمن تماماً لـ alert و confirm)
+    function openConfirmModal({ title, message, confirmText = "تأكيد", danger = false, onConfirm }) {
+      const root = document.getElementById("modal-root");
+      root.innerHTML = `
+        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+          <div class="bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl max-w-md w-full p-6 shadow-2xl my-auto">
+            <h3 class="text-lg font-bold text-brand-dark dark:text-emerald-300 mb-2">${esc(title)}</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-6">${esc(message)}</p>
+            <div class="flex items-center justify-end gap-3">
+              <button id="modal-cancel" class="px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 text-sm font-medium hover:bg-gray-100 dark:hover:bg-white/5 transition">إلغاء</button>
+              <button id="modal-ok" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white shadow-sm transition ${danger ? 'bg-red-600 hover:bg-red-700' : 'bg-brand-primary hover:bg-brand-dark'}">${esc(confirmText)}</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("modal-cancel").onclick = () => { root.innerHTML = ""; };
+      document.getElementById("modal-ok").onclick = () => {
+        root.innerHTML = "";
+        if (onConfirm) onConfirm();
+      };
+    }
+
+    // 6. حفظ احتياطي محلي فوري (Offline Persistence Cache)
+    function saveLocalCache() {
+      try {
+        localStorage.setItem("qimam_cloud_cache_v3", JSON.stringify({
+          config: STATE.config,
+          halaqat: STATE.halaqat,
+          weeks: STATE.weeks,
+          evaluations: STATE.evaluations,
+          legacyScores: STATE.legacyScores,
+          auditLogs: STATE.auditLogs,
+          admDocs: STATE.admDocs
+        }));
+      } catch (e) {}
+    }
+
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem("qimam_cloud_cache_v3");
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.config) STATE.config = d.config;
+        if (Array.isArray(d.halaqat)) STATE.halaqat = d.halaqat;
+        if (Array.isArray(d.weeks)) STATE.weeks = d.weeks;
+        if (d.evaluations) STATE.evaluations = d.evaluations;
+        if (d.legacyScores) STATE.legacyScores = d.legacyScores;
+        if (Array.isArray(d.auditLogs)) STATE.auditLogs = d.auditLogs;
+        if (Array.isArray(d.admDocs)) STATE.admDocs = d.admDocs;
+      } catch (e) {}
+    }
+
+    // 7. سجل العمليات والتعديلات (Audit Log)
+    function logAudit(action, actor = null) {
+      const who = actor || (STATE.role === "owner" ? "مدير النظام" : STATE.role === "supervisor" ? "المشرف" : "معلم حلقة");
+      const entry = {
+        id: "log_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        action,
+        actor: who,
+        timestamp: new Date().toISOString()
+      };
+      STATE.auditLogs.unshift(entry);
+      if (STATE.auditLogs.length > 200) STATE.auditLogs.pop();
+      saveLocalCache();
+      if (fs) {
+        fs.collection("audit_logs").doc(entry.id).set(entry).catch(() => {});
+      }
+    }
+
+    // 8. طبقة التخزين والمزامنة السحابية الدائمة (Firebase Firestore)
+    function isOwnerDoc(docId, data) {
+      const v = data || {};
+      return v.o == 1 || (docId === "4455" && !v.s);
+    }
+
+    function saveConfigToStore() {
+      STATE.config.weightsUpdatedAt = new Date().toISOString();
+      saveLocalCache();
+      if (fs) {
+        fs.doc("config/main").set(clone(STATE.config), { merge: true })
+          .then(() => showToast("تم حفظ بنود التقييم في السحابة ✓"))
+          .catch(() => showToast("تم الحفظ محلياً، تعذّرت المزامنة السحابية", "warn"));
+      }
+    }
+
+    function saveHalaqaToStore(halaqa) {
+      saveLocalCache();
+      if (fs) {
+        const copy = clone(halaqa);
+        const id = copy.id;
+        delete copy.id;
+        fs.doc("halaqat/" + id).set(copy, { merge: true })
+          .catch(() => showToast("تعذّر تحديث بيانات الحلقة في السحابة", "warn"));
+      }
+    }
+
+    function deleteHalaqaHardFromStore(id) {
+      STATE.halaqat = STATE.halaqat.filter(h => h.id !== id);
+      saveLocalCache();
+      if (fs) {
+        fs.doc("halaqat/" + id).delete().catch(() => {});
+      }
+    }
+
+    function saveWeekToStore(week) {
+      saveLocalCache();
+      if (fs) {
+        fs.doc("weeks/" + week.id).set(clone(week), { merge: true })
+          .catch(() => showToast("تعذّر مزامنة الأسبوع مع السحابة", "warn"));
+      }
+    }
+
+    function saveEvaluationToStore(key, evalObj) {
+      STATE.evaluations[key] = evalObj;
+      saveLocalCache();
+      if (fs) {
+        return fs.doc("weekly_evaluations/" + key).set(clone(evalObj), { merge: true });
+      }
+      return Promise.resolve();
+    }
+
+    // تهيئة رموز الدخول الافتراضية في Firestore إن لم تكن موجودة (1111 للمشرف، 4455 لمدير النظام)
+    function ensureDefaultAdminCodes() {
+      if (!fs) return Promise.resolve();
+      return fs.collection("adm").get().then(qs => {
+        STATE.admDocs = qs.docs.map(d => ({ id: d.id, data: d.data() || {} }));
+        const hasSupervisor = STATE.admDocs.some(x => x.data.s == 1);
+        const hasOwner = STATE.admDocs.some(x => isOwnerDoc(x.id, x.data));
+        const tasks = [];
+        if (!hasSupervisor) {
+          tasks.push(fs.doc("adm/1111").set({ s: 1 }).then(() => {
+            STATE.admDocs.push({ id: "1111", data: { s: 1 } });
+          }));
+        }
+        if (!hasOwner) {
+          tasks.push(fs.doc("adm/4455").set({ o: 1 }).then(() => {
+            STATE.admDocs.push({ id: "4455", data: { o: 1 } });
+          }));
+        }
+        return Promise.all(tasks);
+      }).catch(() => {
+        if (!STATE.admDocs.length) {
+          STATE.admDocs = [
+            { id: "1111", data: { s: 1 } },
+            { id: "4455", data: { o: 1 } }
+          ];
+        }
+      });
+    }
+
+    // بدء المزامنة السحابية الدائمة للمشرف ومدير النظام
+    function startAdminRealtimeListeners() {
+      fbUnsubs.forEach(u => u());
+      fbUnsubs = [];
+
+      // 1. بنود التقييم
+      fbUnsubs.push(fs.doc("config/main").onSnapshot(snap => {
+        STATE.cloudState = STATE.online ? "connected" : "offline";
+        if (snap.exists && snap.data().items) {
+          STATE.config = Object.assign({}, STATE.config, snap.data());
+          saveLocalCache();
+          render();
+        }
+      }, () => { STATE.cloudState = "offline"; render(); }));
+
+      // 2. الحلقات
+      fbUnsubs.push(fs.collection("halaqat").onSnapshot(qs => {
+        STATE.halaqat = qs.docs.map(d => Object.assign({ id: d.id, archived: false }, d.data()))
+          .sort((a, b) => (a.c || 0) - (b.c || 0));
+        saveLocalCache();
+        render();
+      }, () => {}));
+
+      // 3. الأسابيع المستقلة
+      fbUnsubs.push(fs.collection("weeks").onSnapshot(qs => {
+        STATE.weeks = qs.docs.map(d => Object.assign({ id: d.id }, d.data()))
+          .sort((a, b) => a.number - b.number);
+        saveLocalCache();
+        render();
+      }, () => {}));
+
+      // 4. التقييمات الأسبوعية
+      fbUnsubs.push(fs.collection("weekly_evaluations").onSnapshot(qs => {
+        const map = {};
+        qs.docs.forEach(d => { map[d.id] = d.data(); });
+        STATE.evaluations = map;
+        saveLocalCache();
+        render();
+      }, () => {}));
+
+      // 5. السجلات الشهرية القديمة (scores) للمحافظة عليها دون حذف
+      fbUnsubs.push(fs.collection("scores").onSnapshot(qs => {
+        const legacy = {};
+        qs.docs.forEach(d => { legacy[d.id] = d.data(); });
+        STATE.legacyScores = legacy;
+        saveLocalCache();
+        render();
+      }, () => {}));
+
+      // 6. رموز الدخول adm
+      fbUnsubs.push(fs.collection("adm").onSnapshot(qs => {
+        STATE.admDocs = qs.docs.map(d => ({ id: d.id, data: d.data() || {} }));
+        saveLocalCache();
+        render();
+      }, () => {}));
+
+      // 7. سجل العمليات
+      fbUnsubs.push(fs.collection("audit_logs").orderBy("timestamp", "desc").limit(100).onSnapshot(qs => {
+        STATE.auditLogs = qs.docs.map(d => d.data());
+        saveLocalCache();
+        render();
+      }, () => {}));
+    }
+
+    // تحميل بيانات المعلم المستقلة فقط (عزل تام عن باقي الحلقات)
+    function loadTeacherRealtime(tokenId) {
+      fbUnsubs.forEach(u => u());
+      fbUnsubs = [];
+      STATE.teacherLoaded = false;
+      render();
+
+      // قراءة الإعدادات والحلقة المحددة فقط والأسابيع والتقييمات الخاصة بهذه الحلقة فقط
+      fbUnsubs.push(fs.doc("config/main").onSnapshot(snap => {
+        if (snap.exists && snap.data().items) {
+          STATE.config = Object.assign({}, STATE.config, snap.data());
+          render();
+        }
+      }, () => {}));
+
+      fbUnsubs.push(fs.doc("halaqat/" + tokenId).onSnapshot(snap => {
+        STATE.cloudState = STATE.online ? "connected" : "offline";
+        STATE.teacherLoaded = true;
+        if (snap.exists) {
+          STATE.halaqat = [Object.assign({ id: snap.id, archived: false }, snap.data())];
+        } else {
+          STATE.halaqat = [];
+        }
+        render();
+      }, () => {
+        STATE.teacherLoaded = true;
+        STATE.cloudState = "offline";
+        render();
+      }));
+
+      fbUnsubs.push(fs.collection("weeks").onSnapshot(qs => {
+        STATE.weeks = qs.docs.map(d => Object.assign({ id: d.id }, d.data()))
+          .sort((a, b) => a.number - b.number);
+        render();
+      }, () => {}));
+
+      fbUnsubs.push(fs.collection("weekly_evaluations").where("halaqaId", "==", tokenId).onSnapshot(qs => {
+        const map = {};
+        qs.docs.forEach(d => { map[d.id] = d.data(); });
+        STATE.evaluations = map;
+        render();
+      }, () => {}));
+    }
+
+    // تهيئة Firebase الدائمة عند فتح التطبيق
+    function initPermanentFirebase() {
+      loadLocalCache();
+      try {
+        fbApp = firebase.initializeApp(FIREBASE_CONFIG);
+        fs = firebase.firestore();
+        au = firebase.auth();
+
+        // تفعيل التخزين المؤقت لـ Firestore لدعم العمل عند ضعف الشبكة
+        fs.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+
+        // التحقق من حالة الرابط (هل هو رابط معلم أم دخول إداري)
+        if (STATE.teacherToken) {
+          STATE.role = "teacher";
+          STATE.authLoading = false;
+          // تسجيل دخول مجهول إن لزم لقواعد الأمان
+          (au.currentUser ? Promise.resolve(au.currentUser) : au.signInAnonymously().catch(() => null))
+            .finally(() => {
+              loadTeacherRealtime(STATE.teacherToken);
+            });
+          return;
+        }
+
+        // متابعة حالة مصادقة المشرف / مدير النظام
+        au.onAuthStateChanged(user => {
+          if (!user) {
+            STATE.role = "guest";
+            STATE.authLoading = false;
+            STATE.cloudState = STATE.online ? "connected" : "offline";
+            ensureDefaultAdminCodes();
+            render();
+            return;
+          }
+          fs.doc("admins/" + user.uid).get().then(adminDoc => {
+            if (!adminDoc.exists) {
+              STATE.role = "guest";
+              STATE.authLoading = false;
+              ensureDefaultAdminCodes();
+              render();
+              return;
+            }
+            const code = (adminDoc.data() || {}).code;
+            STATE.currentCode = code;
+            return ensureDefaultAdminCodes().then(() => fs.doc("adm/" + code).get()).then(admDoc => {
+              if (!admDoc.exists) {
+                STATE.role = "guest";
+                STATE.authLoading = false;
+                render();
+                return;
+              }
+              const isOwn = isOwnerDoc(admDoc.id, admDoc.data());
+              STATE.role = isOwn ? "owner" : "supervisor";
+              STATE.authLoading = false;
+              STATE.cloudState = STATE.online ? "connected" : "offline";
+              startAdminRealtimeListeners();
+              render();
+            });
+          }).catch(() => {
+            STATE.role = "guest";
+            STATE.authLoading = false;
+            render();
+          });
+        });
+      } catch (e) {
+        console.error(e);
+        STATE.cloudState = "offline";
+        STATE.authLoading = false;
+        render();
+      }
+    }
+
+    // 9. معالجة المسارات (رابط المعلم #t-{id} مقابل الدخول الإداري)
+    function resolveInitialRoute() {
+      const hash = location.hash || "";
+      if (hash === "#admin") {
+        try { localStorage.removeItem("qk"); } catch (e) {}
+        history.replaceState(null, "", location.pathname + location.search);
+        STATE.teacherToken = null;
+        return;
+      }
+      const m = /^#t-([a-zA-Z0-9_-]+)$/.exec(hash);
+      if (m) {
+        STATE.teacherToken = m[1];
+        try { localStorage.setItem("qk", m[1]); } catch (e) {}
+        return;
+      }
+      try {
+        const savedToken = localStorage.getItem("qk");
+        if (savedToken) {
+          STATE.teacherToken = savedToken;
+        }
+      } catch (e) {}
+    }
+
+    // تسجيل الدخول بالرمز (1111 للمشرف، 4455 لمدير النظام، أو الرمز المعدّل)
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("login-code-input");
+      const btn = document.getElementById("login-submit-btn");
+      const code = input.value.trim();
+      if (!code) return;
+
+      btn.disabled = true;
+      btn.textContent = "جارٍ التحقق…";
+
+      ensureDefaultAdminCodes()
+        .then(() => (au.currentUser ? Promise.resolve(au.currentUser) : au.signInAnonymously().then(r => r.user)))
+        .then(u => {
+          if (!u) throw new Error("no_auth");
+          return fs.doc("admins/" + u.uid).set({ code }).then(() => fs.doc("adm/" + code).get());
+        })
+        .then(admDoc => {
+          if (!admDoc.exists) {
+            throw new Error("invalid_code");
+          }
+          const isOwn = isOwnerDoc(admDoc.id, admDoc.data());
+          STATE.currentCode = code;
+          STATE.role = isOwn ? "owner" : "supervisor";
+          STATE.activeTab = "dashboard";
+          try { localStorage.removeItem("qk"); } catch (err) {}
+          startAdminRealtimeListeners();
+          logAudit("تسجيل دخول إلى المنصة", isOwn ? "مدير النظام" : "المشرف");
+          showToast("تم تسجيل الدخول بنجاح ✓");
+          render();
+        })
+        .catch(() => {
+          // دعم احتياطي في حال انقطاع الشبكة التام ومطابقة الرمز المخزن محلياً
+          const cachedAdm = STATE.admDocs.find(x => x.id === code);
+          if (!STATE.online && cachedAdm) {
+            const isOwn = isOwnerDoc(cachedAdm.id, cachedAdm.data);
+            STATE.currentCode = code;
+            STATE.role = isOwn ? "owner" : "supervisor";
+            STATE.activeTab = "dashboard";
+            showToast("تم الدخول في وضع عدم الاتصال ✓", "info");
+            render();
+            return;
+          }
+          btn.disabled = false;
+          btn.textContent = "دخول";
+          showToast("رمز الدخول غير صحيح", "error");
+        });
+    }
+
+    function handleLogout() {
+      fbUnsubs.forEach(u => u());
+      fbUnsubs = [];
+      try { localStorage.removeItem("qk"); } catch (e) {}
+      STATE.role = "guest";
+      STATE.currentCode = null;
+      STATE.teacherToken = null;
+      if (au) {
+        au.signOut().catch(() => {});
+      }
+      history.replaceState(null, "", location.pathname + location.search);
+      render();
+    }
+
+    function toggleDarkMode() {
+      STATE.dark = !STATE.dark;
+      localStorage.setItem("qimam_dark", STATE.dark ? "1" : "0");
+      document.documentElement.classList.toggle("dark", STATE.dark);
+      render();
+    }
+
+    // 10. المحرك الرياضي للتقييم النسبي وحساب الفترات
+    function calculateWeekResults(weekId) {
+      const week = STATE.weeks.find(w => w.id === weekId);
+      if (!week) return [];
+      const items = (week.weightsSnapshot && week.weightsSnapshot.items)
+        ? week.weightsSnapshot.items
+        : (Array.isArray(week.weightsSnapshot) ? week.weightsSnapshot : STATE.config.items);
+      const totalWeight = items.reduce((s, it) => s + (parseFloat(it.w) || 0), 0);
+      const activeHalaqat = STATE.halaqat.filter(h => !h.archived);
+
+      const halaqaStats = activeHalaqat.map(h => {
+        const ev = STATE.evaluations[`${h.id}_${weekId}`];
+        const isSubmitted = ev && ev.status === "submitted";
+        const isDraft = ev && ev.status === "draft";
+        const averages = {};
+        const rawSums = {};
+        items.forEach(it => {
+          const raw = ev && ev.t && ev.t[it.id] != null ? parseFloat(ev.t[it.id]) : null;
+          rawSums[it.id] = raw;
+          averages[it.id] = (raw != null && h.n > 0) ? (raw / h.n) : null;
+        });
+        return {
+          halaqa: h,
+          eval: ev || null,
+          status: isSubmitted ? "submitted" : (isDraft ? "draft" : "pending"),
+          rawSums,
+          averages
+        };
+      });
+
+      const maxAverages = {};
+      items.forEach(it => {
+        const validAvgs = halaqaStats
+          .filter(s => s.status === "submitted" && s.averages[it.id] != null && s.averages[it.id] > 0)
+          .map(s => s.averages[it.id]);
+        maxAverages[it.id] = validAvgs.length ? Math.max(...validAvgs) : 0;
+      });
+
+      const computed = halaqaStats.map(s => {
+        const itemScores = {};
+        let totalScore = 0;
+        items.forEach(it => {
+          const w = parseFloat(it.w) || 0;
+          const avg = s.averages[it.id];
+          const mx = maxAverages[it.id];
+          let rel = 0;
+          if (s.status === "submitted" && avg != null && mx > 0) {
+            rel = (avg / mx) * w;
+          }
+          itemScores[it.id] = rel;
+          if (s.status === "submitted") totalScore += rel;
+        });
+        return {
+          ...s,
+          items,
+          totalWeight,
+          itemScores,
+          totalScore: s.status === "submitted" ? totalScore : null
+        };
+      });
+
+      computed.sort((a, b) => {
+        if (a.totalScore == null && b.totalScore == null) return 0;
+        if (a.totalScore == null) return 1;
+        if (b.totalScore == null) return -1;
+        return b.totalScore - a.totalScore;
+      });
+
+      const leaderScore = computed.length && computed[0].totalScore != null ? computed[0].totalScore : 0;
+      let rankCounter = 1;
+      computed.forEach(row => {
+        if (row.totalScore != null) {
+          row.rank = rankCounter++;
+          row.diffFromFirst = leaderScore - row.totalScore;
+        } else {
+          row.rank = null;
+          row.diffFromFirst = null;
+        }
+      });
+
+      return computed;
+    }
+
+    function getFilteredWeeksForReport() {
+      const sortedWeeks = [...STATE.weeks].sort((a, b) => a.number - b.number);
+      if (!sortedWeeks.length) return [];
+      const p = STATE.reportPreset;
+      if (p === "1w") return sortedWeeks.slice(-1);
+      if (p === "2w") return sortedWeeks.slice(-2);
+      if (p === "3w") return sortedWeeks.slice(-3);
+      if (p === "4w") return sortedWeeks.slice(-4);
+      if (p === "1m") return sortedWeeks.slice(-4);
+      if (p === "custom") {
+        return sortedWeeks.filter(w => {
+          const okStart = !STATE.reportCustomStart || w.startDate >= STATE.reportCustomStart;
+          const okEnd = !STATE.reportCustomEnd || w.endDate <= STATE.reportCustomEnd;
+          return okStart && okEnd;
+        });
+      }
+      return sortedWeeks;
+    }
+
+    function calculatePeriodResults(weeksList) {
+      const activeHalaqat = STATE.halaqat.filter(h => !h.archived);
+      const weekResultsMap = {};
+      weeksList.forEach(w => {
+        weekResultsMap[w.id] = calculateWeekResults(w.id);
+      });
+
+      const summary = activeHalaqat.map(h => {
+        const perWeek = weeksList.map(w => {
+          const found = (weekResultsMap[w.id] || []).find(r => r.halaqa.id === h.id);
+          return {
+            week: w,
+            score: found && found.status === "submitted" ? found.totalScore : null,
+            rank: found ? found.rank : null,
+            status: found ? found.status : "pending"
+          };
+        });
+
+        const completedScores = perWeek.filter(x => x.score != null).map(x => x.score);
+        const completedCount = completedScores.length;
+        const missingCount = weeksList.length - completedCount;
+        const periodAverage = completedCount > 0
+          ? completedScores.reduce((a, b) => a + b, 0) / completedCount
+          : null;
+        const completionRate = weeksList.length > 0
+          ? Math.round((completedCount / weeksList.length) * 100)
+          : 0;
+
+        return {
+          halaqa: h,
+          perWeek,
+          completedCount,
+          missingCount,
+          totalWeeks: weeksList.length,
+          completionRate,
+          periodAverage
+        };
+      });
+
+      summary.sort((a, b) => {
+        if (a.periodAverage == null && b.periodAverage == null) return 0;
+        if (a.periodAverage == null) return 1;
+        if (b.periodAverage == null) return -1;
+        return b.periodAverage - a.periodAverage;
+      });
+
+      let r = 1;
+      summary.forEach(s => {
+        s.rank = s.periodAverage != null ? r++ : null;
+      });
+
+      return summary;
+    }
+
+    // 11. الشريط العلوي الموحد (بدون أي أزرار ربط سحابي أو قوائم تبديل معاينة)
+    function renderTopHeader() {
+      const isConnected = STATE.online && STATE.cloudState !== "offline";
+      return `
+        <header class="sticky top-0 z-40 bg-brand-dark text-white shadow-md no-print border-b border-white/10">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- الهوية والشعار -->
+            <div class="flex items-center gap-3 min-w-0">
+              ${ICONS.logo}
+              <div class="min-w-0">
+                <h1 class="text-base sm:text-lg font-bold tracking-tight truncate leading-tight">قمم الحلقات</h1>
+                <p class="text-[11px] text-emerald-200/80 truncate hidden sm:block">نظام إدارة وتقييم حلقات تحفيظ القرآن الكريم</p>
+              </div>
+            </div>
+
+            <!-- مؤشر الاتصال السحابي وأزرار التحكم -->
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/10 text-xs">
+                <span class="w-2 h-2 rounded-full ${isConnected ? 'bg-emerald-400' : 'bg-amber-400'}"></span>
+                <span class="font-medium text-emerald-50">${isConnected ? "متصل بالسحابة" : "غير متصل"}</span>
+              </div>
+
+              <button onclick="toggleDarkMode()" aria-label="تبديل المظهر"
+                class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition border border-white/10">
+                ${STATE.dark ? ICONS.sun : ICONS.moon}
+              </button>
+
+              ${(STATE.role === "supervisor" || STATE.role === "owner") ? `
+                <button onclick="handleLogout()"
+                  class="px-3.5 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-100 border border-red-400/30 text-xs font-bold transition">
+                  خروج
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    // 12. شاشة الدخول النظيفة والآمنة (حقل الرمز وزر الدخول فقط)
+    function renderLoginScreen() {
+      return `
+        <main class="flex-1 flex items-center justify-center p-4 sm:p-6">
+          <div class="w-full max-w-md">
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-3xl p-7 sm:p-9 shadow-xl">
+              <div class="flex flex-col items-center text-center mb-7">
+                <div class="w-16 h-16 rounded-2xl bg-brand-light dark:bg-brand-dark/70 text-brand-dark dark:text-emerald-300 flex items-center justify-center mb-4 shadow-xs">
+                  ${ICONS.lock}
+                </div>
+                <h2 class="text-2xl font-bold text-brand-dark dark:text-emerald-300">تسجيل الدخول</h2>
+                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1.5">أدخل رمز الدخول الخاص بك للمتابعة إلى منصة قمم الحلقات</p>
+              </div>
+
+              <form onsubmit="handleLoginSubmit(event)" class="space-y-5">
+                <div>
+                  <label for="login-code-input" class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-2">رمز الدخول</label>
+                  <input id="login-code-input" type="password" dir="ltr" autocomplete="off" required placeholder="••••••••"
+                    class="w-full px-4 py-3.5 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-[#F6F4EE]/60 dark:bg-[#0D1411] text-center text-xl tracking-widest font-bold focus:outline-none focus:ring-2 focus:ring-brand-primary transition" />
+                </div>
+                <button id="login-submit-btn" type="submit"
+                  class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-dark text-white font-bold text-sm shadow-md transition">
+                  دخول
+                </button>
+              </form>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    // 13. بوابة المعلم المستقلة (لا تظهر إلا عند الدخول عبر رابط المعلم #t-{id})
+    function renderTeacherPortal() {
+      if (!STATE.teacherLoaded) {
+        return `
+          <main class="flex-1 flex items-center justify-center p-6">
+            <div class="text-center space-y-3">
+              <div class="w-10 h-10 border-4 border-brand-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
+              <p class="text-sm text-gray-500 dark:text-gray-400">جارٍ تحميل بيانات الحلقة…</p>
+            </div>
+          </main>
+        `;
+      }
+
+      const halaqa = STATE.halaqat.find(h => h.id === STATE.teacherToken);
+      if (!halaqa || halaqa.archived) {
+        return `
+          <main class="flex-1 max-w-xl mx-auto w-full p-4 flex items-center justify-center">
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-red-300 dark:border-red-800 rounded-3xl p-8 text-center shadow-lg w-full">
+              <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3">${ICONS.warn}</div>
+              <h2 class="text-lg font-bold text-red-700 dark:text-red-400 mb-2">الرابط غير صالح أو تم إيقاف الحلقة</h2>
+              <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">يرجى التواصل مع مشرف الحلقات للحصول على الرابط الصحيح المخصص لحلقتك.</p>
+            </div>
+          </main>
+        `;
+      }
+
+      const sortedWeeks = [...STATE.weeks].sort((a, b) => a.number - b.number);
+      const openWeeks = sortedWeeks.filter(w => w.isOpen);
+
+      const overdueWeeks = [];
+      const availableCurrentWeeks = [];
+      const completedHistory = [];
+
+      sortedWeeks.forEach((w, idx) => {
+        const ev = STATE.evaluations[`${halaqa.id}_${w.id}`];
+        const isDone = ev && ev.status === "submitted";
+        if (isDone) {
+          completedHistory.push({ week: w, eval: ev });
+        } else if (w.isOpen) {
+          const isLatestWeek = idx === sortedWeeks.length - 1;
+          if (!isLatestWeek) {
+            overdueWeeks.push({ week: w, eval: ev || null });
+          } else {
+            availableCurrentWeeks.push({ week: w, eval: ev || null });
+          }
+        }
+      });
+
+      const actionableWeeks = [
+        ...overdueWeeks.map(x => ({ ...x, isOverdue: true })),
+        ...availableCurrentWeeks.map(x => ({ ...x, isOverdue: false }))
+      ];
+      const lastCompleted = completedHistory.length ? completedHistory[completedHistory.length - 1] : null;
+
+      return `
+        <main class="flex-1 max-w-4xl mx-auto w-full p-4 sm:p-6 space-y-6">
+          <!-- بطاقة تعريف الحلقة والمعلم -->
+          <section class="bg-gradient-to-l from-brand-dark to-brand-primary text-white rounded-3xl p-6 shadow-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <span class="inline-block text-xs px-3 py-1 rounded-full bg-white/15 text-emerald-100">بوابة تقييم الحلقة</span>
+                <h2 class="text-2xl font-bold">${esc(halaqa.name)}</h2>
+                <p class="text-sm text-emerald-100">
+                  المعلم: <b>${esc(halaqa.teacher || "غير محدد")}</b> • عدد الطلاب: <b>${halaqa.n} طالباً</b>
+                </p>
+              </div>
+              <div class="bg-white/10 rounded-2xl px-5 py-3 text-center border border-white/15 shrink-0">
+                <div class="text-xs text-emerald-200">حالة التقييم</div>
+                <div class="text-base font-bold mt-0.5">
+                  ${actionableWeeks.length > 0 ? `${actionableWeeks.length} أسبوع مطلوب` : "مكتمل / غير متاح"}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- تنبيه التقييمات المتأخرة -->
+          ${overdueWeeks.length > 0 ? `
+            <div class="bg-amber-50 dark:bg-amber-950/50 border-r-4 border-amber-500 rounded-2xl p-4 sm:p-5 shadow-sm">
+              <div class="flex items-start gap-3">
+                <div class="text-amber-600 dark:text-amber-400 mt-0.5">${ICONS.warn}</div>
+                <div class="flex-1 space-y-2">
+                  <h3 class="text-sm font-bold text-amber-900 dark:text-amber-200">لديك تقييمات أسبوعية متأخرة، يرجى استكمالها</h3>
+                  <p class="text-xs text-amber-800 dark:text-amber-300 leading-relaxed">يمكنك استكمال جميع الأسابيع المتأخرة والمتاحة في هذه الجلسة. كل أسبوع يظهر في نموذج مستقل تماماً:</p>
+                  <ul class="space-y-1 text-xs font-semibold">
+                    ${overdueWeeks.map(x => `<li class="text-red-700 dark:text-red-300">• ${esc(x.week.title)} (${formatDateAr(x.week.startDate)} - ${formatDateAr(x.week.endDate)}): متأخر</li>`).join("")}
+                    ${availableCurrentWeeks.map(x => `<li class="text-emerald-700 dark:text-emerald-300">• ${esc(x.week.title)} (${formatDateAr(x.week.startDate)} - ${formatDateAr(x.week.endDate)}): متاح للتقييم</li>`).join("")}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          ` : ""}
+
+          <!-- حالة إغلاق التقييم -->
+          ${actionableWeeks.length === 0 ? `
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-3xl p-8 text-center shadow-sm">
+              <div class="w-14 h-14 rounded-2xl bg-brand-light dark:bg-emerald-950 text-brand-primary flex items-center justify-center mx-auto mb-4">
+                ${ICONS.weekly}
+              </div>
+              <h3 class="text-xl font-bold text-brand-dark dark:text-emerald-300 mb-2">التقييم الأسبوعي غير متاح حالياً</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-300 max-w-md mx-auto leading-relaxed">
+                ${openWeeks.length === 0
+                  ? "التقييم الأسبوعي مغلق حالياً من إدارة النظام، وسيظهر نموذج الإدخال فور فتح الأسبوع الجديد."
+                  : "تم اعتماد جميع التقييمات الأسبوعية المفتوحة لحلقتك بنجاح."}
+              </p>
+              ${lastCompleted ? `
+                <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#F6F4EE] dark:bg-white/5 text-xs text-gray-700 dark:text-gray-300">
+                  <span>آخر أسبوع تم تقييمه:</span>
+                  <b>${esc(lastCompleted.week.title)}</b>
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">معتمد ✓</span>
+                </div>
+              ` : ""}
+            </div>
+          ` : `
+            <div class="space-y-6">
+              ${actionableWeeks.map(entry => renderTeacherWeekForm(halaqa, entry.week, entry.eval, entry.isOverdue)).join("")}
+            </div>
+          `}
+
+          <!-- سجل التقييمات السابقة -->
+          <section class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
+            <h3 class="text-base font-bold text-brand-dark dark:text-emerald-300 mb-3">سجل التقييمات السابقة لحلقتك</h3>
+            ${completedHistory.length === 0 ? `
+              <p class="text-xs text-gray-500 dark:text-gray-400">لا توجد تقييمات معتمدة سابقة مسجلة لهذه الحلقة بعد.</p>
+            ` : `
+              <div class="overflow-x-auto">
+                <table class="w-full min-w-[520px] text-xs text-right">
+                  <thead>
+                    <tr class="bg-brand-light dark:bg-emerald-950/60 text-brand-dark dark:text-emerald-200">
+                      <th class="p-3 rounded-tr-xl">الأسبوع</th>
+                      <th class="p-3">الفترة</th>
+                      <th class="p-3">الحالة</th>
+                      <th class="p-3 rounded-tl-xl">تاريخ الإرسال</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E2DDD0] dark:divide-[#25362E]">
+                    ${completedHistory.map(item => `
+                      <tr>
+                        <td class="p-3 font-bold">${esc(item.week.title)}</td>
+                        <td class="p-3 text-gray-500">${formatDateAr(item.week.startDate)} - ${formatDateAr(item.week.endDate)}</td>
+                        <td class="p-3"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">معتمد ومقفل</span></td>
+                        <td class="p-3 text-gray-500">${formatDateTimeAr(item.eval.submittedAt)}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </section>
+        </main>
+      `;
+    }
+
+    function renderTeacherWeekForm(halaqa, week, existingEval, isOverdue) {
+      const items = (week.weightsSnapshot && week.weightsSnapshot.items)
+        ? week.weightsSnapshot.items
+        : (Array.isArray(week.weightsSnapshot) ? week.weightsSnapshot : STATE.config.items);
+      const key = `${halaqa.id}_${week.id}`;
+      const savedT = (existingEval && existingEval.t) || {};
+
+      return `
+        <div class="card-surface bg-white dark:bg-[#15201B] border-2 ${isOverdue ? 'border-amber-400/80' : 'border-brand-primary/40'} rounded-3xl p-5 sm:p-6 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[#E2DDD0] dark:border-[#25362E]">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-bold text-brand-dark dark:text-emerald-300">${esc(week.title)}</h3>
+                <span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${isOverdue ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800'}">
+                  ${isOverdue ? "متأخر - مطلوب استكماله" : "متاح للتقييم"}
+                </span>
+              </div>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                من ${formatDateAr(week.startDate)} إلى ${formatDateAr(week.endDate)} • عدد الطلاب: <b>${halaqa.n}</b>
+              </p>
+            </div>
+            <span id="save-ind-${esc(key)}" class="inline-flex items-center text-xs px-3 py-1.5 rounded-xl bg-[#F6F4EE] dark:bg-white/5 text-gray-600 dark:text-gray-300 font-medium">
+              ${existingEval ? "محفوظ كمسودة ✓" : "بانتظار الإدخال"}
+            </span>
+          </div>
+
+          <div class="bg-[#F6F4EE]/80 dark:bg-white/5 rounded-2xl p-3.5 mb-4 text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
+            <b>طريقة الإدخال:</b> أدخل <u>مجموع درجات جميع طلاب الحلقة (${halaqa.n} طالب)</u> في كل بند، وسيحسب النظام متوسط الطالب تلقائياً (المجموع ÷ ${halaqa.n}).
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[460px] text-sm">
+              <thead>
+                <tr class="bg-brand-light dark:bg-emerald-950/60 text-brand-dark dark:text-emerald-200 text-xs">
+                  <th class="p-3 text-right rounded-tr-xl">البند</th>
+                  <th class="p-3 text-center">الوزن</th>
+                  <th class="p-3 text-center">مجموع درجات الطلاب</th>
+                  <th class="p-3 text-center rounded-tl-xl">متوسط الطالب</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E2DDD0] dark:divide-[#25362E]">
+                ${items.map(it => {
+                  const val = savedT[it.id] != null ? savedT[it.id] : "";
+                  const avg = val !== "" && halaqa.n > 0 ? (parseFloat(val) / halaqa.n).toFixed(2) : "0.00";
+                  const maxAllowed = halaqa.n * 100;
+                  return `
+                    <tr>
+                      <td class="p-3 font-semibold text-gray-800 dark:text-gray-100">${esc(it.n)}</td>
+                      <td class="p-3 text-center">
+                        <span class="px-2.5 py-1 rounded-lg bg-brand-beige dark:bg-white/10 text-xs font-bold">${it.w}%</span>
+                      </td>
+                      <td class="p-3 text-center">
+                        <input type="number" inputmode="decimal" step="any" min="0" max="${maxAllowed}"
+                          value="${val}" placeholder="0"
+                          oninput="handleTeacherScoreInput('${esc(halaqa.id)}', '${esc(week.id)}', '${esc(it.id)}', this.value, ${halaqa.n})"
+                          class="w-28 sm:w-32 px-3 py-2 text-center font-bold rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-white dark:bg-[#0D1411] focus:outline-none focus:ring-2 focus:ring-brand-primary" />
+                      </td>
+                      <td class="p-3 text-center font-bold text-brand-primary dark:text-emerald-400" id="avg-${esc(key)}-${esc(it.id)}">
+                        ${avg}
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-[#E2DDD0] dark:border-[#25362E] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="text-xs text-gray-500 dark:text-gray-400">
+              تُحفظ المدخلات تلقائياً كمسودة، وبعد الاعتماد يُقفل الأسبوع لحماية البيانات.
+            </span>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button onclick="saveTeacherDraftManual('${esc(halaqa.id)}', '${esc(week.id)}')"
+                class="px-4 py-2.5 rounded-xl border border-brand-primary text-brand-primary dark:text-emerald-300 text-xs font-bold hover:bg-brand-light/60 transition">
+                حفظ كمسودة
+              </button>
+              <button onclick="confirmTeacherSubmit('${esc(halaqa.id)}', '${esc(week.id)}')"
+                class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-dark text-white text-xs font-bold shadow-md transition">
+                اعتماد وإرسال التقييم ✓
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    let draftTimers = {};
+    function handleTeacherScoreInput(halaqaId, weekId, itemId, rawVal, studentCount) {
+      const key = `${halaqaId}_${weekId}`;
+      const week = STATE.weeks.find(w => w.id === weekId);
+      if (!week || !week.isOpen) {
+        showToast("هذا الأسبوع مغلق ولا يمكن تعديله", "error");
+        return;
+      }
+      const existing = STATE.evaluations[key];
+      if (existing && existing.status === "submitted") {
+        showToast("تم اعتماد هذا الأسبوع مسبقاً ولا يمكن تعديله", "error");
+        return;
+      }
+
+      let num = parseFloat(rawVal);
+      if (rawVal !== "" && (isNaN(num) || num < 0)) {
+        showToast("لا يُسمح بالقيم السالبة أو غير المنطقية", "warn");
+        return;
+      }
+      if (rawVal !== "" && num > studentCount * 100) {
+        showToast(`القيمة المدخلة تتجاوز الحد الأقصى المسموح (${studentCount * 100})`, "warn");
+        return;
+      }
+
+      const avgEl = document.getElementById(`avg-${key}-${itemId}`);
+      if (avgEl) {
+        avgEl.textContent = (rawVal !== "" && studentCount > 0) ? (num / studentCount).toFixed(2) : "0.00";
+      }
+
+      const indEl = document.getElementById(`save-ind-${key}`);
+      if (indEl) indEl.textContent = "جارٍ الحفظ التلقائي…";
+
+      if (!STATE.evaluations[key]) {
+        STATE.evaluations[key] = {
+          halaqaId,
+          weekId,
+          status: "draft",
+          t: {},
+          weightsSnapshot: clone(week.weightsSnapshot || STATE.config.items),
+          updatedAt: new Date().toISOString()
+        };
+      }
+      if (rawVal === "") {
+        delete STATE.evaluations[key].t[itemId];
+      } else {
+        STATE.evaluations[key].t[itemId] = num;
+      }
+      STATE.evaluations[key].updatedAt = new Date().toISOString();
+
+      clearTimeout(draftTimers[key]);
+      draftTimers[key] = setTimeout(() => {
+        saveEvaluationToStore(key, STATE.evaluations[key]).then(() => {
+          const el = document.getElementById(`save-ind-${key}`);
+          if (el) el.textContent = "تم الحفظ التلقائي ✓";
+        });
+      }, 450);
+    }
+
+    function saveTeacherDraftManual(halaqaId, weekId) {
+      const key = `${halaqaId}_${weekId}`;
+      const week = STATE.weeks.find(w => w.id === weekId);
+      if (!STATE.evaluations[key]) {
+        STATE.evaluations[key] = {
+          halaqaId, weekId, status: "draft", t: {},
+          weightsSnapshot: clone(week.weightsSnapshot || STATE.config.items),
+          updatedAt: new Date().toISOString()
+        };
+      }
+      saveEvaluationToStore(key, STATE.evaluations[key]).then(() => {
+        showToast("تم حفظ المسودة بنجاح ✓");
+        render();
+      });
+    }
+
+    function confirmTeacherSubmit(halaqaId, weekId) {
+      const halaqa = STATE.halaqat.find(h => h.id === halaqaId);
+      const week = STATE.weeks.find(w => w.id === weekId);
+      if (!halaqa || !week || !week.isOpen) return;
+
+      openConfirmModal({
+        title: "تأكيد اعتماد وإرسال التقييم الأسبوعي",
+        message: `هل أنت متأكد من اعتماد وإرسال درجات (${halaqa.name}) لـ (${week.title})؟ بعد الاعتماد النهائي يُقفل التقييم ولا يمكن تعديله إلا بإذن المشرف.`,
+        confirmText: "نعم، اعتماد وإرسال نهائي",
+        onConfirm: () => {
+          if (!STATE.online) {
+            showToast("لا يمكن اعتماد التقييم النهائي دون اتصال بالإنترنت لضمان وصوله للسحابة", "error");
+            return;
+          }
+          const key = `${halaqaId}_${weekId}`;
+          const current = STATE.evaluations[key] || { halaqaId, weekId, t: {} };
+          current.status = "submitted";
+          current.weightsSnapshot = clone(week.weightsSnapshot || STATE.config.items);
+          current.submittedAt = new Date().toISOString();
+          current.updatedAt = new Date().toISOString();
+
+          saveEvaluationToStore(key, current).then(() => {
+            logAudit(`اعتماد تقييم ${week.title} - ${halaqa.name}`, halaqa.teacher || halaqa.name);
+            showToast("تم اعتماد وإرسال التقييم بنجاح ✓");
+            render();
+          }).catch(() => {
+            showToast("تعذّر إرسال التقييم، تحقق من الاتصال", "error");
+          });
+        }
+      });
+    }
+
+    // 14. الهيكل الملاحي للمشرف ومدير النظام (عزل تام للصلاحيات وبدون تداخل)
+    function renderAdminShell() {
+      const isOwner = STATE.role === "owner";
+      const navItems = [
+        { id: "dashboard", label: "لوحة التحكم", icon: ICONS.dashboard },
+        { id: "halaqat", label: "إدارة الحلقات", icon: ICONS.halaqat },
+        { id: "criteria", label: "بنود التقييم", icon: ICONS.criteria },
+        { id: "weekly", label: "التقييم الأسبوعي", icon: ICONS.weekly },
+        { id: "reports", label: "النتائج والتقارير", icon: ICONS.reports },
+        { id: "history", label: "سجل الحلقات", icon: ICONS.history }
+      ];
+      if (isOwner) {
+        navItems.push({ id: "admin", label: "إدارة النظام", icon: ICONS.admin });
+      }
+
+      // حماية إضافية: منع وصول المشرف لتبويب إدارة النظام
+      if (STATE.activeTab === "admin" && !isOwner) {
+        STATE.activeTab = "dashboard";
+      }
+
+      let contentHtml = "";
+      if (STATE.activeTab === "dashboard") contentHtml = renderDashboardTab();
+      else if (STATE.activeTab === "halaqat") contentHtml = renderHalaqatTab();
+      else if (STATE.activeTab === "criteria") contentHtml = renderCriteriaTab();
+      else if (STATE.activeTab === "weekly") contentHtml = renderWeeklyTab();
+      else if (STATE.activeTab === "reports") contentHtml = renderReportsTab();
+      else if (STATE.activeTab === "history") contentHtml = renderHistoryTab();
+      else if (STATE.activeTab === "admin" && isOwner) contentHtml = renderOwnerAdminTab();
+
+      return `
+        <div class="flex-1 flex flex-col lg:flex-row max-w-7xl mx-auto w-full min-w-0">
+          <!-- القائمة الجانبية لسطح المكتب (عرض ثابت 260px وبدون تداخل) -->
+          <aside class="hidden lg:block lg:w-[260px] shrink-0 p-4 no-print">
+            <nav class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-3 space-y-1.5 sticky top-20 shadow-sm">
+              <div class="px-3 py-2 text-xs font-bold text-gray-400">
+                ${isOwner ? "لوحة مدير النظام" : "لوحة المشرف"}
+              </div>
+              ${navItems.map(item => `
+                <button onclick="STATE.activeTab='${item.id}'; render()"
+                  class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition text-right ${STATE.activeTab === item.id ? 'bg-brand-primary text-white shadow-sm' : 'text-gray-700 dark:text-gray-300 hover:bg-brand-light/70 dark:hover:bg-white/5'}">
+                  ${item.icon}
+                  <span class="truncate">${item.label}</span>
+                </button>
+              `).join("")}
+            </nav>
+          </aside>
+
+          <!-- منطقة المحتوى الرئيسية -->
+          <main class="flex-1 p-4 sm:p-6 pb-24 lg:pb-10 min-w-0">
+            ${contentHtml}
+          </main>
+
+          <!-- شريط التنقل السفلي المتجاوب للجوال والآيباد -->
+          <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#15201B]/95 backdrop-blur-md border-t border-[#E2DDD0] dark:border-[#25362E] px-1 py-1.5 shadow-lg no-print">
+            <div class="grid ${isOwner ? 'grid-cols-7' : 'grid-cols-6'} gap-0.5 max-w-2xl mx-auto">
+              ${navItems.map(item => `
+                <button onclick="STATE.activeTab='${item.id}'; render()"
+                  class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-bold transition min-w-0 ${STATE.activeTab === item.id ? 'text-brand-primary dark:text-emerald-400 bg-brand-light/80 dark:bg-emerald-950/70' : 'text-gray-500 dark:text-gray-400'}">
+                  ${item.icon}
+                  <span class="mt-0.5 truncate w-full text-center">${item.label.split(" ")[0]}</span>
+                </button>
+              `).join("")}
+            </div>
+          </nav>
+        </div>
+      `;
+    }
+
+    // 15. تبويب 1: لوحة تحكم المشرف
+    function renderDashboardTab() {
+      const activeHalaqat = STATE.halaqat.filter(h => !h.archived);
+      const totalStudents = activeHalaqat.reduce((s, h) => s + (parseInt(h.n) || 0), 0);
+      const teachersCount = activeHalaqat.filter(h => h.teacher && h.teacher.trim()).length;
+      const sortedWeeks = [...STATE.weeks].sort((a, b) => a.number - b.number);
+      const currentWeek = sortedWeeks.length ? sortedWeeks[sortedWeeks.length - 1] : null;
+
+      let completedCount = 0;
+      const alerts = [];
+
+      if (currentWeek) {
+        activeHalaqat.forEach(h => {
+          const ev = STATE.evaluations[`${h.id}_${currentWeek.id}`];
+          if (ev && ev.status === "submitted") {
+            completedCount++;
+          } else {
+            alerts.push({
+              type: "warn",
+              text: `تأخر (${h.name} - ${h.teacher || "المعلم"}) في إرسال تقييم ${currentWeek.title}`
+            });
+          }
+        });
+      }
+
+      sortedWeeks.slice(0, -1).forEach(w => {
+        if (!w.isOpen) return;
+        activeHalaqat.forEach(h => {
+          const ev = STATE.evaluations[`${h.id}_${w.id}`];
+          if (!ev || ev.status !== "submitted") {
+            alerts.push({
+              type: "error",
+              text: `تقييم متأخر مفتوح: (${h.name}) لم يكمل ${w.title} بعد`
+            });
+          }
+        });
+      });
+
+      const completionPct = (currentWeek && activeHalaqat.length > 0)
+        ? Math.round((completedCount / activeHalaqat.length) * 100)
+        : 0;
+
+      const currentRanking = currentWeek ? calculateWeekResults(currentWeek.id) : [];
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-brand-dark dark:text-emerald-300">لوحة التحكم والمتابعة</h2>
+              <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">متابعة الحلقات ونسبة إنجاز التقييم الأسبوعي والترتيب العام</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="STATE.activeTab='weekly'; render()" class="px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-dark text-white text-xs font-bold shadow-sm transition">
+                إدارة الأسابيع ◂
+              </button>
+              <button onclick="STATE.activeTab='reports'; render()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] text-xs font-bold hover:border-brand-primary transition">
+                التقارير والنتائج
+              </button>
+            </div>
+          </div>
+
+          <!-- البطاقات الإحصائية -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-4 shadow-sm">
+              <div class="text-xs text-gray-500 dark:text-gray-400">الحلقات النشطة</div>
+              <div class="text-2xl font-bold text-brand-dark dark:text-emerald-300 mt-1">${activeHalaqat.length}</div>
+              <div class="text-[11px] text-emerald-600 mt-1">المعلمون: ${teachersCount}</div>
+            </div>
+
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-4 shadow-sm">
+              <div class="text-xs text-gray-500 dark:text-gray-400">إجمالي الطلاب</div>
+              <div class="text-2xl font-bold text-brand-dark dark:text-emerald-300 mt-1">${totalStudents}</div>
+              <div class="text-[11px] text-gray-500 mt-1">متوسط الحلقة: ${activeHalaqat.length ? Math.round(totalStudents / activeHalaqat.length) : 0}</div>
+            </div>
+
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-4 shadow-sm">
+              <div class="text-xs text-gray-500 dark:text-gray-400">الأسبوع الحالي</div>
+              <div class="text-sm sm:text-base font-bold text-brand-dark dark:text-emerald-300 mt-1 truncate">
+                ${currentWeek ? esc(currentWeek.title) : "لم يُنشأ بعد"}
+              </div>
+              <div class="mt-1">
+                ${currentWeek ? `
+                  <span class="text-[11px] px-2 py-0.5 rounded-full font-bold ${currentWeek.isOpen ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-200 text-gray-700'}">
+                    ${currentWeek.isOpen ? "مفتوح" : "مغلق"}
+                  </span>
+                ` : ""}
+              </div>
+            </div>
+
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-4 shadow-sm">
+              <div class="text-xs text-gray-500 dark:text-gray-400">إنجاز الأسبوع الحالي</div>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span class="text-2xl font-bold text-brand-primary dark:text-emerald-400">${completionPct}%</span>
+                <span class="text-xs text-gray-500">(${completedCount}/${activeHalaqat.length})</span>
+              </div>
+              <div class="w-full h-2 bg-gray-200 dark:bg-white/10 rounded-full mt-2 overflow-hidden">
+                <div class="h-full bg-brand-primary rounded-full transition-all" style="width: ${completionPct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- الرسوم البيانية التفاعلية -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
+              <h3 class="text-sm font-bold text-brand-dark dark:text-emerald-300 mb-1">مقارنة نتائج الحلقات (${currentWeek ? esc(currentWeek.title) : "—"})</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">الدرجة النسبية الإجمالية من 100% وفق الأوزان المعتمدة</p>
+              ${renderBarChartSVG(currentRanking)}
+            </div>
+
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
+              <h3 class="text-sm font-bold text-brand-dark dark:text-emerald-300 mb-1">منحنى تطور الحلقات عبر الأسابيع</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">متابعة مستوى الحلقات من أسبوع لآخر</p>
+              ${renderMultiLineChartSVG()}
+            </div>
+          </div>
+
+          <!-- التنبيهات ولوحة الشرف -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-brand-dark dark:text-emerald-300">مركز التنبيهات والمتابعة</h3>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">${alerts.length} تنبيه</span>
+              </div>
+              ${alerts.length === 0 ? `
+                <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-medium">
+                  جميع الحلقات أتمت تقييماتها المطلوبة بنجاح! لا توجد تأخيرات حالياً.
+                </div>
+              ` : `
+                <div class="space-y-2 max-h-56 overflow-y-auto">
+                  ${alerts.map(a => `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-xl text-xs ${a.type === 'error' ? 'bg-red-50 dark:bg-red-950/40 text-red-800 dark:text-red-300' : 'bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200'}">
+                      <span class="leading-relaxed">• ${esc(a.text)}</span>
+                      <button onclick="STATE.activeTab='weekly'; render()" class="underline font-bold shrink-0">متابعة</button>
+                    </div>
+                  `).join("")}
+                </div>
+              `}
+            </div>
+
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
+              <div class="flex items-center gap-2 mb-3">
+                ${ICONS.trophy}
+                <h3 class="text-sm font-bold text-brand-dark dark:text-emerald-300">ترتيب الأسبوع</h3>
+              </div>
+              <div class="space-y-2.5">
+                ${currentRanking.length === 0 ? `<p class="text-xs text-gray-400">لا توجد بيانات بعد.</p>` : currentRanking.slice(0, 5).map((r, i) => `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl ${i === 0 && r.totalScore != null ? 'bg-amber-50/80 dark:bg-amber-950/30 border border-amber-300/50' : 'bg-[#F6F4EE]/60 dark:bg-white/5'}">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-xs font-bold ${i === 0 && r.totalScore != null ? 'bg-brand-gold text-white' : 'bg-brand-primary/15 text-brand-dark dark:text-emerald-300'}">
+                        ${r.rank || "—"}
+                      </span>
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold truncate">${esc(r.halaqa.name)}</div>
+                        <div class="text-[10px] text-gray-500 truncate">${esc(r.halaqa.teacher || "")}</div>
+                      </div>
+                    </div>
+                    <div class="text-xs font-bold text-brand-primary dark:text-emerald-400 shrink-0">
+                      ${r.totalScore != null ? r.totalScore.toFixed(1) + "%" : "لم يُرسل"}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <!-- تغيير رمز المشرف (متاح للمشرف هنا، ولمدير النظام في صفحة إدارة النظام) -->
+          ${STATE.role === "supervisor" ? `
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
+              <h3 class="text-sm font-bold text-brand-dark dark:text-emerald-300 mb-2">تغيير رمز دخول المشرف</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">يمكنك تحديث رمز دخول المشرف (4 حروف إنجليزية أو أرقام على الأقل).</p>
+              <div class="flex flex-col sm:flex-row gap-2.5 max-w-md">
+                <input id="sup-self-code" dir="ltr" autocomplete="off" placeholder="رمز المشرف الجديد"
+                  class="flex-1 px-3.5 py-2.5 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-[#F6F4EE]/50 dark:bg-[#0D1411] text-sm" />
+                <button onclick="updateAccessCode('supervisor', 'sup-self-code')"
+                  class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-dark text-white text-xs font-bold shrink-0 transition">
+                  تحديث الرمز
+                </button>
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderBarChartSVG(rankingList) {
+      if (!rankingList || !rankingList.length) {
+        return `<p class="text-xs text-gray-400 py-8 text-center">لا توجد بيانات كافية للرسم البياني</p>`;
+      }
+      return `
+        <div class="space-y-3">
+          ${rankingList.map((r, idx) => {
+            const val = r.totalScore != null ? Math.min(100, Math.max(0, r.totalScore)) : 0;
+            return `
+              <div>
+                <div class="flex justify-between gap-2 text-xs mb-1">
+                  <span class="font-bold text-gray-700 dark:text-gray-200 truncate">${esc(r.halaqa.name)}</span>
+                  <span class="font-bold shrink-0 ${r.totalScore != null ? 'text-brand-primary dark:text-emerald-400' : 'text-gray-400'}">
+                    ${r.totalScore != null ? val.toFixed(2) + "%" : "بانتظار التقييم"}
+                  </span>
+                </div>
+                <div class="w-full h-3 bg-[#F6F4EE] dark:bg-white/10 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-500 ${idx === 0 && r.totalScore != null ? 'bg-brand-gold' : 'bg-brand-primary'}"
+                    style="width: ${val}%"></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderMultiLineChartSVG() {
+      const sortedWeeks = [...STATE.weeks].sort((a, b) => a.number - b.number);
+      const activeHalaqat = STATE.halaqat.filter(h => !h.archived);
+      if (sortedWeeks.length < 1 || !activeHalaqat.length) {
+        return `<p class="text-xs text-gray-400 py-8 text-center">أضف أسابيع وتقييمات لعرض منحنى التطور</p>`;
+      }
+
+      const palette = ["#1F6B4F", "#C59B27", "#2563EB", "#D97706", "#7C3AED", "#DB2777"];
+      const width = 460, height = 190, padL = 32, padR = 20, padT = 20, padB = 30;
+      const plotW = width - padL - padR;
+      const plotH = height - padT - padB;
+
+      const weekResults = sortedWeeks.map(w => calculateWeekResults(w.id));
+
+      const linesSvg = activeHalaqat.map((h, hIdx) => {
+        const color = palette[hIdx % palette.length];
+        const pts = [];
+        sortedWeeks.forEach((w, wIdx) => {
+          const found = weekResults[wIdx].find(r => r.halaqa.id === h.id);
+          if (found && found.totalScore != null) {
+            const x = sortedWeeks.length === 1
+              ? padL + plotW / 2
+              : padL + (wIdx / (sortedWeeks.length - 1)) * plotW;
+            const y = padT + plotH - (found.totalScore / 100) * plotH;
+            pts.push({ x, y, val: found.totalScore });
+          }
+        });
+        if (!pts.length) return "";
+        const poly = pts.map(p => `${p.x},${p.y}`).join(" ");
+        const circles = pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4" fill="${color}" stroke="#fff" stroke-width="1.5"><title>${esc(h.name)}: ${p.val.toFixed(1)}%</title></circle>`).join("");
+        return `
+          ${pts.length > 1 ? `<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />` : ""}
+          ${circles}
+        `;
+      }).join("");
+
+      const xLabels = sortedWeeks.map((w, wIdx) => {
+        const x = sortedWeeks.length === 1
+          ? padL + plotW / 2
+          : padL + (wIdx / (sortedWeeks.length - 1)) * plotW;
+        return `<text x="${x}" y="${height - 8}" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.65">أ${w.number}</text>`;
+      }).join("");
+
+      return `
+        <div>
+          <svg viewBox="0 0 ${width} ${height}" class="w-full h-44 overflow-visible">
+            ${[0, 50, 100].map(v => {
+              const y = padT + plotH - (v / 100) * plotH;
+              return `
+                <line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3" />
+                <text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="currentColor" opacity="0.5">${v}</text>
+              `;
+            }).join("")}
+            ${linesSvg}
+            ${xLabels}
+          </svg>
+          <div class="flex flex-wrap gap-3 mt-2 pt-2 border-t border-[#E2DDD0] dark:border-[#25362E]">
+            ${activeHalaqat.map((h, i) => `
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-medium">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${palette[i % palette.length]}"></span>
+                <span>${esc(h.name)}</span>
+              </span>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // 16. تبويب 2: إدارة الحلقات (بدون أزرار معاينة متداخلة، فقط نسخ ومشاركة رابط المعلم)
+    function renderHalaqatTab() {
+      const list = STATE.halaqat.filter(h => STATE.showArchived ? true : !h.archived);
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold text-brand-dark dark:text-emerald-300">إدارة الحلقات والمعلمين</h2>
+              <p class="text-xs text-gray-500 dark:text-gray-400">إضافة الحلقات وتعديل بياناتها ونسخ رابط المعلم المستقل لمشاركته</p>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer bg-white dark:bg-[#15201B] px-3.5 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] self-start">
+              <input type="checkbox" ${STATE.showArchived ? "checked" : ""} onchange="STATE.showArchived=this.checked; render()" class="rounded text-brand-primary" />
+              <span>عرض الحلقات المؤرشفة</span>
+            </label>
+          </div>
+
+          <!-- نموذج إضافة حلقة جديدة -->
+          <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
+            <h3 class="text-sm font-bold text-brand-dark dark:text-emerald-300 mb-3">إضافة حلقة جديدة</h3>
+            <form onsubmit="handleAddHalaqa(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <input id="new-h-name" required placeholder="اسم الحلقة (مثلاً: حلقة الإتقان)"
+                class="px-3.5 py-2.5 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-[#F6F4EE]/50 dark:bg-[#0D1411] text-sm" />
+              <input id="new-h-teacher" placeholder="اسم المعلم"
+                class="px-3.5 py-2.5 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-[#F6F4EE]/50 dark:bg-[#0D1411] text-sm" />
+              <input id="new-h-count" type="number" min="1" max="200" required placeholder="عدد الطلاب"
+                class="px-3.5 py-2.5 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-[#F6F4EE]/50 dark:bg-[#0D1411] text-sm" />
+              <button type="submit" class="py-2.5 px-4 rounded-xl bg-brand-primary hover:bg-brand-dark text-white text-sm font-bold shadow-sm transition">
+                + إضافة الحلقة
+              </button>
+            </form>
+          </div>
+
+          <!-- بطاقات الحلقات -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${list.length === 0 ? `
+              <div class="col-span-full card-surface bg-white dark:bg-[#15201B] rounded-2xl p-8 text-center text-sm text-gray-500">
+                لا توجد حلقات مسجلة في هذا العرض.
+              </div>
+            ` : list.map(h => {
+              const link = getHalaqaLink(h.id);
+              const waText = encodeURIComponent(`السلام عليكم ورحمة الله وبركاته\nأهلاً بك أستاذ ${h.teacher || ""}،\nهذا رابطك الخاص والمستقل لتقييم (${h.name}) في منصة قمم الحلقات:\n${link}`);
+              return `
+                <div class="card-surface bg-white dark:bg-[#15201B] border ${h.archived ? 'border-amber-400/50 opacity-85' : 'border-[#E2DDD0] dark:border-[#25362E]'} rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4">
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${h.archived ? 'bg-amber-100 text-amber-800' : 'bg-brand-light text-brand-dark'}">
+                        ${h.archived ? "مؤرشفة (السجل محفوظ)" : "نشطة"}
+                      </span>
+                      <button onclick="STATE.selectedHalaqaHistory='${esc(h.id)}'; STATE.activeTab='history'; render()"
+                        class="text-xs text-brand-primary dark:text-emerald-400 font-bold hover:underline">
+                        سجل أداء الحلقة ◂
+                      </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      <div>
+                        <label class="block text-[11px] text-gray-400 mb-1">اسم الحلقة</label>
+                        <input value="${esc(h.name)}" onchange="updateHalaqaField('${esc(h.id)}', 'name', this.value)"
+                          class="w-full px-2.5 py-2 rounded-lg border border-[#E2DDD0] dark:border-[#25362E] bg-transparent text-sm font-bold" />
+                      </div>
+                      <div>
+                        <label class="block text-[11px] text-gray-400 mb-1">المعلم</label>
+                        <input value="${esc(h.teacher || "")}" onchange="updateHalaqaField('${esc(h.id)}', 'teacher', this.value)"
+                          class="w-full px-2.5 py-2 rounded-lg border border-[#E2DDD0] dark:border-[#25362E] bg-transparent text-sm" />
+                      </div>
+                      <div>
+                        <label class="block text-[11px] text-gray-400 mb-1">عدد الطلاب</label>
+                        <input type="number" min="1" value="${h.n}" onchange="updateHalaqaField('${esc(h.id)}', 'n', this.value)"
+                          class="w-full px-2.5 py-2 rounded-lg border border-[#E2DDD0] dark:border-[#25362E] bg-transparent text-sm font-bold text-center" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- رابط المعلم المستقل لنسخه ومشاركته -->
+                  <div class="bg-[#F6F4EE]/80 dark:bg-white/5 rounded-xl p-3 space-y-2">
+                    <div class="text-[11px] text-gray-500 font-medium">رابط المعلم الخاص (يُرسل للمعلم فقط):</div>
+                    <div class="flex items-center gap-1.5">
+                      <input readonly dir="ltr" value="${esc(link)}" onclick="this.select()"
+                        class="flex-1 min-w-0 text-xs px-2.5 py-2 rounded-lg bg-white dark:bg-[#0D1411] border border-[#E2DDD0] dark:border-[#25362E] text-gray-600 dark:text-gray-300" />
+                      <button onclick="copyTextSafe('${esc(link)}')" title="نسخ الرابط"
+                        class="px-3 py-2 rounded-lg bg-brand-dark text-white text-xs font-bold hover:opacity-90 shrink-0 inline-flex items-center gap-1">
+                        ${ICONS.copy}
+                        <span>نسخ</span>
+                      </button>
+                      <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener"
+                        class="px-3 py-2 rounded-lg bg-[#25D366] text-white text-xs font-bold hover:opacity-90 shrink-0">
+                        واتساب
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- أزرار الأرشفة والحذف -->
+                  <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#E2DDD0] dark:border-[#25362E] text-xs">
+                    <button onclick="toggleArchiveHalaqa('${esc(h.id)}')"
+                      class="px-3 py-1.5 rounded-lg border border-amber-400/60 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/30 font-semibold transition">
+                      ${h.archived ? "استعادة من الأرشيف" : "أرشفة الحلقة"}
+                    </button>
+                    <button onclick="confirmDeleteHalaqa('${esc(h.id)}')"
+                      class="px-3 py-1.5 rounded-lg border border-red-300 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 font-semibold transition">
+                      حذف
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAddHalaqa(e) {
+      e.preventDefault();
+      const name = document.getElementById("new-h-name").value.trim();
+      const teacher = document.getElementById("new-h-teacher").value.trim();
+      const n = parseInt(document.getElementById("new-h-count").value);
+      if (!name || !(n > 0)) return;
+
+      const newH = {
+        id: generateToken(),
+        name,
+        teacher,
+        n,
+        archived: false,
+        c: Date.now()
+      };
+      STATE.halaqat.push(newH);
+      saveHalaqaToStore(newH);
+      logAudit(`إضافة حلقة جديدة: ${name} (${n} طالب)`);
+      showToast(`تمت إضافة "${name}" وتوليد رابط المعلم الخاص ✓`);
+      render();
+    }
+
+    function updateHalaqaField(id, field, value) {
+      const h = STATE.halaqat.find(x => x.id === id);
+      if (!h) return;
+      if (field === "n") {
+        const num = parseInt(value);
+        if (!(num > 0)) return;
+        h.n = num;
+      } else {
+        h[field] = value.trim();
+      }
+      saveHalaqaToStore(h);
+      logAudit(`تعديل بيانات الحلقة: ${h.name}`);
+      showToast("تم تحديث بيانات الحلقة ✓");
+    }
+
+    function toggleArchiveHalaqa(id) {
+      const h = STATE.halaqat.find(x => x.id === id);
+      if (!h) return;
+      h.archived = !h.archived;
+      h.archivedAt = h.archived ? new Date().toISOString() : null;
+      saveHalaqaToStore(h);
+      logAudit(`${h.archived ? "أرشفة" : "استعادة"} حلقة: ${h.name}`);
+      showToast(h.archived ? "تمت أرشفة الحلقة مع الحفاظ على سجلها التاريخي ✓" : "تمت استعادة الحلقة للعمل ✓");
+      render();
+    }
+
+    function confirmDeleteHalaqa(id) {
+      const h = STATE.halaqat.find(x => x.id === id);
+      if (!h) return;
+      openConfirmModal({
+        title: "تأكيد حذف أو أرشفة الحلقة",
+        message: `سياسة المنصة تفضّل «الأرشفة» للحفاظ على السجلات التاريخية للنتائج. هل تريد حذف (${h.name}) نهائياً من القائمة؟`,
+        confirmText: "حذف نهائي",
+        danger: true,
+        onConfirm: () => {
+          deleteHalaqaHardFromStore(id);
+          logAudit(`حذف حلقة: ${h.name}`);
+          showToast("تم حذف الحلقة", "warn");
+          render();
+        }
+      });
+    }
+
+    // 17. تبويب 3: بنود التقييم وأوزانها
+    function renderCriteriaTab() {
+      const sum = STATE.config.items.reduce((a, b) => a + (parseFloat(b.w) || 0), 0);
+      const isValid = Math.abs(sum - 100) < 0.001;
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-6">
+          <div>
+            <h2 class="text-xl font-bold text-brand-dark dark:text-emerald-300">إدارة بنود التقييم وأوزانها</h2>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">يشترط لاعتماد الأوزان أن يكون مجموعها 100% تماماً. التعديلات الجديدة تُطبق على الأسابيع القادمة ولا تغيّر النتائج التاريخية السابقة.</p>
+          </div>
+
+          <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm space-y-3">
+            ${STATE.config.items.map((item, idx) => `
+              <div class="flex items-center gap-2 p-2.5 rounded-xl bg-[#F6F4EE]/60 dark:bg-white/5 border border-[#E2DDD0] dark:border-[#25362E]">
+                <div class="flex flex-col gap-0.5 shrink-0">
+                  <button onclick="moveCriterion(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="text-[11px] px-1.5 py-0.5 rounded bg-white dark:bg-white/10 disabled:opacity-30">▲</button>
+                  <button onclick="moveCriterion(${idx}, 1)" ${idx === STATE.config.items.length - 1 ? "disabled" : ""} class="text-[11px] px-1.5 py-0.5 rounded bg-white dark:bg-white/10 disabled:opacity-30">▼</button>
+                </div>
+                <input value="${esc(item.n)}" onchange="editCriterionLocal('${esc(item.id)}', 'n', this.value)"
+                  class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-white dark:bg-[#0D1411] text-sm font-semibold" />
+                <div class="flex items-center gap-1 shrink-0">
+                  <input type="number" step="any" min="0" max="100" value="${item.w}"
+                    oninput="editCriterionLocal('${esc(item.id)}', 'w', this.value)"
+                    class="w-16 sm:w-20 px-2 py-2 text-center font-bold rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-white dark:bg-[#0D1411] text-sm" />
+                  <span class="text-xs font-bold text-gray-500">%</span>
+                </div>
+                <button onclick="removeCriterionLocal('${esc(item.id)}')"
+                  class="px-2.5 py-2 rounded-xl text-xs font-bold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 shrink-0">
+                  حذف
+                </button>
+              </div>
+            `).join("")}
+
+            <div class="pt-4 border-t border-[#E2DDD0] dark:border-[#25362E] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="addCriterionLocal()" class="px-4 py-2 rounded-xl border border-brand-primary text-brand-primary dark:text-emerald-300 text-xs font-bold hover:bg-brand-light/50 transition">
+                  + إضافة بند جديد
+                </button>
+                <button onclick="resetDefaultCriteria()" class="px-3 py-2 rounded-xl text-xs text-gray-500 hover:underline">
+                  استعادة البنود الافتراضية
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="px-3.5 py-2 rounded-xl text-xs font-bold ${isValid ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">
+                  المجموع: ${sum}% ${isValid ? "✓" : "(يجب 100%)"}
+                </div>
+                <button onclick="commitCriteriaChanges()" ${!isValid ? "disabled" : ""}
+                  class="px-5 py-2.5 rounded-xl text-xs font-bold text-white shadow-sm transition ${isValid ? 'bg-brand-primary hover:bg-brand-dark' : 'bg-gray-400 cursor-not-allowed'}">
+                  اعتماد وحفظ الأوزان
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function editCriterionLocal(id, key, val) {
+      const it = STATE.config.items.find(x => x.id === id);
+      if (!it) return;
+      it[key] = key === "w" ? (parseFloat(val) || 0) : val.trim();
+      render();
+    }
+
+    function addCriterionLocal() {
+      STATE.config.items.push({ id: "i" + (STATE.config.ni++), n: "بند تقييم جديد", w: 0 });
+      render();
+    }
+
+    function removeCriterionLocal(id) {
+      if (STATE.config.items.length <= 1) {
+        showToast("يجب أن يبقى بند واحد على الأقل", "warn");
+        return;
+      }
+      STATE.config.items = STATE.config.items.filter(x => x.id !== id);
+      render();
+    }
+
+    function moveCriterion(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= STATE.config.items.length) return;
+      const arr = STATE.config.items;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      render();
+    }
+
+    function resetDefaultCriteria() {
+      STATE.config.items = clone(DEFAULT_ITEMS);
+      render();
+      showToast("تمت استعادة البنود الافتراضية (اضغط اعتماد للحفظ)", "info");
+    }
+
+    function commitCriteriaChanges() {
+      const sum = STATE.config.items.reduce((a, b) => a + (parseFloat(b.w) || 0), 0);
+      if (Math.abs(sum - 100) >= 0.001) {
+        showToast("لا يمكن الاعتماد: مجموع الأوزان يجب أن يكون 100% تماماً", "error");
+        return;
+      }
+      saveConfigToStore();
+      logAudit("تحديث واعتماد بنود التقييم وأوزانها (المجموع 100%)");
+    }
+
+    // 18. تبويب 4: إدارة التقييم الأسبوعي والتحكم الجماعي
+    function renderWeeklyTab() {
+      const sortedWeeks = [...STATE.weeks].sort((a, b) => b.number - a.number);
+      const activeHalaqat = STATE.halaqat.filter(h => !h.archived);
+      const nextWeekNum = sortedWeeks.length ? Math.max(...sortedWeeks.map(w => w.number)) + 1 : 1;
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const plus7Str = new Date(Date.now() + 6 * 86400000).toISOString().slice(0, 10);
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold text-brand-dark dark:text-emerald-300">إدارة التقييم الأسبوعي</h2>
+              <p class="text-xs text-gray-500 dark:text-gray-400">إنشاء أسابيع التقييم المستقلة، وفتح أو إغلاق التقييم لجميع المعلمين دفعة واحدة</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="bulkToggleAllWeeks(true)"
+                class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition">
+                فتح التقييم للجميع
+              </button>
+              <button onclick="bulkToggleAllWeeks(false)"
+                class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold shadow-sm transition">
+                إغلاق التقييم عن الجميع
+              </button>
+            </div>
+          </div>
+
+          <!-- إنشاء أسبوع جديد -->
+          <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
+            <h3 class="text-sm font-bold text-brand-dark dark:text-emerald-300 mb-3">إنشاء أسبوع تقييم جديد</h3>
+            <form onsubmit="handleCreateNewWeek(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">رقم الأسبوع</label>
+                <input id="wk-num" type="number" min="1" required value="${nextWeekNum}"
+                  class="w-full px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-[#F6F4EE]/50 dark:bg-[#0D1411] text-sm font-bold" />
+              </div>
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] text-gray-400 mb-1">عنوان الأسبوع</label>
+                <input id="wk-title" required value="الأسبوع ${nextWeekNum}"
+                  class="w-full px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-[#F6F4EE]/50 dark:bg-[#0D1411] text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">تاريخ البداية</label>
+                <input id="wk-start" type="date" required value="${todayStr}"
+                  class="w-full px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-[#F6F4EE]/50 dark:bg-[#0D1411] text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">تاريخ النهاية</label>
+                <input id="wk-end" type="date" required value="${plus7Str}"
+                  class="w-full px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-[#F6F4EE]/50 dark:bg-[#0D1411] text-sm" />
+              </div>
+              <div class="sm:col-span-2 lg:col-span-5 flex justify-end pt-1">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-dark text-white text-xs font-bold shadow-sm transition">
+                  + إنشاء وفتح الأسبوع لجميع المعلمين
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- بطاقات الأسابيع -->
+          <div class="space-y-4">
+            ${sortedWeeks.length === 0 ? `
+              <div class="card-surface bg-white dark:bg-[#15201B] rounded-2xl p-8 text-center text-sm text-gray-500">
+                لا توجد أسابيع منشأة بعد. أنشئ الأسبوع الأول من النموذج أعلاه.
+              </div>
+            ` : sortedWeeks.map(w => {
+              const submitted = activeHalaqat.filter(h => {
+                const ev = STATE.evaluations[`${h.id}_${w.id}`];
+                return ev && ev.status === "submitted";
+              });
+              return `
+                <div class="card-surface bg-white dark:bg-[#15201B] border ${w.isOpen ? 'border-brand-primary/50' : 'border-[#E2DDD0] dark:border-[#25362E]'} rounded-2xl p-5 shadow-sm">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-3 border-b border-[#E2DDD0] dark:border-[#25362E]">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h4 class="text-base font-bold text-brand-dark dark:text-emerald-300">${esc(w.title)}</h4>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${w.isOpen ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-200 dark:bg-white/10 text-gray-700 dark:text-gray-300'}">
+                          ${w.isOpen ? "مفتوح لجميع المعلمين" : "مغلق"}
+                        </span>
+                      </div>
+                      <p class="text-xs text-gray-500 mt-1">
+                        الفترة: ${formatDateAr(w.startDate)} إلى ${formatDateAr(w.endDate)} • المنجز: <b>${submitted.length} من ${activeHalaqat.length}</b>
+                      </p>
+                    </div>
+
+                    <button onclick="toggleSingleWeek('${esc(w.id)}')"
+                      class="px-3.5 py-2 rounded-xl text-xs font-bold transition self-start sm:self-auto shrink-0 ${w.isOpen ? 'bg-amber-100 text-amber-900 hover:bg-amber-200' : 'bg-brand-primary text-white hover:bg-brand-dark'}">
+                      ${w.isOpen ? "إغلاق هذا الأسبوع" : "إعادة فتح هذا الأسبوع"}
+                    </button>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                    ${activeHalaqat.map(h => {
+                      const ev = STATE.evaluations[`${h.id}_${w.id}`];
+                      const st = ev ? ev.status : "pending";
+                      return `
+                        <div class="p-3 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-[#F6F4EE]/40 dark:bg-white/5 flex items-center justify-between gap-2">
+                          <div class="min-w-0">
+                            <div class="text-xs font-bold truncate">${esc(h.name)}</div>
+                            <div class="text-[11px] text-gray-500 truncate">${esc(h.teacher || "")}</div>
+                          </div>
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            ${st === "submitted" ? `
+                              <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">معتمد ✓</span>
+                              <button onclick="reopenSingleHalaqaEval('${esc(h.id)}', '${esc(w.id)}')"
+                                class="text-[11px] underline text-gray-500 hover:text-brand-primary">تعديل</button>
+                            ` : st === "draft" ? `
+                              <span class="text-[11px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-bold">مسودة</span>
+                            ` : `
+                              <span class="text-[11px] px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold">متأخر</span>
+                            `}
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleCreateNewWeek(e) {
+      e.preventDefault();
+      const num = parseInt(document.getElementById("wk-num").value);
+      const title = document.getElementById("wk-title").value.trim();
+      const startDate = document.getElementById("wk-start").value;
+      const endDate = document.getElementById("wk-end").value;
+
+      if (STATE.weeks.some(w => w.number === num)) {
+        showToast(`الأسبوع رقم (${num}) موجود مسبقاً`, "warn");
+        return;
+      }
+
+      const newWeek = {
+        id: "w" + num + "_" + Date.now().toString(36),
+        number: num,
+        title,
+        startDate,
+        endDate,
+        isOpen: true,
+        weightsSnapshot: clone(STATE.config.items),
+        createdAt: new Date().toISOString()
+      };
+      STATE.weeks.push(newWeek);
+      saveWeekToStore(newWeek);
+      logAudit(`إنشاء وفتح أسبوع جديد: ${title}`);
+      showToast(`تم إنشاء وفتح "${title}" لجميع المعلمين ✓`);
+      render();
+    }
+
+    function toggleSingleWeek(weekId) {
+      const w = STATE.weeks.find(x => x.id === weekId);
+      if (!w) return;
+      w.isOpen = !w.isOpen;
+      saveWeekToStore(w);
+      logAudit(`${w.isOpen ? "فتح" : "إغلاق"} ${w.title}`);
+      showToast(`تم ${w.isOpen ? "فتح" : "إغلاق"} ${w.title} ✓`);
+      render();
+    }
+
+    function bulkToggleAllWeeks(openState) {
+      openConfirmModal({
+        title: openState ? "فتح التقييم لجميع المعلمين" : "إغلاق التقييم عن جميع المعلمين",
+        message: openState
+          ? "سيتم فتح الأسبوع الحالي ليتمكن جميع المعلمين من إدخال درجاتهم. هل تريد المتابعة؟"
+          : "سيتم إغلاق جميع الأسابيع المفتوحة فوراً ومنع أي إدخال أو تعديل من المعلمين. هل تريد المتابعة؟",
+        confirmText: openState ? "فتح للجميع" : "إغلاق عن الجميع",
+        danger: !openState,
+        onConfirm: () => {
+          if (openState) {
+            const sorted = [...STATE.weeks].sort((a, b) => a.number - b.number);
+            if (sorted.length) {
+              const last = sorted[sorted.length - 1];
+              last.isOpen = true;
+              saveWeekToStore(last);
+            }
+          } else {
+            STATE.weeks.forEach(w => {
+              if (w.isOpen) {
+                w.isOpen = false;
+                saveWeekToStore(w);
+              }
+            });
+          }
+          logAudit(openState ? "فتح التقييم الأسبوعي جماعياً" : "إغلاق التقييم الأسبوعي جماعياً");
+          showToast(openState ? "تم فتح التقييم للمعلمين ✓" : "تم إغلاق جميع الأسابيع ✓");
+          render();
+        }
+      });
+    }
+
+    function reopenSingleHalaqaEval(halaqaId, weekId) {
+      const key = `${halaqaId}_${weekId}`;
+      const ev = STATE.evaluations[key];
+      const w = STATE.weeks.find(x => x.id === weekId);
+      const h = STATE.halaqat.find(x => x.id === halaqaId);
+      if (!ev || !w || !h) return;
+
+      openConfirmModal({
+        title: "إعادة فتح التقييم للتعديل",
+        message: `هل تريد إعادة تقييم (${h.name}) في (${w.title}) إلى حالة مسودة ليتمكن المعلم من تعديله؟`,
+        confirmText: "إعادة فتح للتعديل",
+        onConfirm: () => {
+          ev.status = "draft";
+          w.isOpen = true;
+          saveWeekToStore(w);
+          saveEvaluationToStore(key, ev).then(() => {
+            logAudit(`إعادة فتح تقييم ${h.name} في ${w.title} للتعديل`);
+            showToast("تمت إعادة فتح التقييم للمعلم ✓");
+            render();
+          });
+        }
+      });
+    }
+
+    // 19. تبويب 5: النتائج والتقارير
+    function renderReportsTab() {
+      const weeksInPeriod = getFilteredWeeksForReport();
+      const periodResults = calculatePeriodResults(weeksInPeriod);
+      const isSingleWeek = weeksInPeriod.length === 1;
+      const singleWeekDetails = isSingleWeek ? calculateWeekResults(weeksInPeriod[0].id) : [];
+
+      return `
+        <div class="space-y-6">
+          <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm no-print">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-xl font-bold text-brand-dark dark:text-emerald-300">النتائج والتقارير الدورية</h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400">احتساب نسبي عادل للحلقات مع استبعاد الأسابيع غير المكتملة مؤقتاً</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-brand-dark text-white text-xs font-bold hover:opacity-90">
+                  🖨️ طباعة / PDF
+                </button>
+                <button onclick="exportReportExcelCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:opacity-90">
+                  📊 تصدير Excel
+                </button>
+                <button onclick="exportReportAsImage()" class="px-3.5 py-2 rounded-xl bg-brand-gold text-brand-dark text-xs font-bold hover:opacity-90">
+                  🖼️ حفظ كصورة
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              ${[
+                { id: "1w", label: "أسبوع واحد (الأخير)" },
+                { id: "2w", label: "أسبوعان" },
+                { id: "3w", label: "3 أسابيع" },
+                { id: "4w", label: "4 أسابيع" },
+                { id: "1m", label: "شهر كامل" },
+                { id: "custom", label: "فترة مخصصة" }
+              ].map(opt => `
+                <button onclick="STATE.reportPreset='${opt.id}'; render()"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${STATE.reportPreset === opt.id ? 'bg-brand-primary text-white shadow-sm' : 'bg-[#F6F4EE] dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-brand-light'}">
+                  ${opt.label}
+                </button>
+              `).join("")}
+            </div>
+
+            ${STATE.reportPreset === "custom" ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 pt-3 border-t border-[#E2DDD0] dark:border-[#25362E]">
+                <div>
+                  <label class="block text-[11px] text-gray-400 mb-1">من تاريخ</label>
+                  <input type="date" value="${STATE.reportCustomStart}" onchange="STATE.reportCustomStart=this.value; render()"
+                    class="w-full px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-transparent text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-gray-400 mb-1">إلى تاريخ</label>
+                  <input type="date" value="${STATE.reportCustomEnd}" onchange="STATE.reportCustomEnd=this.value; render()"
+                    class="w-full px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-transparent text-xs" />
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="mt-4 pt-3 border-t border-[#E2DDD0] dark:border-[#25362E] flex flex-wrap items-center gap-2 text-xs">
+              <span class="text-gray-500 font-semibold">الأسابيع المشمولة (${weeksInPeriod.length}):</span>
+              ${weeksInPeriod.map(w => `
+                <span class="px-2.5 py-1 rounded-lg bg-brand-light dark:bg-emerald-950/60 text-brand-dark dark:text-emerald-300 font-medium">
+                  ${esc(w.title)} (${formatDateAr(w.startDate)})
+                </span>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="hidden print-only text-center mb-4">
+            <h1 class="text-2xl font-bold text-brand-dark">قمم الحلقات — تقرير التقييم والترتيب</h1>
+            <p class="text-sm text-gray-600">تاريخ الإصدار: ${formatDateAr(new Date().toISOString())}</p>
+          </div>
+
+          <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
+            ${isSingleWeek && singleWeekDetails.length ? `
+              <h3 class="text-base font-bold text-brand-dark dark:text-emerald-300 mb-3">
+                نتائج ${esc(weeksInPeriod[0].title)} بالتفصيل النسبي لكل بند
+              </h3>
+              <div class="overflow-x-auto">
+                <table class="w-full min-w-[720px] text-xs text-center">
+                  <thead>
+                    <tr class="bg-brand-light dark:bg-emerald-950/60 text-brand-dark dark:text-emerald-200">
+                      <th class="p-3">المركز</th>
+                      <th class="p-3 text-right">الحلقة</th>
+                      <th class="p-3 text-right">المعلم</th>
+                      ${singleWeekDetails[0].items.map(it => `<th class="p-2.5">${esc(it.n)}<br><span class="opacity-70">(${it.w}%)</span></th>`).join("")}
+                      <th class="p-3">المجموع</th>
+                      <th class="p-3">الفارق</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E2DDD0] dark:divide-[#25362E]">
+                    ${singleWeekDetails.map((r, i) => `
+                      <tr class="${i === 0 && r.totalScore != null ? 'bg-amber-50/70 dark:bg-amber-950/30 font-bold' : ''}">
+                        <td class="p-3 font-bold">${r.rank || "—"}</td>
+                        <td class="p-3 text-right font-bold">${esc(r.halaqa.name)}</td>
+                        <td class="p-3 text-right text-gray-500">${esc(r.halaqa.teacher || "—")}</td>
+                        ${r.items.map(it => `<td class="p-2.5">${r.status === "submitted" ? r.itemScores[it.id].toFixed(2) : "—"}</td>`).join("")}
+                        <td class="p-3 font-bold text-brand-primary dark:text-emerald-400">
+                          ${r.totalScore != null ? r.totalScore.toFixed(2) : "غير مكتمل"}
+                        </td>
+                        <td class="p-3 text-gray-500">
+                          ${r.diffFromFirst != null ? (r.diffFromFirst === 0 ? "المتصدر" : "-" + r.diffFromFirst.toFixed(2)) : "—"}
+                        </td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            ` : `
+              <h3 class="text-base font-bold text-brand-dark dark:text-emerald-300 mb-3">
+                تقرير الأداء التراكمي وترتيب الحلقات خلال الفترة (${weeksInPeriod.length} أسابيع)
+              </h3>
+              <div class="overflow-x-auto">
+                <table class="w-full min-w-[680px] text-xs text-center">
+                  <thead>
+                    <tr class="bg-brand-light dark:bg-emerald-950/60 text-brand-dark dark:text-emerald-200">
+                      <th class="p-3">الترتيب</th>
+                      <th class="p-3 text-right">الحلقة</th>
+                      <th class="p-3 text-right">المعلم</th>
+                      ${weeksInPeriod.map(w => `<th class="p-2.5">${esc(w.title)}</th>`).join("")}
+                      <th class="p-3">المكتمل / المتأخر</th>
+                      <th class="p-3">نسبة الإكتمال</th>
+                      <th class="p-3">متوسط الفترة</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E2DDD0] dark:divide-[#25362E]">
+                    ${periodResults.map((row, idx) => `
+                      <tr class="${idx === 0 && row.periodAverage != null ? 'bg-amber-50/70 dark:bg-amber-950/30 font-bold' : ''}">
+                        <td class="p-3 font-bold">${row.rank || "—"}</td>
+                        <td class="p-3 text-right font-bold">${esc(row.halaqa.name)}</td>
+                        <td class="p-3 text-right text-gray-500">${esc(row.halaqa.teacher || "—")}</td>
+                        ${row.perWeek.map(pw => `
+                          <td class="p-2.5">
+                            ${pw.score != null
+                              ? `<span class="font-semibold">${pw.score.toFixed(2)}</span>`
+                              : `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px]">مستبعد مؤقتاً</span>`}
+                          </td>
+                        `).join("")}
+                        <td class="p-3">
+                          <span class="text-emerald-700 font-bold">${row.completedCount}</span> /
+                          <span class="text-red-600 font-bold">${row.missingCount}</span>
+                        </td>
+                        <td class="p-3 font-bold">${row.completionRate}%</td>
+                        <td class="p-3 text-sm font-bold text-brand-primary dark:text-emerald-400">
+                          ${row.periodAverage != null ? row.periodAverage.toFixed(2) + "%" : "لا يوجد تقييم مكتمل"}
+                        </td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            `}
+            <p class="text-[11px] text-gray-500 mt-4 leading-relaxed">
+              * قاعدة العدالة: يُحتسب متوسط الفترة على الأسابيع المكتملة فقط، ويُستبعد الأسبوع غير المكتمل مؤقتاً دون احتسابه صفراً مع إظهار نسبة الإكتمال.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function exportReportExcelCSV() {
+      const weeksInPeriod = getFilteredWeeksForReport();
+      const periodResults = calculatePeriodResults(weeksInPeriod);
+      const headers = ["الترتيب", "الحلقة", "المعلم", ...weeksInPeriod.map(w => w.title), "الأسابيع المكتملة", "الأسابيع المتأخرة", "نسبة الإكتمال", "متوسط الفترة"];
+      const rows = periodResults.map(r => [
+        r.rank || "-",
+        r.halaqa.name,
+        r.halaqa.teacher || "-",
+        ...r.perWeek.map(pw => pw.score != null ? pw.score.toFixed(2) : "غير مكتمل"),
+        r.completedCount,
+        r.missingCount,
+        r.completionRate + "%",
+        r.periodAverage != null ? r.periodAverage.toFixed(2) : "-"
+      ]);
+
+      const csvContent = "\uFEFF" + [headers, ...rows]
+        .map(line => line.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `تقرير-قمم-الحلقات-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("تم تصدير ملف التقرير بصيغة Excel/CSV ✓");
+    }
+
+    function exportReportAsImage() {
+      const weeksInPeriod = getFilteredWeeksForReport();
+      const periodResults = calculatePeriodResults(weeksInPeriod);
+      if (!periodResults.length) return;
+
+      const font = '"IBM Plex Sans Arabic", Tahoma, Arial, sans-serif';
+      const colWidths = [80, 220, 190, ...weeksInPeriod.map(() => 135), 140, 160];
+      const headers = ["المركز", "الحلقة", "المعلم", ...weeksInPeriod.map(w => w.title), "الإكتمال", "متوسط الفترة"];
+      const pad = 36, rowH = 60, headH = 85, topH = 140;
+      const totalW = colWidths.reduce((a, b) => a + b, 0) + pad * 2;
+      const totalH = topH + headH + periodResults.length * rowH + pad;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = totalW;
+      canvas.height = totalH;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, totalW, totalH);
+      ctx.direction = "rtl";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      ctx.fillStyle = "#0F4A37";
+      ctx.font = `bold 34px ${font}`;
+      ctx.fillText("قمم الحلقات — تقرير التقييم والترتيب", totalW / 2, 52);
+
+      ctx.fillStyle = "#5F6F67";
+      ctx.font = `22px ${font}`;
+      ctx.fillText(`عدد الأسابيع المشمولة: ${weeksInPeriod.length} • تاريخ التقرير: ${formatDateAr(new Date().toISOString())}`, totalW / 2, 98);
+
+      const getColX = idx => {
+        let xr = totalW - pad;
+        for (let i = 0; i < idx; i++) xr -= colWidths[i];
+        return xr - colWidths[idx] / 2;
+      };
+
+      ctx.fillStyle = "#1F6B4F";
+      ctx.fillRect(pad, topH, totalW - pad * 2, headH);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = `bold 20px ${font}`;
+      headers.forEach((h, i) => ctx.fillText(h, getColX(i), topH + headH / 2));
+
+      periodResults.forEach((row, rIdx) => {
+        const y = topH + headH + rIdx * rowH;
+        ctx.fillStyle = rIdx === 0 && row.periodAverage != null ? "#FFF8E1" : (rIdx % 2 ? "#F6F4EE" : "#FFFFFF");
+        ctx.fillRect(pad, y, totalW - pad * 2, rowH);
+
+        const vals = [
+          String(row.rank || "—"),
+          row.halaqa.name,
+          row.halaqa.teacher || "—",
+          ...row.perWeek.map(pw => pw.score != null ? pw.score.toFixed(2) : "—"),
+          `${row.completionRate}%`,
+          row.periodAverage != null ? row.periodAverage.toFixed(2) + "%" : "—"
+        ];
+        ctx.fillStyle = "#182620";
+        vals.forEach((v, i) => {
+          ctx.font = (i === 0 || i === vals.length - 1 ? "bold " : "") + `20px ${font}`;
+          ctx.fillText(v, getColX(i), y + rowH / 2);
+        });
+      });
+
+      canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `نتائج-قمم-الحلقات-${new Date().toISOString().slice(0, 10)}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast("تم حفظ التقرير كصورة بنجاح ✓");
+      }, "image/png");
+    }
+
+    // 20. تبويب 6: سجل أداء الحلقات التفصيلي
+    function renderHistoryTab() {
+      const allHalaqat = STATE.halaqat;
+      if (!allHalaqat.length) {
+        return `<div class="card-surface bg-white dark:bg-[#15201B] rounded-2xl p-8 text-center text-sm text-gray-500">لا توجد حلقات لعرض سجلها.</div>`;
+      }
+      if (!STATE.selectedHalaqaHistory || !allHalaqat.some(h => h.id === STATE.selectedHalaqaHistory)) {
+        STATE.selectedHalaqaHistory = allHalaqat[0].id;
+      }
+
+      const h = allHalaqat.find(x => x.id === STATE.selectedHalaqaHistory);
+      const sortedWeeks = [...STATE.weeks].sort((a, b) => a.number - b.number);
+
+      const timeline = sortedWeeks.map(w => {
+        const resList = calculateWeekResults(w.id);
+        const found = resList.find(r => r.halaqa.id === h.id);
+        return { week: w, data: found || null };
+      });
+
+      const completedScores = timeline.filter(x => x.data && x.data.totalScore != null).map(x => x.data.totalScore);
+      const overallAvg = completedScores.length
+        ? (completedScores.reduce((a, b) => a + b, 0) / completedScores.length).toFixed(2)
+        : "—";
+
+      const legacyKeys = Object.keys(STATE.legacyScores).filter(k => k.startsWith(h.id + "_"));
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold text-brand-dark dark:text-emerald-300">سجل أداء الحلقات التاريخي</h2>
+              <p class="text-xs text-gray-500 dark:text-gray-400">عرض تفصيلي لمسيرة الحلقة والترتيب الأسبوعي ومتوسط الأداء</p>
+            </div>
+            <select onchange="STATE.selectedHalaqaHistory=this.value; render()"
+              class="px-4 py-2.5 rounded-xl bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] text-sm font-bold min-w-[220px]">
+              ${allHalaqat.map(x => `<option value="${esc(x.id)}" ${x.id === h.id ? "selected" : ""}>${esc(x.name)} ${x.archived ? "(مؤرشفة)" : ""}</option>`).join("")}
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-4">
+              <div class="text-xs text-gray-400">الحلقة والمعلم</div>
+              <div class="text-sm font-bold mt-1 truncate">${esc(h.name)}</div>
+              <div class="text-xs text-gray-500 truncate">${esc(h.teacher || "—")}</div>
+            </div>
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-4">
+              <div class="text-xs text-gray-400">عدد الطلاب</div>
+              <div class="text-2xl font-bold text-brand-dark dark:text-emerald-300 mt-1">${h.n}</div>
+            </div>
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-4">
+              <div class="text-xs text-gray-400">الأسابيع المقيمة</div>
+              <div class="text-2xl font-bold text-brand-dark dark:text-emerald-300 mt-1">${completedScores.length} / ${sortedWeeks.length}</div>
+            </div>
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-4">
+              <div class="text-xs text-gray-400">متوسط الأداء العام</div>
+              <div class="text-2xl font-bold text-brand-primary dark:text-emerald-400 mt-1">${overallAvg}${overallAvg !== "—" ? "%" : ""}</div>
+            </div>
+          </div>
+
+          <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
+            <h3 class="text-sm font-bold text-brand-dark dark:text-emerald-300 mb-3">السجل الأسبوعي المفصل</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[540px] text-xs text-center">
+                <thead>
+                  <tr class="bg-brand-light dark:bg-emerald-950/60 text-brand-dark dark:text-emerald-200">
+                    <th class="p-3 text-right">الأسبوع</th>
+                    <th class="p-3">الحالة</th>
+                    <th class="p-3">الترتيب</th>
+                    <th class="p-3">النتيجة النسبية</th>
+                    <th class="p-3">تاريخ الإرسال</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E2DDD0] dark:divide-[#25362E]">
+                  ${timeline.map(row => `
+                    <tr>
+                      <td class="p-3 text-right font-bold">${esc(row.week.title)}</td>
+                      <td class="p-3">
+                        ${row.data && row.data.status === "submitted"
+                          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">معتمد</span>`
+                          : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">غير مكتمل</span>`}
+                      </td>
+                      <td class="p-3 font-bold">${row.data && row.data.rank ? "المركز " + row.data.rank : "—"}</td>
+                      <td class="p-3 font-bold text-brand-primary dark:text-emerald-400">
+                        ${row.data && row.data.totalScore != null ? row.data.totalScore.toFixed(2) + "%" : "—"}
+                      </td>
+                      <td class="p-3 text-gray-500">
+                        ${row.data && row.data.eval && row.data.eval.submittedAt ? formatDateTimeAr(row.data.eval.submittedAt) : "—"}
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          ${legacyKeys.length ? `
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
+              <h3 class="text-sm font-bold text-brand-dark dark:text-emerald-300 mb-2">السجل التاريخي المرحّل (البيانات الشهرية السابقة)</h3>
+              <p class="text-xs text-gray-500 mb-3">تمت المحافظة على جميع السجلات السابقة المسجلة قبل الانتقال إلى نظام الأسابيع المستقلة:</p>
+              <div class="flex flex-wrap gap-2">
+                ${legacyKeys.map(k => `<span class="px-3 py-1.5 rounded-xl bg-[#F6F4EE] dark:bg-white/5 text-xs font-semibold">سجل ${esc(k.split("_")[1])}</span>`).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    // 21. تبويب 7: صفحة مدير النظام السرية (تُفتح برمز 4455 فقط)
+    function renderOwnerAdminTab() {
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="text-xl font-bold text-brand-dark dark:text-emerald-300">إدارة النظام والنسخ الاحتياطي</h2>
+            <p class="text-xs text-gray-500 dark:text-gray-400">تنزيل نسخة كاملة من المشروع، تصدير واستيراد البيانات، تعديل رموز الدخول، وسجل العمليات</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- تنزيل نسخة كاملة ZIP -->
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                <h3 class="text-base font-bold text-brand-dark dark:text-emerald-300 mb-1">تنزيل نسخة كاملة من المشروع (ZIP)</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                  يُنشئ حزمة ZIP متكاملة تحتوي على ملف التطبيق <code class="px-1 bg-gray-100 dark:bg-white/10 rounded">index.html</code> وملفات PWA وملف البيانات <code class="px-1 bg-gray-100 dark:bg-white/10 rounded">data.json</code>.
+                </p>
+              </div>
+              <div class="space-y-2">
+                <button onclick="downloadFullProjectZip()" class="w-full py-2.5 px-4 rounded-xl bg-brand-primary hover:bg-brand-dark text-white text-xs font-bold shadow-sm transition">
+                  ⬇️ تنزيل الحزمة الكاملة (ZIP)
+                </button>
+                <div class="text-[11px] text-gray-400 text-center">
+                  آخر نسخة احتياطية: ${STATE.lastBackupAt ? formatDateTimeAr(STATE.lastBackupAt) : "لم يتم التصدير بعد"}
+                </div>
+              </div>
+            </div>
+
+            <!-- تصدير واستيراد JSON -->
+            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                <h3 class="text-base font-bold text-brand-dark dark:text-emerald-300 mb-1">النسخ الاحتياطي والاستعادة (JSON)</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                  تصدير قاعدة البيانات السحابية كملف JSON أو استعادتها بأمان بعد التحقق من سلامة الملف.
+                </p>
+              </div>
+              <div class="space-y-2.5">
+                <button onclick="exportJsonBackup()" class="w-full py-2 px-4 rounded-xl border border-brand-primary text-brand-primary dark:text-emerald-300 text-xs font-bold hover:bg-brand-light/50 transition">
+                  تصدير البيانات (data.json)
+                </button>
+                <div class="flex items-center gap-2">
+                  <input id="json-import-file" type="file" accept=".json,application/json"
+                    class="flex-1 min-w-0 text-xs file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-brand-light file:text-brand-dark file:font-bold" />
+                  <button onclick="importJsonBackup()" class="px-4 py-2 rounded-xl bg-brand-dark text-white text-xs font-bold shrink-0">
+                    استعادة
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- تعديل رموز الدخول (المشرف ومدير النظام) -->
+          <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
+            <h3 class="text-sm font-bold text-brand-dark dark:text-emerald-300 mb-3">تعديل رموز الدخول</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-gray-500 mb-1.5">تعديل رمز المشرف</label>
+                <div class="flex gap-2">
+                  <input id="new-sup-code" dir="ltr" autocomplete="off" placeholder="رمز المشرف الجديد (4 خانات+)"
+                    class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-transparent text-xs" />
+                  <button onclick="updateAccessCode('supervisor', 'new-sup-code')" class="px-4 py-2.5 rounded-xl bg-brand-primary text-white text-xs font-bold shrink-0">حفظ</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-gray-500 mb-1.5">تعديل رمز مدير النظام</label>
+                <div class="flex gap-2">
+                  <input id="new-own-code" dir="ltr" autocomplete="off" placeholder="رمز مدير النظام الجديد (4 خانات+)"
+                    class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-transparent text-xs" />
+                  <button onclick="updateAccessCode('owner', 'new-own-code')" class="px-4 py-2.5 rounded-xl bg-brand-dark text-white text-xs font-bold shrink-0">حفظ</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- سجل العمليات والتعديلات -->
+          <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
+            <h3 class="text-sm font-bold text-brand-dark dark:text-emerald-300 mb-3">سجل العمليات والتعديلات</h3>
+            <div class="max-h-64 overflow-y-auto divide-y divide-[#E2DDD0] dark:divide-[#25362E] text-xs">
+              ${STATE.auditLogs.length === 0 ? `<p class="text-gray-400 py-3">لا توجد عمليات مسجلة بعد.</p>` : STATE.auditLogs.map(log => `
+                <div class="py-2.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="font-bold text-gray-800 dark:text-gray-200">${esc(log.action)}</span>
+                    <span class="text-gray-400 mr-2">(${esc(log.actor)})</span>
+                  </div>
+                  <span class="text-gray-400 shrink-0">${formatDateTimeAr(log.timestamp)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // تعديل رمز المشرف أو رمز مدير النظام في قاعدة بيانات Firestore (adm)
+    function updateAccessCode(roleType, inputId) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      const val = el.value.trim();
+      if (!/^[A-Za-z0-9]{4,}$/.test(val)) {
+        showToast("الرمز يجب أن يتكون من 4 حروف إنجليزية أو أرقام على الأقل", "error");
+        return;
+      }
+
+      fs.collection("adm").get().then(qs => {
+        const docs = qs.docs.map(d => ({ id: d.id, data: d.data() || {}, ref: d.ref }));
+        const conflict = docs.some(d => {
+          if (d.id !== val) return false;
+          const isOwn = isOwnerDoc(d.id, d.data);
+          return roleType === "owner" ? !isOwn : isOwn;
+        });
+        if (conflict) {
+          showToast("هذا الرمز مستخدم لدور آخر، اختر رمزاً مختلفاً", "error");
+          return;
+        }
+
+        const payload = roleType === "owner" ? { o: 1 } : { s: 1 };
+        return fs.doc("adm/" + val).set(payload).then(() => {
+          // حذف الرموز القديمة لنفس الدور
+          const toDelete = docs.filter(d => {
+            if (d.id === val) return false;
+            const isOwn = isOwnerDoc(d.id, d.data);
+            return roleType === "owner" ? isOwn : !isOwn;
+          });
+          return Promise.all(toDelete.map(d => d.ref.delete()));
+        }).then(() => {
+          el.value = "";
+          logAudit(`تغيير رمز الدخول (${roleType === "owner" ? "مدير النظام" : "المشرف"})`);
+          if (STATE.role === roleType && au && au.currentUser) {
+            STATE.currentCode = val;
+            fs.doc("admins/" + au.currentUser.uid).set({ code: val }).catch(() => {});
+          }
+          showToast("تم تحديث رمز الدخول بنجاح ✓");
+        });
+      }).catch(() => {
+        showToast("تعذّر تحديث الرمز، تحقق من الاتصال بالسحابة", "error");
+      });
+    }
+
+    function buildBackupPayload() {
+      return {
+        v: 2,
+        platform: "قمم الحلقات",
+        exportedAt: new Date().toISOString(),
+        config: STATE.config,
+        halaqat: STATE.halaqat,
+        weeks: STATE.weeks,
+        evaluations: STATE.evaluations,
+        legacyScores: STATE.legacyScores,
+        auditLogs: STATE.auditLogs
+      };
+    }
+
+    function exportJsonBackup() {
+      const payload = buildBackupPayload();
+      STATE.lastBackupAt = payload.exportedAt;
+      localStorage.setItem("qimam_last_backup", STATE.lastBackupAt);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `qimam-data-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      logAudit("تصدير نسخة احتياطية JSON");
+      showToast("تم تنزيل ملف النسخة الاحتياطية data.json ✓");
+      render();
+    }
+
+    function importJsonBackup() {
+      const fileInput = document.getElementById("json-import-file");
+      const file = fileInput && fileInput.files[0];
+      if (!file) {
+        showToast("اختر ملف JSON أولاً", "warn");
+        return;
+      }
+      file.text().then(text => {
+        const data = JSON.parse(text);
+        if (!data || !data.config || !Array.isArray(data.halaqat)) {
+          throw new Error("invalid_schema");
+        }
+        openConfirmModal({
+          title: "تأكيد استعادة النسخة الاحتياطية",
+          message: `تم التحقق من صحة الملف (${data.halaqat.length} حلقة، ${(data.weeks || []).length} أسبوع). هل تريد استعادة البيانات ورفعها إلى السحابة؟`,
+          confirmText: "استعادة البيانات",
+          onConfirm: () => {
+            STATE.config = data.config;
+            STATE.halaqat = data.halaqat;
+            if (Array.isArray(data.weeks)) STATE.weeks = data.weeks;
+            if (data.evaluations) STATE.evaluations = Object.assign({}, STATE.evaluations, data.evaluations);
+            if (data.scores) STATE.legacyScores = Object.assign({}, STATE.legacyScores, data.scores);
+            saveLocalCache();
+
+            if (fs) {
+              const ops = [["config/main", data.config]];
+              data.halaqat.forEach(h => {
+                const copy = clone(h);
+                const id = copy.id;
+                delete copy.id;
+                ops.push(["halaqat/" + id, copy]);
+              });
+              (data.weeks || []).forEach(w => ops.push(["weeks/" + w.id, w]));
+              Object.keys(data.evaluations || {}).forEach(k => ops.push(["weekly_evaluations/" + k, data.evaluations[k]]));
+
+              let p = Promise.resolve();
+              for (let i = 0; i < ops.length; i += 400) {
+                const chunk = ops.slice(i, i + 400);
+                p = p.then(() => {
+                  const batch = fs.batch();
+                  chunk.forEach(op => batch.set(fs.doc(op[0]), op[1], { merge: true }));
+                  return batch.commit();
+                });
+              }
+              p.then(() => {
+                logAudit(`استعادة بيانات من نسخة احتياطية (${data.halaqat.length} حلقة)`);
+                showToast("تمت استعادة البيانات ومزامنتها مع السحابة بنجاح ✓");
+                render();
+              }).catch(() => showToast("حدث خطأ أثناء رفع البيانات للسحابة", "error"));
+            }
+          }
+        });
+      }).catch(() => {
+        showToast("الملف غير صالح أو تالف، لم يتم إجراء أي تعديل", "error");
+      });
+    }
+
+    // بناء حزمة ZIP كاملة
+    function crc32(u8) {
+      let table = crc32.t;
+      if (!table) {
+        table = crc32.t = [];
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          table[n] = c >>> 0;
+        }
+      }
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < u8.length; i++) crc = table[(crc ^ u8[i]) & 255] ^ (crc >>> 8);
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function createZipBlob(files) {
+      const enc = new TextEncoder();
+      const loc = [], cen = [];
+      let offset = 0;
+      const dt = new Date();
+      const tm = (dt.getHours() << 11) | (dt.getMinutes() << 5) | (dt.getSeconds() >> 1);
+      const dd = ((dt.getFullYear() - 1980) << 9) | ((dt.getMonth() + 1) << 5) | dt.getDate();
+
+      files.forEach(f => {
+        const nameBytes = enc.encode(f.name);
+        const dataBytes = f.data instanceof Uint8Array ? f.data : enc.encode(f.data);
+        const crc = crc32(dataBytes);
+
+        const h = new DataView(new ArrayBuffer(30));
+        h.setUint32(0, 0x04034b50, true);
+        h.setUint16(4, 20, true);
+        h.setUint16(6, 0x0800, true);
+        h.setUint16(10, tm, true);
+        h.setUint16(12, dd, true);
+        h.setUint32(14, crc, true);
+        h.setUint32(18, dataBytes.length, true);
+        h.setUint32(22, dataBytes.length, true);
+        h.setUint16(26, nameBytes.length, true);
+        loc.push(new Uint8Array(h.buffer), nameBytes, dataBytes);
+
+        const c = new DataView(new ArrayBuffer(46));
+        c.setUint32(0, 0x02014b50, true);
+        c.setUint16(4, 20, true);
+        c.setUint16(6, 20, true);
+        c.setUint16(8, 0x0800, true);
+        c.setUint16(12, tm, true);
+        c.setUint16(14, dd, true);
+        c.setUint32(16, crc, true);
+        c.setUint32(20, dataBytes.length, true);
+        c.setUint32(24, dataBytes.length, true);
+        c.setUint16(28, nameBytes.length, true);
+        c.setUint32(42, offset, true);
+        cen.push(new Uint8Array(c.buffer), nameBytes);
+
+        offset += 30 + nameBytes.length + dataBytes.length;
+      });
+
+      const cenSize = cen.reduce((s, b) => s + b.length, 0);
+      const end = new DataView(new ArrayBuffer(22));
+      end.setUint32(0, 0x06054b50, true);
+      end.setUint16(8, files.length, true);
+      end.setUint16(10, files.length, true);
+      end.setUint32(12, cenSize, true);
+      end.setUint32(16, offset, true);
+
+      return new Blob([...loc, ...cen, new Uint8Array(end.buffer)], { type: "application/zip" });
+    }
+
+    function downloadFullProjectZip() {
+      const payload = buildBackupPayload();
+      STATE.lastBackupAt = payload.exportedAt;
+      localStorage.setItem("qimam_last_backup", STATE.lastBackupAt);
+
+      const htmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const manifestJson = JSON.stringify({
+        name: "قمم الحلقات",
+        short_name: "قمم الحلقات",
+        description: "نظام إدارة وتقييم حلقات تحفيظ القرآن الكريم",
+        dir: "rtl",
+        lang: "ar",
+        start_url: "./index.html",
+        display: "standalone",
+        background_color: "#F6F4EE",
+        theme_color: "#0F4A37"
+      }, null, 2);
+
+      const swSource = `const CACHE_NAME="qimam-v3";self.addEventListener("install",e=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});`;
+
+      const readme = "منصة قمم الحلقات - نسخة كاملة جاهزة للنشر\n\nالمحتويات:\n- index.html: التطبيق الكامل مرتبط بقاعدة بيانات Firebase\n- manifest.webmanifest & sw.js: ملفات تطبيق الويب PWA\n- data.json: نسخة احتياطية كاملة من الحلقات والأسابيع والتقييمات\n";
+
+      const zipBlob = createZipBlob([
+        { name: "index.html", data: htmlSource },
+        { name: "manifest.webmanifest", data: manifestJson },
+        { name: "sw.js", data: swSource },
+        { name: "data.json", data: JSON.stringify(payload, null, 2) },
+        { name: "README.txt", data: readme }
+      ]);
+
+      const url = URL.createObjectURL(zipBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `qimam-halaqat-full-${new Date().toISOString().slice(0, 10)}.zip`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      logAudit("تنزيل حزمة المشروع الكاملة (ZIP)");
+      showToast("تم تجهيز وتنزيل حزمة ZIP الكاملة بنجاح ✓");
+      render();
+    }
+
+    // 22. دالة العرض الرئيسية (Main Render Loop)
+    function render() {
+      const app = document.getElementById("app");
+      if (!app) return;
+
+      let bodyView = "";
+      if (STATE.authLoading) {
+        bodyView = `
+          <main class="flex-1 flex items-center justify-center p-6">
+            <div class="text-center space-y-3">
+              <div class="w-10 h-10 border-4 border-brand-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
+              <p class="text-sm text-gray-500 dark:text-gray-400">جارٍ الاتصال بالمنصة…</p>
+            </div>
+          </main>
+        `;
+      } else if (STATE.role === "teacher") {
+        bodyView = renderTeacherPortal();
+      } else if (STATE.role === "guest") {
+        bodyView = renderLoginScreen();
+      } else {
+        bodyView = renderAdminShell();
+      }
+
+      app.innerHTML = renderTopHeader() + bodyView;
+    }
+
+    // 23. تهيئة PWA ومراقبة حالة الشبكة
+    function initPWA() {
+      const manifestObj = {
+        name: "قمم الحلقات",
+        short_name: "قمم الحلقات",
+        dir: "rtl",
+        lang: "ar",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#F6F4EE",
+        theme_color: "#0F4A37"
+      };
+      const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      const manifestEl = document.getElementById("dynamic-manifest");
+      if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+
+      window.addEventListener("online", () => {
+        STATE.online = true;
+        STATE.cloudState = "connected";
+        showToast("عادت الشبكة للاتصال بالسحابة ✓", "info");
+        render();
+      });
+      window.addEventListener("offline", () => {
+        STATE.online = false;
+        STATE.cloudState = "offline";
+        showToast("انقطع الاتصال بالإنترنت — يتم الحفظ مؤقتاً", "warn");
+        render();
+      });
+    }
+
+    // نقطة انطلاق التطبيق
+    document.documentElement.classList.toggle("dark", STATE.dark);
+    resolveInitialRoute();
+    initPWA();
+    render();
+    initPermanentFirebase();
+  </script>
+</body>
+</html>
