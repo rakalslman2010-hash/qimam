@@ -1,340 +1,2680 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>قمم الحلقات</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0a3b2b">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="قمم الحلقات">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{box-sizing:border-box;--bg:#f1f4f2;--card:#fff;--tx:#14231c;--mu:#62766b;--pr:#14664a;--pd:#0a3b2b;--pt:#fff;--bd:#dce5df;--hl:#e8f2ec;--er:#c0392b;--go:#b8903a;--gl:#f7efd8;--ok:#1b8558;--wn:#a86d0f;--sh:0 1px 2px rgba(10,59,43,.06),0 8px 24px rgba(10,59,43,.07)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1512;--card:#18211c;--tx:#e8eee9;--mu:#92a39a;--pr:#3fa57c;--pd:#0c3a2a;--pt:#07110c;--bd:#2c3a33;--hl:#213228;--er:#ff7b6b;--go:#d9b45a;--gl:#2d2916;--ok:#4cc58f;--wn:#e0a951;--sh:0 1px 2px rgba(0,0,0,.3)}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;font-size:16px}
-.hd{position:relative;background:linear-gradient(135deg,var(--pd),var(--pr));color:#fff;padding:calc(env(safe-area-inset-top,0px) + 20px) 18px 62px;overflow:hidden}
-.hd:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 5l7 16 16 7-16 7-7 16-7-16-16-7 16-7z' fill='none' stroke='%23fff' stroke-opacity='.11' stroke-width='1.2'/%3E%3C/svg%3E")}
-.hd>div{position:relative;max-width:980px;margin:0 auto;display:flex;align-items:center;gap:14px}
-.hd img{width:52px;height:52px;border-radius:14px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
-.hd h1{margin:0;font-size:1.55rem;font-weight:800;letter-spacing:.2px}
-.hd p{margin:0;opacity:.82;font-size:.92rem}
-.w{max-width:980px;margin:-38px auto 0;padding:0 14px 110px;position:relative}
-button,input,select{font:inherit;color:var(--tx)}
-button{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:500}
-button:active{transform:scale(.98)}
-button.p,button.on{background:var(--pr);color:var(--pt);border-color:var(--pr)}
-button.d{color:var(--er)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--go);outline-offset:2px}
-input,select{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 10px;width:100%}
-.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
-.c>b:first-child{font-size:1.05rem}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.row>*{flex:1;min-width:120px}.row>.f{flex:0 0 auto;min-width:0}
-.fl{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mu)}
-.sc{overflow-x:auto;padding:6px}
-table{border-collapse:collapse;width:100%;font-size:.92rem}
-th,td{border-bottom:1px solid var(--bd);padding:9px 8px;text-align:center;white-space:nowrap}
-th{background:var(--hl);font-weight:700;font-size:.85rem}
-td.nm{text-align:right;white-space:normal;min-width:130px}
-td input{min-width:90px;text-align:center;padding:7px;font-weight:700}
-tr.op td{background:var(--hl)}
-tr.t1 td{font-weight:800;background:var(--gl)}
-.mu{color:var(--mu);font-size:.88rem}.er{color:var(--er)}
-.ch{display:inline-block;font-style:normal;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--hl);color:var(--mu)}
-.ch.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
-.ch.wn{background:color-mix(in srgb,var(--wn) 16%,transparent);color:var(--wn)}
-.ch.er{background:color-mix(in srgb,var(--er) 15%,transparent);color:var(--er)}
-.eh{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.emp,.lg{text-align:center;padding:30px 16px}.emp h3{margin:6px 0}.ic{font-size:2.4rem;margin-bottom:4px}
-.lg .row{max-width:380px;margin:14px auto 0}
-.al{border-radius:14px;padding:12px 16px;margin-bottom:14px;border:1px solid;box-shadow:var(--sh)}
-.al p{margin:2px 0 0;font-size:.9rem}
-.al.er{background:color-mix(in srgb,var(--er) 11%,var(--card));border-color:var(--er);color:var(--er)}
-.al.in{background:var(--gl);border-color:var(--go)}
-.al.ok{background:color-mix(in srgb,var(--ok) 11%,var(--card));border-color:var(--ok)}
-.wcs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px}
-.wc{flex:0 0 auto;min-width:150px;display:flex;flex-direction:column;gap:4px;text-align:right;border-radius:14px;padding:12px;box-shadow:var(--sh)}
-.wc span{font-size:.8rem;color:var(--mu)}
-.wc.on{border:2px solid var(--pr);background:var(--hl)}
-.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.kp div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;text-align:center;box-shadow:var(--sh)}
-.kp b{display:block;font-size:1.6rem;color:var(--pr);line-height:1.2}.kp span{font-size:.8rem;color:var(--mu)}
-.sw input{display:none}.sw span{display:inline-block;width:46px;height:26px;border-radius:99px;background:var(--bd);position:relative;cursor:pointer;transition:.2s}
-.sw span:after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
-.sw input:checked+span{background:var(--pr)}.sw input:checked+span:after{right:23px}
-.pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:6px 0 16px;direction:rtl}
-.pdm{flex:1;max-width:210px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
-.pdm b{font-size:.95rem}.pdm small{color:var(--mu);font-size:.78rem}.pdm em{font-style:normal;font-weight:800;color:var(--pr);font-size:1.1rem}
-.md{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--mu)}
-.bar{width:100%;border-radius:12px 12px 0 0;background:var(--hl);border:1px solid var(--bd);border-bottom:0}
-.p1 .md{background:var(--go)}.p1 .bar{height:96px;background:var(--gl);border-color:var(--go)}.p2 .bar{height:66px}.p3 .bar{height:46px}
-.p2 .md{background:#8a98a0}.p3 .md{background:#a8714a}
-a.wa{display:inline-block;background:#25d366;color:#fff;border-radius:12px;padding:9px 14px;text-decoration:none;flex:0 0 auto;min-width:0}
-.tabs{position:fixed;bottom:0;inset-inline:0;display:flex;gap:4px;justify-content:center;background:var(--card);border-top:1px solid var(--bd);padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);z-index:20}
-.tabs button{flex:1;max-width:190px;border:0;background:none;padding:9px 4px;font-size:.85rem;color:var(--mu);font-weight:700}
-.tabs button.on{background:var(--hl);color:var(--pr)}
-.pt{display:none}
-@media print{body{background:#fff;color:#000}.np{display:none!important}.hd{display:none}.w{margin:0;padding:0}.pt{display:block;text-align:center}.c{border:0;padding:0;box-shadow:none}th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-</style>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>قمم الحلقات — نظام إدارة وتقييم حلقات تحفيظ القرآن الكريم</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0f4a37" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="قمم الحلقات" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --surface: #ffffff;
+      --surface-soft: #f3efe6;
+      --surface-hover: #edf3ef;
+      --primary: #0f4a37;
+      --primary-mid: #1f6b4f;
+      --primary-light: #e6f2ec;
+      --accent: #b8892d;
+      --accent-soft: #fbf4e4;
+      --text: #16261f;
+      --text-muted: #5f7067;
+      --border: #dcd6c8;
+      --danger: #c0392b;
+      --danger-soft: #fdecea;
+      --warning: #b4690e;
+      --warning-soft: #fef5e6;
+      --success: #1b6e4b;
+      --success-soft: #e6f5ee;
+      --shadow-sm: 0 2px 8px rgba(15, 74, 55, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 74, 55, 0.09);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --sidebar-w: 268px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #101714;
+      --surface: #17211d;
+      --surface-soft: #1e2a25;
+      --surface-hover: #22312b;
+      --primary: #3fa57c;
+      --primary-mid: #2f8b67;
+      --primary-light: #1e332b;
+      --accent: #e0b354;
+      --accent-soft: #312918;
+      --text: #eaf1ed;
+      --text-muted: #95a69d;
+      --border: #2a3932;
+      --danger: #ff7b6b;
+      --danger-soft: #381e1c;
+      --warning: #f2b45a;
+      --warning-soft: #342815;
+      --success: #4cc392;
+      --success-soft: #1a3328;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .brand-title {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 9px 15px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--primary-mid);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] button.btn-primary {
+      color: #0b1611;
+    }
+
+    button.btn-primary:hover:not(:disabled) {
+      background: var(--primary-mid);
+      border-color: var(--primary-mid);
+    }
+
+    button.btn-soft {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    button.btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    button.btn-sm {
+      padding: 6px 11px;
+      font-size: 0.84rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-mid);
+      box-shadow: 0 0 0 3px rgba(31, 107, 79, 0.14);
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      padding: 20px 14px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 10px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .brand-box img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      width: 100%;
+      justify-content: flex-start;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .nav-item:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: transparent;
+    }
+
+    .nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: rgba(31, 107, 79, 0.22);
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .main-wrap {
+      flex: 1;
+      margin-right: var(--sidebar-w);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .main-wrap.no-sidebar {
+      margin-right: 0;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-title {
+      font-size: 1.12rem;
+      color: var(--text);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .status-pill.offline {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .content-area {
+      padding: 24px;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .kpi-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .chart-box {
+      position: relative;
+      height: 270px;
+      width: 100%;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.rank-first td {
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    .td-right {
+      text-align: right;
+      white-space: normal;
+      min-width: 150px;
+    }
+
+    /* Badges & Alerts */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-neutral { background: var(--surface-soft); color: var(--text-muted); }
+
+    .alert-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .alert-warning { background: var(--warning-soft); border-color: rgba(180, 105, 14, 0.3); color: var(--warning); }
+    .alert-danger { background: var(--danger-soft); border-color: rgba(192, 57, 43, 0.3); color: var(--danger); }
+    .alert-success { background: var(--success-soft); border-color: rgba(27, 110, 75, 0.3); color: var(--success); }
+
+    /* Login Box */
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .login-card img {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 17, 0.65);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .toast {
+      color: #0b1611;
+    }
+
+    .toast.error {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      display: none;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1fa855;
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .print-only {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        display: none;
+      }
+      .main-wrap {
+        margin-right: 0;
+        padding-bottom: 76px;
+      }
+      .topbar {
+        padding: 12px 16px;
+      }
+      .content-area {
+        padding: 16px;
+      }
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+      .mobile-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        z-index: 50;
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+        justify-content: space-around;
+        gap: 2px;
+      }
+      .mobile-nav button {
+        flex: 1;
+        flex-direction: column;
+        gap: 3px;
+        padding: 6px 4px;
+        font-size: 0.72rem;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        border-radius: 8px;
+      }
+      .mobile-nav button.active {
+        background: var(--primary-light);
+        color: var(--primary);
+      }
+      .toast-container {
+        bottom: 84px;
+        left: 14px;
+        right: 14px;
+        max-width: none;
+      }
+    }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .sidebar, .topbar, .mobile-nav, .no-print { display: none !important; }
+      .main-wrap { margin-right: 0 !important; padding-bottom: 0 !important; }
+      .content-area { padding: 0 !important; max-width: 100% !important; }
+      .card { border: none !important; box-shadow: none !important; padding: 0 !important; }
+      .print-only { display: block !important; text-align: center; margin-bottom: 16px; }
+      th { background: #eef3f0 !important; color: #0f4a37 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
 </head>
 <body>
-<header class="hd np"><div><img src="icon-192.png" alt=""><div><h1>قمم الحلقات</h1><p id="sub">مسابقة الحلقة الأفضل</p></div></div></header>
-<div id="ol" class="np" style="display:none;background:var(--wn);color:#fff;text-align:center;padding:6px;font-size:.85rem">لا يوجد اتصال بالإنترنت — لن يُعتمد أي تقييم حتى يعود الاتصال</div>
-<main class="w">
-<div id="v"><div class="c emp"><p class="mu">جارٍ التحميل…</p></div></div>
-</main>
-<nav class="tabs np" id="tb" style="display:none">
-<button id="t0" onclick="tab(0)">الحلقات والبنود</button>
-<button id="t1" onclick="tab(1)">الأسابيع</button>
-<button id="t2" onclick="tab(2)">الإدخال</button>
-<button id="t3" onclick="tab(3)">النتائج</button>
-<button id="t4" onclick="tab(4)" style="display:none">الإدارة</button>
-</nav>
-<script>
-var D=[["الحضور",5],["التسميع",20],["المراجعة",15],["المشاركات في الأنشطة",15],["المشاركة في مسابقات داخلية (السلمان)",10],["ميزان إتقان",10],["اختبار المستوى",25]];
-var CFG={items:D.map(function(t,i){return{id:"i"+(i+1),n:t[0],w:t[1]}}),ni:8},HL=[],SC={},TM={};
-var fs,au,user=null,isAdm=false,OWN=false,T=1,M="",SEL="",delId=null,TOK=null,ready=false,unsubs=[];
-var d0=new Date();M=d0.getFullYear()+"-"+String(d0.getMonth()+1).padStart(2,"0");
-var mt=/^#t-([a-z0-9]+)$/.exec(location.hash||"");if(location.hash=="#admin"){try{localStorage.removeItem("qk")}catch(e){}history.replaceState(null,"",location.pathname+location.search)}
-if(mt)TOK=mt[1];try{if(mt)localStorage.setItem("qk",TOK);else if(localStorage.getItem("qk"))TOK=localStorage.getItem("qk")}catch(e){}
-var LV='';
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function mname(m){var p=m.split("-");return new Date(+p[0],+p[1]-1,1).toLocaleDateString("ar-SA-u-ca-gregory",{month:"long",year:"numeric"})}
-function clone(o){return JSON.parse(JSON.stringify(o))}
-function H(id){return HL.filter(function(x){return x.id==id})[0]}
-function stat(t,e){var s=document.getElementById("st");if(s){s.textContent=t;s.className="mu"+(e?" er":"")}}
-function later(k,fn){clearTimeout(TM[k]);TM[k]=setTimeout(function(){TM[k]=null;fn()},500)}
-function err(e){stat("تعذّر الحفظ، تحقق من الاتصال",1);console.error(e)}
-function wsum(){return CFG.items.reduce(function(a,t){return a+(parseFloat(t.w)||0)},0)}
-function saveCfg(){fs.doc("config/main").set(clone(CFG)).then(function(){stat("تم الحفظ ✓")}).catch(err)}
-function tab(i){T=i;draw()}
-/* ---- بنود وحلقات (المشرف) ---- */
-function addItem(){CFG.items.push({id:"i"+CFG.ni++,n:"بند جديد",w:0});saveCfg();draw()}
-function upItem(id,k,v){CFG.items.forEach(function(t){if(t.id==id)t[k]=k=="w"?(parseFloat(v)||0):v});saveCfg();draw()}
-function delItem(id){CFG.items=CFG.items.filter(function(t){return t.id!=id});saveCfg();draw()}
-function tok(){var a=new Uint8Array(12),s="";crypto.getRandomValues(a);for(var i=0;i<12;i++)s+=(a[i]%36).toString(36);return s}
-function addH(){var n=document.getElementById("hn").value.trim(),c=parseInt(document.getElementById("hc").value);
- if(!n||!(c>0))return alert("اكتب اسم الحلقة وعدد الطلاب");
- fs.doc("halaqat/"+tok()).set({name:n,teacher:document.getElementById("ht").value.trim(),n:c,c:Date.now()}).catch(err)}
-function upH(id,k,v){var o={};o[k]=k=="n"?Math.max(1,parseInt(v)||1):v;fs.doc("halaqat/"+id).update(o).catch(err)}
-function delH(id){if(delId!=id){delId=id;draw();return}delId=null;fs.doc("halaqat/"+id).delete().catch(err)}
-function link(h){return location.href.split("#")[0]+"#t-"+h.id}
-function cp(id,b){var i=document.getElementById("lk"+id);i.select();try{navigator.clipboard.writeText(i.value).then(function(){b.textContent="تم النسخ ✓"},function(){b.textContent="حدّد النص وانسخه"})}catch(e){b.textContent="حدّد النص وانسخه"}}
-function cfgView(){
- var it=CFG.items.map(function(t){return '<div class="row"><input value="'+esc(t.n)+'" onchange="upItem(\''+t.id+'\',\'n\',this.value)"><input type="number" step="any" class="f" style="width:80px" value="'+t.w+'" onchange="upItem(\''+t.id+'\',\'w\',this.value)"><button class="d f" onclick="delItem(\''+t.id+'\')">حذف</button></div>'}).join("");
- var w=wsum(),hs=HL.map(function(x){var m=encodeURIComponent("رابط تقييم حلقة "+x.name+":\n"+link(x));
-  return '<div class="c"><div class="row" style="margin-top:0"><input value="'+esc(x.name)+'" onchange="upH(\''+x.id+'\',\'name\',this.value)" placeholder="الحلقة"><input value="'+esc(x.teacher)+'" onchange="upH(\''+x.id+'\',\'teacher\',this.value)" placeholder="المعلم"><input type="number" min="1" class="f" style="width:80px" value="'+x.n+'" onchange="upH(\''+x.id+'\',\'n\',this.value)"><button class="d f" onclick="delH(\''+x.id+'\')">'+(delId==x.id?"تأكيد الحذف؟":"حذف")+'</button></div><div class="row"><input id="lk'+x.id+'" readonly value="'+esc(link(x))+'" onclick="this.select()" dir="ltr"><button class="f" onclick="cp(\''+x.id+'\',this)">نسخ الرابط</button><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text='+m+'">واتساب</a></div></div>'}).join("");
- return '<div class="c"><b>البنود ونسبها</b>'+it+'<div class="row"><button class="f" onclick="addItem()">+ بند</button><span class="'+(w==100?"mu":"er")+'">مجموع النسب: '+w+(w==100?"":" (يُفضّل أن يكون 100)")+'</span></div></div>'+
- '<div class="c"><b>إضافة حلقة</b><div class="row"><input id="hn" placeholder="اسم الحلقة"><input id="ht" placeholder="المعلم (اختياري)"><input id="hc" type="number" min="1" placeholder="عدد الطلاب"><button class="p f" onclick="addH()">إضافة</button></div></div>'+(hs||'<p class="mu">لا توجد حلقات بعد.</p>')+'<p class="mu">لكل حلقة رابط خاص يُرسل للمعلم، ولا يحتاج المعلم لأي حساب.</p><div class="c"><b>تغيير رمز المشرف</b><div class="row"><input id="nc" placeholder="الرمز الجديد" dir="ltr" autocomplete="off"><button class="f" onclick="setCode()">تغيير</button></div><p id="cm" class="mu">حروف إنجليزية وأرقام فقط. الأجهزة المسجّلة حالياً تبقى مفتوحة.</p></div><button onclick="au.signOut()">تسجيل الخروج</button>'
-}
+  <div id="app"></div>
+  <div id="toast-root" class="toast-container"></div>
 
-var WK="",RF="",RT="",HS="";
-function $(i){return document.getElementById(i)}
-function fx(c){c.wk=c.wk||{};c.ps=c.ps||"";c.pe=c.pe||"";return c}
-fx(CFG);
-function p2(n){return String(n).padStart(2,"0")}
-function ds(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
-function pd(x){var a=x.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
-function fd(d){return d.toLocaleDateString("ar-SA-u-ca-gregory",{day:"numeric",month:"short"})}
-function weeks(){if(!CFG.ps||!CFG.pe)return[];var s=pd(CFG.ps),e=pd(CFG.pe),r=[],i=1;s.setDate(s.getDate()-s.getDay());
- while(s<=e&&i<=60){var en=new Date(s);en.setDate(en.getDate()+6);r.push({k:ds(s),n:i++,s:new Date(s),e:en});s.setDate(s.getDate()+7)}return r}
-function wl(w){return fd(w.s)+" – "+fd(w.e)}
-function wby(k){return weeks().filter(function(w){return w.k==k})[0]}
-function isOpen(k){return !!CFG.wk[k]}
-function openW(){return weeks().filter(function(w){return isOpen(w.k)})}
-function key(h,k){return h+"_w"+k}
-function sd(h,k){return SC[key(h,k)]||null}
-function isDone(h,k){var x=sd(h,k);return !!(x&&x.d)}
-function tv(h,k,id){var x=sd(h,k);return x&&x.t&&x.t[id]!=null?x.t[id]:""}
-function put(h,k){var kk=key(h,k);fs.doc("scores/"+kk).set(clone(SC[kk])).then(function(){stat("تم الحفظ ✓")}).catch(err)}
-function setT(h,k,id,v,el){var x0=H(h),t0=CFG.items.filter(function(i){return i.id==id})[0],mx=x0&&t0?x0.n*(parseFloat(t0.w)||0):0;
- if(v!==""&&(isNaN(+v)||+v<0||+v>mx)){if(el)el.style.borderColor="var(--er)";stat("القيمة يجب أن تكون بين 0 و "+mx+" (عدد الطلاب × وزن البند)",1);return}if(el)el.style.borderColor="";
- var kk=key(h,k),o=SC[kk]=SC[kk]||{t:{},tk:h,m:k};o.t=o.t||{};if(v==="")delete o.t[id];else o.t[id]=parseFloat(v);
- var e=$("a"+id),x=H(h);if(e&&x)e.textContent=((parseFloat(v)||0)/x.n).toFixed(2);stat("جارٍ الحفظ…");later(kk,function(){put(h,k)})}
-function mk(h,k){var kk=key(h,k);SC[kk]=SC[kk]||{t:{},tk:h,m:k};var pv=SC[kk].d?1:0;if(!pv&&!confirm("اعتماد تقييم هذا الأسبوع؟ بعد الاعتماد يُحتسب في النتائج."))return;
- SC[kk].d=pv?0:1;clearTimeout(TM[kk]);TM[kk]=null;stat("جارٍ الحفظ…");
- fs.doc("scores/"+kk).set(clone(SC[kk])).then(function(){draw();stat("تم الحفظ ✓")}).catch(function(e){SC[kk].d=pv;draw();err(e)})}
-function late(h){var o=openW();return o.filter(function(w){return !isDone(h,w.k)&&o.some(function(x){return x.k>w.k})})}
-/* ---- المعلم ---- */
-function tView(h){var o=openW();
- if(!o.length)return '<div class="c emp"><div class="ic">⏳</div><h3>لم يُفتح التقييم بعد</h3><p class="mu">سيسمح المشرف بالتقييم لجميع الحلقات دفعة واحدة، وعند ذلك يظهر لك أسبوع التقييم هنا.</p><button class="p" onclick="loadTeacher()">تحديث الصفحة</button></div>';
- var pend=o.filter(function(w){return !isDone(h.id,w.k)}),lt=late(h.id);
- if(!wby(WK)||!isOpen(WK))WK=(pend[0]||o[o.length-1]).k;
- var names=pend.map(function(w){return "الأسبوع "+w.n}).join("، ");
- var al=lt.length?'<div class="al er"><b>⚠️ متأخر في التقييم</b><p>يلزمك تقييم '+pend.length+' أسابيع: '+names+'. كل أسبوع يُقيَّم بشكل منفصل.</p></div>':
-  pend.length?'<div class="al in"><b>التقييم مفتوح</b><p>بانتظار تقييم: '+names+'.</p></div>':'<div class="al ok"><b>أحسنت ✓</b><p>جميع الأسابيع المفتوحة معتمدة. سيصلك إشعار هنا عند فتح أسبوع جديد.</p></div>';
- var wc=o.map(function(w){var d=isDone(h.id,w.k),l=lt.some(function(x){return x.k==w.k});
-  return '<button class="wc'+(w.k==WK?" on":"")+'" onclick="WK=\''+w.k+'\';draw()"><b>الأسبوع '+w.n+'</b><span>'+wl(w)+'</span><i class="ch '+(d?"ok":l?"er":"wn")+'">'+(d?"معتمد":l?"متأخر":"بانتظارك")+'</i></button>'}).join("");
- return al+'<div class="wcs">'+wc+'</div>'+entry(h,WK)+'<div class="row np"><button onclick="loadTeacher()">🔄 تحديث</button></div>'}
-function entry(h,k){var w=wby(k),dn=isDone(h.id,k);
- var rows=CFG.items.map(function(t){var v=tv(h.id,k,t.id);return '<tr><td class="nm">'+esc(t.n)+' <span class="mu">('+esc(t.w)+')</span></td><td><input type="number" inputmode="decimal" step="any" value="'+v+'" oninput="setT(\''+h.id+'\',\''+k+'\',\''+t.id+'\',this.value,this)"></td><td id="a'+t.id+'">'+((parseFloat(v)||0)/h.n).toFixed(2)+'</td></tr>'}).join("");
- return '<div class="c"><div class="eh"><div><b>حلقة '+esc(h.name)+'</b><div class="mu">'+esc(h.teacher||"")+'</div></div><span class="ch '+(dn?"ok":"wn")+'">'+(dn?"معتمد ✓":"غير معتمد")+'</span></div><p class="mu" style="margin:10px 0 0">الأسبوع '+w.n+' · '+wl(w)+' · عدد الطلاب '+h.n+'. اكتب مجموع درجات جميع الطلاب في كل بند، والمتوسط يُحسب تلقائياً.</p></div>'+
- '<div class="c sc" id="grid"><table><tr><th>البند</th><th>مجموع درجات الحلقة</th><th>متوسط الطالب</th></tr>'+rows+'</table></div><div class="row"><button class="p" onclick="mk(\''+h.id+'\',\''+k+'\')">'+(dn?"إلغاء الاعتماد":"اعتماد تقييم هذا الأسبوع")+'</button></div><p id="st" class="mu">تُحفظ تلقائياً. البند الفارغ يُحسب صفراً.</p>'}
-/* ---- المشرف: الأسابيع ---- */
-function setP(){var a=$("ps").value,b=$("pe").value;if(a&&b&&b<a)return alert("تاريخ النهاية قبل البداية");CFG.ps=a;CFG.pe=b;saveCfg();draw()}
-function tg(k){if(CFG.wk[k])delete CFG.wk[k];else CFG.wk[k]=1;saveCfg();draw()}
-function opAll(v){weeks().forEach(function(w){if(v)CFG.wk[w.k]=1;else delete CFG.wk[w.k]});saveCfg();draw()}
-function wkView(){var ws=weeks();
- var top='<div class="c"><b>مدة التقويم</b><p class="mu">حدّد بداية المدة ونهايتها وسيُقسَّم تلقائياً إلى أسابيع (من الأحد إلى السبت).</p><div class="row"><label class="fl">من<input type="date" id="ps" value="'+CFG.ps+'" onchange="setP()"></label><label class="fl">إلى<input type="date" id="pe" value="'+CFG.pe+'" onchange="setP()"></label></div></div>';
- if(!ws.length)return top+'<div class="c emp"><div class="ic">🗓️</div><p class="mu">اختر المدة لتظهر جدول الأسابيع هنا.</p></div>';
- var on=ws.filter(function(w){return isOpen(w.k)}).length;
- var st='<div class="kp"><div><b>'+ws.length+'</b><span>أسبوع</span></div><div><b>'+on+'</b><span>مفتوح للتقييم</span></div><div><b>'+HL.length+'</b><span>حلقة</span></div></div>';
- var rows=ws.map(function(w){var dn=HL.filter(function(h){return isDone(h.id,w.k)}).length,o=isOpen(w.k);
-  return '<tr class="'+(o?"op":"")+'"><td>'+w.n+'</td><td>'+wl(w)+'</td><td><label class="sw"><input type="checkbox" '+(o?"checked":"")+' onchange="tg(\''+w.k+'\')"><span></span></label></td><td>'+(o?'<span class="ch '+(dn==HL.length&&dn?"ok":"wn")+'">'+dn+' / '+HL.length+'</span>':"—")+'</td><td><button onclick="RF=\''+ds(w.s)+'\';RT=\''+ds(w.e)+'\';tab(3)">النتيجة</button></td></tr>'}).join("");
- return top+st+'<div class="c sc"><table><tr><th>#</th><th>التاريخ</th><th>السماح بالتقييم</th><th>المعتمد</th><th></th></tr>'+rows+'</table></div><div class="row"><button onclick="opAll(1)">فتح كل الأسابيع</button><button onclick="opAll(0)">إغلاق الكل</button><button class="p" onclick="RF=\'\';RT=\'\';tab(3)">نتائج المدة</button></div>'+follow()+'<p class="mu">السماح جماعي لكل الحلقات. إذا تُرك أسبوع مفتوح بلا تقييم وفُتح الذي بعده، يظهر للمعلم تنبيه «متأخر في التقييم» ويقيّم كل أسبوع على حدة.</p>'}
-function follow(){var o=openW();if(!o.length||!HL.length)return"";
- return '<div class="c sc"><b>متابعة المعلمين</b><table><tr><th>الحلقة</th><th>المعلم</th><th>المعتمد</th><th>الحالة</th></tr>'+HL.map(function(h){var d=o.filter(function(w){return isDone(h.id,w.k)}).length,l=late(h.id).length;return '<tr><td class="nm">'+esc(h.name)+'</td><td>'+esc(h.teacher||"")+'</td><td>'+d+' / '+o.length+'</td><td><span class="ch '+(d==o.length?"ok":l?"er":"wn")+'">'+(d==o.length?"مكتمل":l?"متأخر "+l:"بانتظار")+'</span></td></tr>'}).join("")+'</table></div>'}
-function adminEntry(){if(!HL.length)return '<p class="mu">أضف حلقة أولاً.</p>';var ws=weeks();
- if(!ws.length)return '<div class="c emp"><div class="ic">🗓️</div><p class="mu">حدّد مدة التقويم من تبويب «الأسابيع» أولاً.</p></div>';
- if(!H(HS))HS=HL[0].id;if(!wby(WK))WK=ws[0].k;
- var a='<select onchange="HS=this.value;draw()">'+HL.map(function(x){return '<option value="'+x.id+'"'+(x.id==HS?" selected":"")+'>'+esc(x.name)+'</option>'}).join("")+'</select>',
- b='<select onchange="WK=this.value;draw()">'+ws.map(function(w){return '<option value="'+w.k+'"'+(w.k==WK?" selected":"")+'>الأسبوع '+w.n+' — '+wl(w)+(isOpen(w.k)?"":" (مغلق)")+'</option>'}).join("")+'</select>';
- return '<div class="c"><div class="row" style="margin-top:0">'+a+b+'</div></div>'+entry(H(HS),WK)}
-/* ---- النتائج ---- */
-function RW(){return weeks().filter(function(w){return(!RF||ds(w.e)>=RF)&&(!RT||ds(w.s)<=RT)})}
-function PL(){var w=RW();if(!w.length)return"";return"الفترة "+fd(w[0].s)+" – "+fd(w[w.length-1].e)+(w.length==1?" (الأسبوع "+w[0].n+")":" ("+w.length+" أسابيع، من الأسبوع "+w[0].n+" إلى "+w[w.length-1].n+")")}
-function rank(){var ws=RW();
- var av=HL.map(function(h){var a=ws.filter(function(w){return isDone(h.id,w.k)}),o={};
-  CFG.items.forEach(function(t){var q=0;a.forEach(function(w){q+=parseFloat(((sd(h.id,w.k).t)||{})[t.id])||0});o[t.id]=a.length?q/h.n/a.length:0});return{o:o,c:a.length}});
- var mx={};CFG.items.forEach(function(t){mx[t.id]=Math.max.apply(null,av.filter(function(a){return a.c}).map(function(a){return a.o[t.id]}).concat([0]))});
- return HL.map(function(h,k){var p=CFG.items.map(function(t){return mx[t.id]>0?av[k].o[t.id]/mx[t.id]*(parseFloat(t.w)||0):0});return{h:h,p:p,c:av[k].c,t:p.reduce(function(a,b){return a+b},0)}}).sort(function(a,b){return(b.c>0)-(a.c>0)||b.t-a.t})}
-function setR(){RF=$("rf").value;RT=$("rt").value;if(RF&&RT&&RT<RF){alert("تاريخ النهاية قبل البداية");RT=RF}draw()}
-function allR(){RF="";RT="";draw()}
-function rankView(){var ws=weeks();
- if(!ws.length)return '<div class="c emp"><div class="ic">🏆</div><p class="mu">حدّد مدة التقويم من تبويب «الأسابيع» لتظهر النتائج.</p></div>';
- var sel='<b>الفترة المطلوب عرض نتيجتها</b><div class="row"><label class="fl">من<input type="date" id="rf" value="'+(RF||CFG.ps)+'" onchange="setR()"></label><label class="fl">إلى<input type="date" id="rt" value="'+(RT||CFG.pe)+'" onchange="setR()"></label></div><div class="row"><button onclick="allR()">كل المدة</button></div>';
- var hd='<div class="c np">'+sel+'<div class="row"><button class="p" onclick="doPrint()">🖨️ طباعة</button><button onclick="shareImg()">📷 حفظ كصورة</button></div></div>';
- if(!HL.length)return hd+'<p class="mu">لا توجد حلقات.</p>';
- if(!RW().length)return hd+'<div class="c emp"><div class="ic">🔒</div><p class="mu">لا توجد أسابيع ضمن الفترة المختارة. غيّر التاريخ أو اضغط «كل المدة».</p></div>';
- var ra=rank(),r=ra.filter(function(x){return x.c}),W=wsum(),th=CFG.items.map(function(t){return '<th>'+esc(t.n)+'<br>('+esc(t.w)+')</th>'}).join("");
- var pod='<div class="pod np">'+[1,0,2].map(function(i){return r[i]?'<div class="pdm p'+(i+1)+'"><span class="md">'+(i+1)+'</span><b>'+esc(r[i].h.name)+'</b><small>'+esc(r[i].h.teacher||"")+'</small><em>'+r[i].t.toFixed(1)+'</em><div class="bar"></div></div>':""}).join("")+'</div>';
- var rows=ra.map(function(x,i){return '<tr class="'+(i==0&&x.c?"t1":"")+'"><td>'+(x.c?i+1:"—")+'</td><td class="nm">'+esc(x.h.name)+'</td><td>'+esc(x.h.teacher)+'</td>'+x.p.map(function(v){return '<td>'+(x.c?v.toFixed(2):"—")+'</td>'}).join("")+'<td><b>'+(x.c?x.t.toFixed(2):"—")+'</b></td><td><span class="ch '+(x.c==RW().length?"ok":x.c?"wn":"er")+'">'+x.c+' / '+RW().length+'</span></td></tr>'}).join("");
- return hd+pod+'<div class="c"><div class="pt"><h2>قمم الحلقات — نتيجة مسابقة الحلقة الأفضل</h2><h3>'+PL()+'</h3></div><h3 class="np" style="margin:0 0 10px">'+PL()+'</h3><div class="sc"><table><tr><th>المركز</th><th>الحلقة</th><th>المعلم</th>'+th+'<th>المجموع من '+W+'</th><th>الأسابيع</th></tr>'+rows+'</table></div><p class="mu">درجة كل بند = (متوسط الطالب في الحلقة خلال الأسابيع ÷ أعلى متوسط بين الحلقات) × وزن البند. تُحتسب الأسابيع المعتمدة فقط لكل حلقة؛ الأسبوع غير المعتمد لا يُحسب صفراً بل يُستبعد حتى يُعتمد، وعمود «الأسابيع» يوضح عدد الأسابيع المستخدمة. الحلقة بلا أسبوع معتمد تظهر بلا ترتيب.</p></div>'}
-function isStd(){return navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)}
-function doPrint(){if(isStd()){shareImg();return}try{window.print()}catch(e){shareImg()}}
-function showImg(u){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;overflow:auto;padding:12px;text-align:center";o.innerHTML='<button class="p" onclick="this.parentNode.remove()">إغلاق</button><p style="color:#ddd;font-size:.9rem">اضغط مطولاً على الصورة ثم احفظها أو اطبعها</p><img src="'+u+'" style="max-width:100%;background:#fff">';document.body.appendChild(o)}
-function shareImg(){
- if(!HL.length)return;
- var r=rank().filter(function(x){return x.c}),it=CFG.items,W=wsum(),F="Tahoma,system-ui,Arial,sans-serif";
- var cw=[80,230,190].concat(it.map(function(){return 150})).concat([150]);
- var hdr=["المركز","الحلقة","المعلم"].concat(it.map(function(t){return t.n+" ("+t.w+")"})).concat(["المجموع من "+W]);
- var G=30,tw=cw.reduce(function(a,b){return a+b},0),cvW=tw+G*2,rowH=64,hH=150,top=150,cvH=top+hH+r.length*rowH+G;
- var c=document.createElement("canvas");c.width=cvW;c.height=cvH;var x=c.getContext("2d");
- x.fillStyle="#fff";x.fillRect(0,0,cvW,cvH);x.direction="rtl";x.textAlign="center";x.textBaseline="middle";
- x.fillStyle="#14503a";x.font="bold 40px "+F;x.fillText("قمم الحلقات — نتيجة مسابقة الحلقة الأفضل",cvW/2,52);
- x.fillStyle="#555";x.font="28px "+F;x.fillText(PL(),cvW/2,104);
- function colX(i){var xr=cvW-G;for(var k=0;k<i;k++)xr-=cw[k];return xr-cw[i]/2}
- function wrap(t,cx,cy,w,lh,font){x.font=font;var ws=String(t).split(" "),ln=[],cur="";ws.forEach(function(wd){var tt=cur?cur+" "+wd:wd;if(cur&&x.measureText(tt).width>w-14){ln.push(cur);cur=wd}else cur=tt});ln.push(cur);var y0=cy-(ln.length-1)*lh/2;ln.forEach(function(l,i){x.fillText(l,cx,y0+i*lh)})}
- x.fillStyle="#1f6b4f";x.fillRect(G,top,tw,hH);
- x.fillStyle="#fff";hdr.forEach(function(h,i){wrap(h,colX(i),top+hH/2,cw[i],28,"bold 22px "+F)});
- r.forEach(function(row,k){var y=top+hH+k*rowH;x.fillStyle=k==0?"#fff3cf":(k%2?"#f4f6f4":"#fff");x.fillRect(G,y,tw,rowH);
-  var vals=[String(k+1),row.h.name,row.h.teacher||"-"].concat(row.p.map(function(v){return v.toFixed(2)})).concat([row.t.toFixed(2)]);
-  x.fillStyle="#1d2a24";vals.forEach(function(v,i){wrap(v,colX(i),y+rowH/2,cw[i],26,((i==0||i==vals.length-1)?"bold ":"")+"24px "+F)})});
- x.strokeStyle="#c5cdc8";x.lineWidth=1;
- for(var k=0;k<=r.length;k++){var yy=top+hH+k*rowH;x.beginPath();x.moveTo(G,yy);x.lineTo(G+tw,yy);x.stroke()}
- var xx=cvW-G;for(var i=0;i<=cw.length;i++){x.beginPath();x.moveTo(xx,top);x.lineTo(xx,cvH-G);x.stroke();xx-=cw[i]||0}
- c.toBlob(function(b){var f;try{f=new File([b],"qimam-result.png",{type:"image/png"})}catch(e){}
-  if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:"قمم الحلقات"}).catch(function(){});
-  else showImg(URL.createObjectURL(b))},"image/png")
-}
-/* ---- الصفحة الإدارية (المالك) ---- */
-function crc32(u){var t=crc32.t;if(!t){t=crc32.t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=t[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
-function mkZip(files){var enc=new TextEncoder(),loc=[],cen=[],off=0,dt=new Date(),tm=(dt.getHours()<<11)|(dt.getMinutes()<<5)|(dt.getSeconds()>>1),dd=((dt.getFullYear()-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate();
- files.forEach(function(f){var nm=enc.encode(f.n),cr=crc32(f.d),h=new DataView(new ArrayBuffer(30));
-  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,tm,true);h.setUint16(12,dd,true);h.setUint32(14,cr,true);h.setUint32(18,f.d.length,true);h.setUint32(22,f.d.length,true);h.setUint16(26,nm.length,true);
-  loc.push(new Uint8Array(h.buffer),nm,f.d);
-  var c=new DataView(new ArrayBuffer(46));
-  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(12,tm,true);c.setUint16(14,dd,true);c.setUint32(16,cr,true);c.setUint32(20,f.d.length,true);c.setUint32(24,f.d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
-  cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+f.d.length});
- var cs=cen.reduce(function(a,b){return a+b.length},0),e=new DataView(new ArrayBuffer(22));
- e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
- return new Blob(loc.concat(cen,[new Uint8Array(e.buffer)]),{type:"application/zip"})}
-function saveBlob(b,name){var f;try{f=new File([b],name,{type:b.type})}catch(e){}
- if(f&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:name}).catch(function(){});
- var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove()}
-var README="قمم الحلقات — نسخة كاملة\n\nالمحتويات:\n- index.html وباقي الملفات: البرنامج نفسه (PWA).\n- data.json: كل البيانات المسجّلة (البنود والحلقات والدرجات). فيه روابط المعلمين فاحفظه في مكان خاص.\n\nالتشغيل على Vercel:\n1) ارفع محتويات هذا المجلد (بعد فك الضغط) إلى مستودع GitHub جديد.\n2) في vercel.com اختر Add New ← Project ← Import للمستودع، واترك الإعدادات كما هي (Framework: Other) ثم Deploy.\n3) البرنامج يقرأ نفس قاعدة Firebase فتظهر كل البيانات المسجّلة كما هي.\n4) إذا ظهر خطأ دخول، أضف نطاق الموقع في Firebase ← Authentication ← Settings ← Authorized domains.\nتصلح أيضاً أي استضافة ثابتة: Netlify Drop وGitHub Pages.\n\nالنقل إلى مشروع Firebase جديد:\n1) أنشئ المشروع وفعّل Firestore وDelete/Anonymous كما في الإعداد الأول، وانشر القواعد.\n2) استبدل FIREBASE_CONFIG داخل index.html بإعدادات المشروع الجديد، وأنشئ مستندي adm برمزي المشرف والإدارة.\n3) ادخل بالرمز الإداري ← تبويب الإدارة ← استيراد، واختر data.json.\n\nللتطوير: أرسل ملف ZIP هذا إلى Claude مع ما تريد تعديله.\n";
-function dlZip(){var m=document.getElementById("oz"),names=["index.html","sw.js","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"];
- m.textContent="جارٍ تجهيز النسخة…";m.className="mu";
- Promise.all([Promise.all(names.map(function(n){return fetch(n,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){return{n:n,d:new Uint8Array(b)}})})),fs.collection("scores").get(),fs.collection("halaqat").get()]).then(function(r){
-  var sc={};r[1].docs.forEach(function(d){sc[d.id]=d.data()});
-  var hl=r[2].docs.map(function(d){return Object.assign({id:d.id},d.data())});
-  var data={v:1,exported:new Date().toISOString(),config:CFG,halaqat:hl,scores:sc},enc=new TextEncoder();
-  var files=r[0].concat([{n:"data.json",d:enc.encode(JSON.stringify(data,null,1))},{n:"README.txt",d:enc.encode(README)}]);
-  saveBlob(mkZip(files),"qimam-halaqat-"+new Date().toISOString().slice(0,10)+".zip");
-  m.textContent="تم تجهيز الملف ✓ ("+hl.length+" حلقة، "+Object.keys(sc).length+" سجل درجات)"}).catch(function(){m.textContent="تعذّر تجهيز النسخة، تأكد من الاتصال";m.className="mu er"})}
-function imp(){var f=document.getElementById("imf").files[0],m=document.getElementById("oi");if(!f){m.textContent="اختر ملف data.json أولاً";return}
- f.text().then(function(t){var d=JSON.parse(t);if(!d.config||!d.halaqat)throw 0;
-  var ops=[["config/main",d.config]];d.halaqat.forEach(function(h){var o=Object.assign({},h),id=o.id;delete o.id;ops.push(["halaqat/"+id,o])});
-  Object.keys(d.scores||{}).forEach(function(k){ops.push(["scores/"+k,d.scores[k]])});
-  var p=Promise.resolve();for(var i=0;i<ops.length;i+=400)(function(ch){p=p.then(function(){var b=fs.batch();ch.forEach(function(o){b.set(fs.doc(o[0]),o[1])});return b.commit()})})(ops.slice(i,i+400));
-  return p.then(function(){m.textContent="تم الاستيراد ✓ ("+ops.length+" سجلاً)";m.className="mu"})}).catch(function(){m.textContent="الملف غير صالح أو تعذّر الاستيراد";m.className="mu er"})}
-function isOwnDoc(d){var v=d.data()||{};return v.o==1||(d.id=="4455"&&!v.s)}
-function chgOwner(){var n=document.getElementById("oc").value.trim(),m=document.getElementById("ocm");
- if(!/^[A-Za-z0-9]{4,}$/.test(n)){m.textContent="الرمز: حروف إنجليزية أو أرقام فقط، 4 خانات على الأقل";m.className="mu er";return}
- fs.collection("adm").get().then(function(q){if(q.docs.some(function(d){return d.id==n&&!isOwnDoc(d)}))throw 0;
-  return fs.doc("adm/"+n).set({o:1}).then(function(){return Promise.all(q.docs.filter(function(d){return d.id!=n&&isOwnDoc(d)}).map(function(d){return d.ref.delete()}))})})
- .then(function(){m.textContent="تم تغيير الرمز الإداري ✓ سيُسجَّل خروجك الآن، ادخل بالرمز الجديد";m.className="mu";setTimeout(function(){au.signOut()},2000)})
- .catch(function(){m.textContent="تعذّر التغيير (الرمز مستخدم كرمز مشرف؟)";m.className="mu er"})}
-function ownView(){return '<div class="c"><b>الصفحة الإدارية</b><p class="mu">نسخة كاملة من البرنامج مع كل البيانات المسجّلة (ZIP). انشرها على Vercel أو أي استضافة فتعمل بنفس المعلومات، أو أرسلها لـ Claude لتطويرها.</p><button class="p" onclick="dlZip()">⬇️ تنزيل النسخة الكاملة (ZIP)</button><p id="oz" class="mu"></p></div><div class="c"><b>استيراد بيانات</b><p class="mu">اختر ملف data.json من نسخة محفوظة لاستعادة الحلقات والدرجات (يستبدل السجلات المطابقة).</p><div class="row"><input type="file" id="imf" accept=".json,application/json"><button class="f" onclick="imp()">استيراد</button></div><p id="oi" class="mu"></p></div><div class="c"><b>تغيير الرمز الإداري</b><div class="row"><input id="oc" placeholder="الرمز الإداري الجديد" dir="ltr" autocomplete="off"><button class="f" onclick="chgOwner()">تغيير</button></div><p id="ocm" class="mu">حروف إنجليزية وأرقام فقط. بعد التغيير تحتاج الدخول بالرمز الجديد، وتفقد الأجهزة الأخرى الصفحة الإدارية.</p></div><p class="mu">الحلقات: '+HL.length+' — سجلات الدرجات: '+Object.keys(SC).length+'</p>'}
-function setCode(){var n=document.getElementById("nc").value.trim(),m=document.getElementById("cm");
- if(!/^[A-Za-z0-9]{4,}$/.test(n)){m.textContent="الرمز: حروف إنجليزية أو أرقام فقط، 4 خانات على الأقل";m.className="mu er";return}
- fs.collection("adm").get().then(function(q){if(q.docs.some(function(d){return d.id==n&&isOwnDoc(d)}))throw 0;return fs.doc("adm/"+n).set({s:1}).then(function(){return Promise.all(q.docs.filter(function(d){return d.id!=n&&!isOwnDoc(d)}).map(function(d){return d.ref.delete()}))})})
- .then(function(){m.textContent="تم تغيير الرمز ✓ استخدم الرمز الجديد عند الدخول من أي جهاز آخر";m.className="mu"}).catch(function(){m.textContent="تعذّر التغيير (قد يكون الرمز محجوزاً)";m.className="mu er"})}
-function msg(t){var e=document.getElementById("le");if(e)e.textContent=t}
-function login(){var c=document.getElementById("cd").value.trim();if(!c)return;msg("جارٍ التحقق…");
- (au.currentUser?Promise.resolve(au.currentUser):au.signInAnonymously().then(function(r){return r.user}))
- .then(function(u){return fs.doc("admins/"+u.uid).set({code:c}).then(function(){afterAuth(u)})})
- .catch(function(){msg("الرمز غير صحيح")})}
-function afterAuth(u){user=u;unsubs.forEach(function(f){f()});unsubs=[];
- if(!u){isAdm=false;OWN=false;ready=true;HL=[];SC={};draw();return}
- fs.doc("admins/"+u.uid).get().then(function(x){isAdm=x.exists;if(!isAdm){ready=true;draw();return}var c=(x.data()||{}).code;return fs.doc("adm/"+c).get().then(function(a){OWN=a.exists&&isOwnDoc(a);ready=false;startAdmin()})}).catch(function(){isAdm=false;ready=true;draw()})}
-function busy(){var a=document.activeElement;return a&&a.tagName=="INPUT"&&a.closest&&a.closest("#grid")}
-function snap(){if(!busy())draw()}
+  <script>
+    /* ================= إعدادات قاعدة البيانات السحابية Firebase ================= */
+    var FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBZtC-nugoqWPbZqiV1UpYAScuMDF4iRBU",
+      authDomain: "gmam-93aec.firebaseapp.com",
+      projectId: "gmam-93aec",
+      storageBucket: "gmam-93aec.firebasestorage.app",
+      messagingSenderId: "51819061144",
+      appId: "1:51819061144:web:3f10f56b33b8c8cfcc02ed"
+    };
 
-/* ---- العرض والمزامنة ---- */
-function draw(){var v=$("v"),tb=$("tb");
- if(!ready){v.innerHTML='<div class="c emp"><p class="mu">جارٍ التحميل…</p></div>';return}
- if(TOK){tb.style.display="none";var h=H(TOK);
-  if(!h){v.innerHTML='<div class="c er">الرابط غير صحيح أو أُلغيت الحلقة. اطلب رابطاً جديداً من المشرف.</div>'+LV;return}
-  $("sub").textContent="حلقة "+h.name+(h.teacher?" — "+h.teacher:"");v.innerHTML=tView(h)+LV;return}
- if(!isAdm){tb.style.display="none";v.innerHTML='<div class="c lg"><div class="ic">🔐</div><b>دخول المشرف</b><div class="row"><input id="cd" type="password" placeholder="رمز المشرف" dir="ltr" autocomplete="off"><button class="p f" onclick="login()">دخول</button></div><p id="le" class="er"></p></div>';return}
- if(T==4&&!OWN)T=1;tb.style.display="flex";$("t4").style.display=OWN?"":"none";[0,1,2,3,4].forEach(function(k){$("t"+k).className=k==T?"on":""});
- $("sub").textContent="لوحة المشرف";v.innerHTML=[cfgView,wkView,adminEntry,rankView,ownView][T]()}
+    var DEFAULT_ITEMS = [
+      { id: "i1", n: "الحضور", w: 5 },
+      { id: "i2", n: "التسميع", w: 20 },
+      { id: "i3", n: "المراجعة", w: 15 },
+      { id: "i4", n: "المشاركات في الأنشطة", w: 15 },
+      { id: "i5", n: "المشاركة في مسابقات داخلية (السلمان)", w: 10 },
+      { id: "i6", n: "ميزان إتقان", w: 10 },
+      { id: "i7", n: "اختبار المستوى", w: 25 }
+    ];
 
-function loadTeacher(){if(!ready){draw()}
- fs.doc("config/main").get().then(function(r){if(r.exists)CFG=r.data();fx(CFG);return fs.doc("halaqat/"+TOK).get()}).then(function(hs){
-  HL=hs.exists?[Object.assign({id:TOK},hs.data())]:[];
-  return Promise.all(openW().map(function(w){var kk=key(TOK,w.k);return fs.doc("scores/"+kk).get().then(function(x){if(x.exists&&!TM[kk])SC[kk]=x.data()})}))}).then(function(){ready=true;if(!busy())draw()})
- .catch(function(e){console.error(e);ready=true;$("v").innerHTML='<div class="c er">تعذّر تحميل البيانات، تحقق من الاتصال.</div>'})}
-function startAdmin(){
- unsubs.push(fs.doc("config/main").onSnapshot(function(x){if(x.exists)CFG=fx(x.data());ready=true;snap()},function(e){console.error(e)}));
- unsubs.push(fs.collection("halaqat").onSnapshot(function(q){HL=q.docs.map(function(d){return Object.assign({id:d.id},d.data())}).sort(function(a,b){return(a.c||0)-(b.c||0)});ready=true;snap()},function(e){console.error(e)}));
- unsubs.push(fs.collection("scores").onSnapshot(function(q){var n={};q.docs.forEach(function(d){n[d.id]=d.data()});Object.keys(SC).forEach(function(k){if(TM[k])n[k]=SC[k]});SC=n;snap()},function(e){console.error(e)}))}
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&TOK&&ready)loadTeacher()});
-/* ---- إعداد Firebase والتشغيل ---- */
-var FIREBASE_CONFIG={apiKey:"AIzaSyBZtC-nugoqWPbZqiV1UpYAScuMDF4iRBU",authDomain:"gmam-93aec.firebaseapp.com",projectId:"gmam-93aec",storageBucket:"gmam-93aec.firebasestorage.app",messagingSenderId:"518119061144",appId:"1:518119061144:web:3f10f56b33b8c8cfcc02ed"};
-try{var _sv=JSON.parse(localStorage.getItem("qimam_fb")||"null");if(_sv&&_sv.apiKey&&!FIREBASE_CONFIG.apiKey)FIREBASE_CONFIG=_sv}catch(e){}
-function parseCfg(t){var o={};["apiKey","authDomain","projectId","storageBucket","messagingSenderId","appId"].forEach(function(k){var m=t.match(new RegExp("[\"']?"+k+"[\"']?\\s*:\\s*[\"']([^\"']+)[\"']"));if(m)o[k]=m[1]});return o}
-function saveFbCfg(){var o=parseCfg($("fbt").value);if(!o.apiKey||!o.projectId||!o.appId){$("fbe").textContent="الإعدادات ناقصة: تأكد من نسخ كل المتغير firebaseConfig كما هو من Firebase.";return}localStorage.setItem("qimam_fb",JSON.stringify(o));location.reload()}
-function resetCfg(){localStorage.removeItem("qimam_fb");location.reload()}
-function net(){var e=$("ol");if(e)e.style.display=navigator.onLine?"none":"block"}
-window.addEventListener("online",net);window.addEventListener("offline",net);net();
-(function(){
- if(!FIREBASE_CONFIG.apiKey||typeof firebase=="undefined"){ready=true;$("v").innerHTML='<div class="c emp"><div class="ic">⚙️</div><h3>إعدادات Firebase غير مضبوطة</h3><p class="mu">من Firebase ← Project settings ← Your apps ← Web انسخ المتغير firebaseConfig كاملاً والصقه هنا:</p><textarea id="fbt" dir="ltr" rows="8" placeholder="const firebaseConfig = { apiKey: ..., projectId: ..., appId: ... }" style="width:100%;margin:10px 0;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 10px;color:inherit;font:inherit"></textarea><div id="fbe" class="er"></div><button class="p f" onclick="saveFbCfg()">حفظ وتشغيل</button></div>';return}
- firebase.initializeApp(FIREBASE_CONFIG);fs=firebase.firestore();au=firebase.auth();
- au.onAuthStateChanged(function(u){
-  if(TOK){if(!u){au.signInAnonymously().catch(function(e){console.error(e);ready=true;$("v").innerHTML='<div class="c er">تعذّر الاتصال بالخادم، تحقق من الإنترنت ثم حدّث الصفحة.</div>'});return}user=u;loadTeacher();return}
-  afterAuth(u)});
- if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
-})();
+    /* ================= حالة التطبيق ================= */
+    var fs = null, au = null;
+    var state = {
+      ready: false,
+      online: navigator.onLine,
+      theme: localStorage.getItem("qimam_theme") || "light",
+      role: null, // 'supervisor' | 'owner' | 'teacher' | null
+      teacherToken: null,
+      activePage: "dashboard", // dashboard | halaqat | weeks | criteria | reports | halaqa_detail | system
+      selectedHalaqaDetailId: null,
+      selectedTeacherWeekId: null,
+      reportPreset: "4w", // 1w | 2w | 3w | 4w | month | custom
+      reportStartDate: "",
+      reportEndDate: "",
+      reportSingleWeekId: "",
+      config: { items: JSON.parse(JSON.stringify(DEFAULT_ITEMS)), ni: 8, lastBackupAt: null },
+      draftItems: null,
+      halaqat: [],
+      weeks: [],
+      weeklyEvals: {}, // key: `${hid}_${wid}`
+      legacyScores: {}, // key: `${hid}_${YYYY-MM}`
+      auditLogs: [],
+      localDrafts: {}, // temporary teacher inputs before submit
+      saveStatus: {},
+      modal: null,
+      loginError: "",
+      loginBusy: false
+    };
 
-</script>
+    var unsubs = [];
+    var chartInstances = [];
+
+    /* ================= أدوات مساعدة ================= */
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function uidToken() {
+      var arr = new Uint8Array(12), out = "";
+      crypto.getRandomValues(arr);
+      for (var i = 0; i < arr.length; i++) out += (arr[i] % 36).toString(36);
+      return out;
+    }
+
+    function clone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function formatDate(dStr) {
+      if (!dStr) return "—";
+      try {
+        return new Date(dStr).toLocaleDateString("ar-SA-u-ca-gregory", {
+          year: "numeric", month: "short", day: "numeric"
+        });
+      } catch (e) {
+        return dStr;
+      }
+    }
+
+    function formatDateTime(ts) {
+      if (!ts) return "—";
+      try {
+        return new Date(ts).toLocaleString("ar-SA-u-ca-gregory", {
+          year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
+        });
+      } catch (e) {
+        return String(ts);
+      }
+    }
+
+    function showToast(msg, isError) {
+      var root = document.getElementById("toast-root");
+      if (!root) return;
+      var el = document.createElement("div");
+      el.className = "toast" + (isError ? " error" : "");
+      el.textContent = msg;
+      root.appendChild(el);
+      setTimeout(function () {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s";
+        setTimeout(function () { el.remove(); }, 260);
+      }, 3200);
+    }
+
+    function applyTheme(t) {
+      state.theme = t;
+      localStorage.setItem("qimam_theme", t);
+      document.documentElement.setAttribute("data-theme", t);
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+      render();
+    }
+
+    function activeHalaqat() {
+      return state.halaqat.filter(function (h) { return !h.archived; });
+    }
+
+    function archivedHalaqat() {
+      return state.halaqat.filter(function (h) { return !!h.archived; });
+    }
+
+    function getHalaqa(id) {
+      return state.halaqat.find(function (h) { return h.id === id; }) || null;
+    }
+
+    function getWeek(id) {
+      return state.weeks.find(function (w) { return w.id === id; }) || null;
+    }
+
+    function teacherLink(h) {
+      return location.href.split("#")[0] + "#t-" + h.id;
+    }
+
+    function logAudit(action, details) {
+      if (!fs) return;
+      var entry = {
+        action: action,
+        details: details,
+        role: state.role || "system",
+        at: Date.now()
+      };
+      fs.collection("audit_logs").add(entry).catch(function () {});
+    }
+
+    /* ================= الحسابات الرياضية النسبية والتقارير ================= */
+    function getEvalWeights(evalDoc) {
+      if (evalDoc && Array.isArray(evalDoc.weightsSnapshot) && evalDoc.weightsSnapshot.length) {
+        return evalDoc.weightsSnapshot;
+      }
+      return state.config.items || DEFAULT_ITEMS;
+    }
+
+    function computeWeekRanking(weekId) {
+      var halaqatList = activeHalaqat();
+      var weekObj = getWeek(weekId);
+      var weights = (weekObj && Array.isArray(weekObj.weightsSnapshot) && weekObj.weightsSnapshot.length)
+        ? weekObj.weightsSnapshot
+        : (state.config.items || DEFAULT_ITEMS);
+
+      var totalMaxWeight = weights.reduce(function (acc, it) { return acc + (parseFloat(it.w) || 0); }, 0);
+
+      // Determine submitted evaluations for this week
+      var evalByHalaqa = {};
+      halaqatList.forEach(function (h) {
+        var ev = state.weeklyEvals[h.id + "_" + weekId];
+        if (ev && ev.status === "submitted") {
+          evalByHalaqa[h.id] = ev;
+        }
+      });
+
+      // Calculate averages per item for submitted halaqat
+      var avgs = {};
+      halaqatList.forEach(function (h) {
+        var ev = evalByHalaqa[h.id];
+        if (!ev) return;
+        var stuCount = Math.max(1, parseInt(ev.studentCountSnapshot || h.n) || 1);
+        avgs[h.id] = {};
+        weights.forEach(function (it) {
+          var rawSum = parseFloat(ev.scores && ev.scores[it.id]);
+          avgs[h.id][it.id] = !isNaN(rawSum) ? (rawSum / stuCount) : 0;
+        });
+      });
+
+      // Max average across submitted halaqat for each item
+      var maxAvg = {};
+      weights.forEach(function (it) {
+        var vals = Object.keys(avgs).map(function (hid) { return avgs[hid][it.id] || 0; });
+        maxAvg[it.id] = vals.length ? Math.max.apply(null, vals) : 0;
+      });
+
+      // Compute relative scores
+      var rows = halaqatList.map(function (h) {
+        var ev = evalByHalaqa[h.id];
+        if (!ev) {
+          return {
+            halaqa: h,
+            submitted: false,
+            itemScores: {},
+            itemAverages: {},
+            total: null,
+            maxWeight: totalMaxWeight
+          };
+        }
+        var itemScores = {};
+        var total = 0;
+        weights.forEach(function (it) {
+          var w = parseFloat(it.w) || 0;
+          var mx = maxAvg[it.id] || 0;
+          var myAvg = avgs[h.id][it.id] || 0;
+          var sc = mx > 0 ? (myAvg / mx) * w : 0;
+          itemScores[it.id] = sc;
+          total += sc;
+        });
+        return {
+          halaqa: h,
+          submitted: true,
+          evalDoc: ev,
+          itemScores: itemScores,
+          itemAverages: avgs[h.id],
+          total: total,
+          maxWeight: totalMaxWeight
+        };
+      });
+
+      rows.sort(function (a, b) {
+        if (a.submitted && !b.submitted) return -1;
+        if (!a.submitted && b.submitted) return 1;
+        if (!a.submitted && !b.submitted) return 0;
+        return b.total - a.total;
+      });
+
+      var rankCounter = 0;
+      rows.forEach(function (r) {
+        if (r.submitted) {
+          rankCounter++;
+          r.rank = rankCounter;
+        } else {
+          r.rank = null;
+        }
+      });
+
+      return { rows: rows, weights: weights, totalMaxWeight: totalMaxWeight };
+    }
+
+    function getFilteredWeeksForReport() {
+      var sorted = state.weeks.slice().sort(function (a, b) { return (a.number || 0) - (b.number || 0); });
+      if (!sorted.length) return [];
+      var preset = state.reportPreset;
+      if (preset === "1w") return sorted.slice(-1);
+      if (preset === "2w") return sorted.slice(-2);
+      if (preset === "3w") return sorted.slice(-3);
+      if (preset === "4w") return sorted.slice(-4);
+      if (preset === "month") {
+        var now = new Date();
+        var ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+        var inMonth = sorted.filter(function (w) { return (w.startDate || "").indexOf(ym) === 0; });
+        return inMonth.length ? inMonth : sorted.slice(-4);
+      }
+      if (preset === "custom" && state.reportStartDate && state.reportEndDate) {
+        return sorted.filter(function (w) {
+          var s = w.startDate || "";
+          var e = w.endDate || s;
+          return s >= state.reportStartDate && e <= state.reportEndDate;
+        });
+      }
+      return sorted;
+    }
+
+    function computePeriodReport(weeksList) {
+      var halaqatList = activeHalaqat();
+      var weekRankings = {};
+      weeksList.forEach(function (w) {
+        weekRankings[w.id] = computeWeekRanking(w.id);
+      });
+
+      var reportRows = halaqatList.map(function (h) {
+        var weeklyTotals = [];
+        var completedScores = [];
+        var missingCount = 0;
+
+        weeksList.forEach(function (w) {
+          var rObj = weekRankings[w.id];
+          var found = rObj.rows.find(function (x) { return x.halaqa.id === h.id; });
+          if (found && found.submitted && found.total !== null) {
+            weeklyTotals.push({ weekId: w.id, weekNumber: w.number, score: found.total, rank: found.rank, submitted: true });
+            completedScores.push(found.total);
+          } else {
+            weeklyTotals.push({ weekId: w.id, weekNumber: w.number, score: null, rank: null, submitted: false });
+            missingCount++;
+          }
+        });
+
+        var completedCount = completedScores.length;
+        var totalWeeks = weeksList.length;
+        var avg = completedCount > 0
+          ? completedScores.reduce(function (a, b) { return a + b; }, 0) / completedCount
+          : null;
+        var completionPct = totalWeeks > 0 ? Math.round((completedCount / totalWeeks) * 100) : 0;
+
+        return {
+          halaqa: h,
+          weeklyTotals: weeklyTotals,
+          completedCount: completedCount,
+          missingCount: missingCount,
+          totalWeeks: totalWeeks,
+          completionPct: completionPct,
+          periodAverage: avg
+        };
+      });
+
+      reportRows.sort(function (a, b) {
+        if (a.periodAverage !== null && b.periodAverage === null) return -1;
+        if (a.periodAverage === null && b.periodAverage !== null) return 1;
+        if (a.periodAverage === null && b.periodAverage === null) return 0;
+        return b.periodAverage - a.periodAverage;
+      });
+
+      var rk = 0;
+      reportRows.forEach(function (r) {
+        if (r.periodAverage !== null) {
+          rk++;
+          r.rank = rk;
+        } else {
+          r.rank = null;
+        }
+      });
+
+      return reportRows;
+    }
+
+    /* ================= إدارة المصادقة والاتصال السحابي الدائم ================= */
+    function initDefaultSecurityDocs() {
+      // Ensure default codes (1111 for supervisor, 4455 for owner) exist if adm collection is empty
+      fs.collection("adm").get().then(function (snap) {
+        if (snap.empty) {
+          var batch = fs.batch();
+          batch.set(fs.doc("adm/1111"), { s: 1, createdAt: Date.now() });
+          batch.set(fs.doc("adm/4455"), { o: 1, createdAt: Date.now() });
+          batch.commit().catch(function () {});
+        }
+      }).catch(function () {});
+    }
+
+    function startRealtimeSync() {
+      unsubs.forEach(function (u) { try { u(); } catch (e) {} });
+      unsubs = [];
+
+      unsubs.push(
+        fs.doc("config/main").onSnapshot(function (doc) {
+          if (doc.exists) {
+            var d = doc.data();
+            state.config = Object.assign({ items: clone(DEFAULT_ITEMS), ni: 8, lastBackupAt: null }, d);
+            if (!Array.isArray(state.config.items) || !state.config.items.length) {
+              state.config.items = clone(DEFAULT_ITEMS);
+            }
+          } else {
+            fs.doc("config/main").set(clone(state.config)).catch(function () {});
+          }
+          render();
+        })
+      );
+
+      unsubs.push(
+        fs.collection("halaqat").onSnapshot(function (snap) {
+          state.halaqat = snap.docs.map(function (d) {
+            return Object.assign({ id: d.id }, d.data());
+          }).sort(function (a, b) { return (a.c || 0) - (b.c || 0); });
+          render();
+        })
+      );
+
+      unsubs.push(
+        fs.collection("weeks").onSnapshot(function (snap) {
+          state.weeks = snap.docs.map(function (d) {
+            return Object.assign({ id: d.id }, d.data());
+          }).sort(function (a, b) { return (a.number || 0) - (b.number || 0); });
+          render();
+        })
+      );
+
+      unsubs.push(
+        fs.collection("weekly_evaluations").onSnapshot(function (snap) {
+          var map = {};
+          snap.docs.forEach(function (d) { map[d.id] = d.data(); });
+          state.weeklyEvals = map;
+          render();
+        })
+      );
+
+      unsubs.push(
+        fs.collection("scores").onSnapshot(function (snap) {
+          var map = {};
+          snap.docs.forEach(function (d) { map[d.id] = d.data(); });
+          state.legacyScores = map;
+          render();
+        })
+      );
+
+      if (state.role === "owner") {
+        unsubs.push(
+          fs.collection("audit_logs").orderBy("at", "desc").limit(60).onSnapshot(function (snap) {
+            state.auditLogs = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+            render();
+          }, function () {})
+        );
+      }
+    }
+
+    function loadTeacherSession(token) {
+      state.role = "teacher";
+      state.teacherToken = token;
+      unsubs.forEach(function (u) { try { u(); } catch (e) {} });
+      unsubs = [];
+
+      unsubs.push(
+        fs.doc("config/main").onSnapshot(function (doc) {
+          if (doc.exists) {
+            state.config = Object.assign({ items: clone(DEFAULT_ITEMS), ni: 8 }, doc.data());
+          }
+          state.ready = true;
+          render();
+        })
+      );
+
+      unsubs.push(
+        fs.doc("halaqat/" + token).onSnapshot(function (doc) {
+          if (doc.exists) {
+            var hObj = Object.assign({ id: doc.id }, doc.data());
+            state.halaqat = [hObj];
+          } else {
+            state.halaqat = [];
+          }
+          state.ready = true;
+          render();
+        })
+      );
+
+      unsubs.push(
+        fs.collection("weeks").onSnapshot(function (snap) {
+          state.weeks = snap.docs.map(function (d) {
+            return Object.assign({ id: d.id }, d.data());
+          }).sort(function (a, b) { return (a.number || 0) - (b.number || 0); });
+          state.ready = true;
+          render();
+        })
+      );
+
+      unsubs.push(
+        fs.collection("weekly_evaluations").where("halaqaId", "==", token).onSnapshot(function (snap) {
+          var map = {};
+          snap.docs.forEach(function (d) { map[d.id] = d.data(); });
+          state.weeklyEvals = map;
+          state.ready = true;
+          render();
+        })
+      );
+    }
+
+    function verifyAdminSession(user) {
+      if (!user) {
+        state.role = null;
+        state.ready = true;
+        render();
+        return;
+      }
+      fs.doc("admins/" + user.uid).get().then(function (adminDoc) {
+        if (!adminDoc.exists) {
+          state.role = null;
+          state.ready = true;
+          render();
+          return;
+        }
+        var code = (adminDoc.data() || {}).code;
+        if (!code) {
+          state.role = null;
+          state.ready = true;
+          render();
+          return;
+        }
+        return fs.doc("adm/" + code).get().then(function (admEntry) {
+          if (!admEntry.exists) {
+            state.role = null;
+            state.ready = true;
+            render();
+            return;
+          }
+          var v = admEntry.data() || {};
+          if (v.o === 1 || (admEntry.id === "4455" && !v.s)) {
+            state.role = "owner";
+          } else {
+            state.role = "supervisor";
+          }
+          state.ready = true;
+          startRealtimeSync();
+          render();
+        });
+      }).catch(function () {
+        state.role = null;
+        state.ready = true;
+        render();
+      });
+    }
+
+    function handleLoginSubmit(e) {
+      if (e) e.preventDefault();
+      var input = document.getElementById("login-code-input");
+      var code = input ? input.value.trim() : "";
+      if (!code) {
+        state.loginError = "يرجى إدخال رمز الدخول";
+        render();
+        return;
+      }
+      state.loginBusy = true;
+      state.loginError = "";
+      render();
+
+      var authPromise = au.currentUser
+        ? Promise.resolve(au.currentUser)
+        : au.signInAnonymously().then(function (res) { return res.user; });
+
+      authPromise.then(function (user) {
+        return fs.doc("adm/" + code).get().then(function (admSnap) {
+          if (!admSnap.exists) {
+            throw new Error("INVALID_CODE");
+          }
+          return fs.doc("admins/" + user.uid).set({ code: code, updatedAt: Date.now() }).then(function () {
+            state.loginBusy = false;
+            verifyAdminSession(user);
+          });
+        });
+      }).catch(function () {
+        state.loginBusy = false;
+        state.loginError = "رمز الدخول غير صحيح، يرجى المحاولة مرة أخرى";
+        render();
+      });
+    }
+
+    function handleLogout() {
+      unsubs.forEach(function (u) { try { u(); } catch (e) {} });
+      unsubs = [];
+      state.role = null;
+      state.activePage = "dashboard";
+      au.signOut().then(function () {
+        render();
+      }).catch(function () {
+        render();
+      });
+    }
+
+    /* ================= عمليات المشرف ومدير النظام ================= */
+    function addHalaqa(e) {
+      if (e) e.preventDefault();
+      var nameEl = document.getElementById("new-h-name");
+      var teacherEl = document.getElementById("new-h-teacher");
+      var countEl = document.getElementById("new-h-count");
+      var name = nameEl.value.trim();
+      var teacher = teacherEl.value.trim();
+      var count = parseInt(countEl.value, 10);
+
+      if (!name || !(count > 0)) {
+        showToast("أدخل اسم الحلقة وعدد الطلاب بشكل صحيح", true);
+        return;
+      }
+      var id = uidToken();
+      fs.doc("halaqat/" + id).set({
+        name: name,
+        teacher: teacher,
+        n: count,
+        archived: false,
+        c: Date.now()
+      }).then(function () {
+        nameEl.value = "";
+        teacherEl.value = "";
+        countEl.value = "";
+        logAudit("إضافة حلقة", "تمت إضافة حلقة: " + name);
+        showToast("تمت إضافة الحلقة وإنشاء رابطها الخاص");
+      }).catch(function () {
+        showToast("تعذّر حفظ الحلقة، تحقق من الاتصال", true);
+      });
+    }
+
+    function updateHalaqaField(id, field, value) {
+      var payload = {};
+      payload[field] = field === "n" ? Math.max(1, parseInt(value, 10) || 1) : value.trim();
+      fs.doc("halaqat/" + id).update(payload).then(function () {
+        logAudit("تعديل بيانات حلقة", "تحديث " + field + " للحلقة " + id);
+        showToast("تم تحديث بيانات الحلقة");
+      }).catch(function () {
+        showToast("تعذّر التحديث", true);
+      });
+    }
+
+    function confirmArchiveHalaqa(id) {
+      var h = getHalaqa(id);
+      if (!h) return;
+      state.modal = {
+        title: "تأكيد أرشفة الحلقة",
+        body: "هل أنت متأكد من أرشفة وحذف حلقة «" + esc(h.name) + "» من القائمة النشطة؟ سيتم الاحتفاظ بجميع سجلاتها وتقييماتها التاريخية دون فقدان.",
+        confirmLabel: "تأكيد الأرشفة",
+        danger: true,
+        onConfirm: function () {
+          fs.doc("halaqat/" + id).update({ archived: true, archivedAt: Date.now() }).then(function () {
+            logAudit("أرشفة حلقة", "أرشفة حلقة: " + h.name);
+            state.modal = null;
+            showToast("تمت أرشفة الحلقة مع حفظ سجلها التاريخي");
+            render();
+          }).catch(function () {
+            showToast("تعذّرت الأرشفة", true);
+          });
+        }
+      };
+      render();
+    }
+
+    function restoreHalaqa(id) {
+      var h = getHalaqa(id);
+      if (!h) return;
+      fs.doc("halaqat/" + id).update({ archived: false, archivedAt: null }).then(function () {
+        logAudit("استعادة حلقة", "استعادة حلقة: " + h.name);
+        showToast("تمت استعادة الحلقة إلى القائمة النشطة");
+      }).catch(function () {
+        showToast("تعذّرت الاستعادة", true);
+      });
+    }
+
+    function copyTeacherUrl(id) {
+      var h = getHalaqa(id);
+      if (!h) return;
+      var url = teacherLink(h);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          showToast("تم نسخ رابط المعلم الخاص بحلقة " + h.name);
+        }).catch(function () {
+          showToast("تعذّر النسخ التلقائي", true);
+        });
+      }
+    }
+
+    /* إدارة بنود التقييم */
+    function ensureDraftItems() {
+      if (!state.draftItems) {
+        state.draftItems = clone(state.config.items || DEFAULT_ITEMS);
+      }
+    }
+
+    function addDraftItem() {
+      ensureDraftItems();
+      var nextIdx = (state.config.ni || 8);
+      state.config.ni = nextIdx + 1;
+      state.draftItems.push({ id: "i" + nextIdx, n: "بند تقييم جديد", w: 0 });
+      render();
+    }
+
+    function updateDraftItem(idx, key, val) {
+      ensureDraftItems();
+      if (!state.draftItems[idx]) return;
+      state.draftItems[idx][key] = key === "w" ? (parseFloat(val) || 0) : val;
+      render();
+    }
+
+    function moveDraftItem(idx, dir) {
+      ensureDraftItems();
+      var target = idx + dir;
+      if (target < 0 || target >= state.draftItems.length) return;
+      var tmp = state.draftItems[idx];
+      state.draftItems[idx] = state.draftItems[target];
+      state.draftItems[target] = tmp;
+      render();
+    }
+
+    function removeDraftItem(idx) {
+      ensureDraftItems();
+      if (state.draftItems.length <= 1) {
+        showToast("يجب الإبقاء على بند واحد على الأقل", true);
+        return;
+      }
+      state.draftItems.splice(idx, 1);
+      render();
+    }
+
+    function saveCriteriaWeights() {
+      ensureDraftItems();
+      var sum = state.draftItems.reduce(function (a, b) { return a + (parseFloat(b.w) || 0); }, 0);
+      if (Math.abs(sum - 100) > 0.001) {
+        showToast("لا يمكن الاعتماد: مجموع الأوزان الحالي " + sum + "% ويجب أن يساوي 100% تماماً", true);
+        return;
+      }
+      var cleanItems = state.draftItems.map(function (it) {
+        return { id: it.id, n: (it.n || "").trim() || "بند", w: parseFloat(it.w) || 0 };
+      });
+      var newCfg = Object.assign({}, state.config, { items: cleanItems, updatedAt: Date.now() });
+      fs.doc("config/main").set(newCfg).then(function () {
+        state.draftItems = null;
+        logAudit("تحديث بنود التقييم", "اعتماد أوزان جديدة بمجموع 100%");
+        showToast("تم اعتماد بنود التقييم والأوزان بنجاح");
+      }).catch(function () {
+        showToast("تعذّر حفظ البنود", true);
+      });
+    }
+
+    /* إدارة الأسابيع والتحكم الجماعي */
+    function createWeek(e) {
+      if (e) e.preventDefault();
+      var num = parseInt(document.getElementById("wk-num").value, 10);
+      var start = document.getElementById("wk-start").value;
+      var end = document.getElementById("wk-end").value;
+      var openNow = document.getElementById("wk-open").checked;
+
+      if (!(num > 0) || !start || !end) {
+        showToast("حدد رقم الأسبوع وتاريخ البداية والنهاية", true);
+        return;
+      }
+      if (state.weeks.some(function (w) { return Number(w.number) === num; })) {
+        showToast("رقم الأسبوع (" + num + ") موجود مسبقاً", true);
+        return;
+      }
+      var wkId = "w" + num + "_" + Date.now().toString(36);
+      fs.doc("weeks/" + wkId).set({
+        number: num,
+        startDate: start,
+        endDate: end,
+        isOpen: openNow,
+        weightsSnapshot: clone(state.config.items || DEFAULT_ITEMS),
+        createdAt: Date.now()
+      }).then(function () {
+        logAudit("إنشاء أسبوع تقييم", "الأسبوع رقم " + num + " (" + start + " إلى " + end + ")");
+        showToast("تم إنشاء الأسبوع رقم " + num);
+      }).catch(function () {
+        showToast("تعذّر إنشاء الأسبوع", true);
+      });
+    }
+
+    function toggleWeekOpen(weekId, isOpen) {
+      var w = getWeek(weekId);
+      if (!w) return;
+      fs.doc("weeks/" + weekId).update({ isOpen: isOpen, updatedAt: Date.now() }).then(function () {
+        logAudit(isOpen ? "فتح تقييم أسبوعي" : "إغلاق تقييم أسبوعي", "الأسبوع رقم " + w.number);
+        showToast(isOpen ? "تم فتح التقييم للأسبوع " + w.number + " لجميع المعلمين" : "تم إغلاق التقييم للأسبوع " + w.number);
+      }).catch(function () {
+        showToast("تعذّر تحديث حالة الأسبوع", true);
+      });
+    }
+
+    function bulkToggleAllWeeks(isOpen) {
+      if (!state.weeks.length) return;
+      var batch = fs.batch();
+      state.weeks.forEach(function (w) {
+        batch.update(fs.doc("weeks/" + w.id), { isOpen: isOpen, updatedAt: Date.now() });
+      });
+      batch.commit().then(function () {
+        logAudit(isOpen ? "فتح جماعي لجميع الأسابيع" : "إغلاق جماعي لجميع الأسابيع", "عدد الأسابيع: " + state.weeks.length);
+        showToast(isOpen ? "تم فتح التقييم لجميع الأسابيع والمعلمين دفعة واحدة" : "تم إغلاق التقييم لجميع الأسابيع والمعلمين دفعة واحدة");
+      }).catch(function () {
+        showToast("تعذّر تنفيذ الإجراء الجماعي", true);
+      });
+    }
+
+    /* تغيير الرموز السرية */
+    function changeAccessCode(targetRole) {
+      var inputId = targetRole === "owner" ? "new-owner-code" : "new-sup-code";
+      var newCode = (document.getElementById(inputId).value || "").trim();
+      if (!/^[A-Za-z0-9]{4,}$/.test(newCode)) {
+        showToast("يجب أن يتكون الرمز من 4 أحرف إنجليزية أو أرقام على الأقل", true);
+        return;
+      }
+      fs.collection("adm").get().then(function (snap) {
+        var conflict = snap.docs.some(function (d) {
+          if (d.id !== newCode) return false;
+          var v = d.data() || {};
+          var docIsOwner = v.o === 1 || (d.id === "4455" && !v.s);
+          return targetRole === "owner" ? !docIsOwner : docIsOwner;
+        });
+        if (conflict) {
+          throw new Error("CONFLICT");
+        }
+        var batch = fs.batch();
+        snap.docs.forEach(function (d) {
+          var v = d.data() || {};
+          var docIsOwner = v.o === 1 || (d.id === "4455" && !v.s);
+          if ((targetRole === "owner" && docIsOwner) || (targetRole === "supervisor" && !docIsOwner)) {
+            if (d.id !== newCode) batch.delete(d.ref);
+          }
+        });
+        batch.set(fs.doc("adm/" + newCode), targetRole === "owner" ? { o: 1, updatedAt: Date.now() } : { s: 1, updatedAt: Date.now() });
+        return batch.commit();
+      }).then(function () {
+        document.getElementById(inputId).value = "";
+        logAudit("تغيير رمز الدخول", targetRole === "owner" ? "تم تحديث رمز مدير النظام" : "تم تحديث رمز المشرف");
+        showToast("تم تغيير الرمز بنجاح");
+        if (targetRole === "owner" && state.role === "owner") {
+          setTimeout(handleLogout, 1400);
+        }
+      }).catch(function (err) {
+        showToast(err && err.message === "CONFLICT" ? "هذا الرمز مستخدم للصلاحية الأخرى" : "تعذّر تغيير الرمز", true);
+      });
+    }
+
+    /* النسخ الاحتياطي والاستعادة (مدير النظام فقط) */
+    function exportBackupJson() {
+      var payload = {
+        platform: "قمم الحلقات",
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        config: state.config,
+        halaqat: state.halaqat,
+        weeks: state.weeks,
+        weekly_evaluations: state.weeklyEvals,
+        legacy_scores: state.legacyScores
+      };
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "qimam-halaqat-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+
+      var nowIso = new Date().toISOString();
+      fs.doc("config/main").update({ lastBackupAt: nowIso }).catch(function () {});
+      logAudit("تصدير نسخة احتياطية JSON", "حفظ نسخة كاملة من البيانات");
+      showToast("تم تنزيل ملف النسخة الاحتياطية JSON");
+    }
+
+    function importBackupJson() {
+      var fileInput = document.getElementById("import-json-file");
+      var file = fileInput && fileInput.files ? fileInput.files[0] : null;
+      if (!file) {
+        showToast("اختر ملف JSON صالحاً أولاً", true);
+        return;
+      }
+      file.text().then(function (txt) {
+        var data = JSON.parse(txt);
+        if (!data || typeof data !== "object" || !data.config || !Array.isArray(data.halaqat)) {
+          throw new Error("INVALID_SCHEMA");
+        }
+        var ops = [];
+        ops.push({ path: "config/main", data: data.config });
+        data.halaqat.forEach(function (h) {
+          var copy = Object.assign({}, h);
+          var id = copy.id;
+          delete copy.id;
+          if (id) ops.push({ path: "halaqat/" + id, data: copy });
+        });
+        (data.weeks || []).forEach(function (w) {
+          var copy = Object.assign({}, w);
+          var id = copy.id;
+          delete copy.id;
+          if (id) ops.push({ path: "weeks/" + id, data: copy });
+        });
+        var evalMap = data.weekly_evaluations || {};
+        Object.keys(evalMap).forEach(function (k) {
+          ops.push({ path: "weekly_evaluations/" + k, data: evalMap[k] });
+        });
+        var legMap = data.legacy_scores || data.scores || {};
+        Object.keys(legMap).forEach(function (k) {
+          ops.push({ path: "scores/" + k, data: legMap[k] });
+        });
+
+        var chain = Promise.resolve();
+        for (var i = 0; i < ops.length; i += 400) {
+          (function (chunk) {
+            chain = chain.then(function () {
+              var b = fs.batch();
+              chunk.forEach(function (op) { b.set(fs.doc(op.path), op.data); });
+              return b.commit();
+            });
+          })(ops.slice(i, i + 400));
+        }
+        return chain.then(function () {
+          logAudit("استعادة نسخة احتياطية", "تم استيراد " + ops.length + " سجلاً");
+          showToast("تمت استعادة البيانات بنجاح (" + ops.length + " سجلاً)");
+        });
+      }).catch(function () {
+        showToast("ملف النسخة الاحتياطية غير صالح أو تالف", true);
+      });
+    }
+
+    function exportReportExcel(weeksList, reportRows) {
+      if (typeof XLSX === "undefined") {
+        showToast("مكتبة Excel قيد التحميل، حاول بعد لحظة", true);
+        return;
+      }
+      var headers = ["الترتيب", "الحلقة", "المعلم", "عدد الطلاب"];
+      weeksList.forEach(function (w) { headers.push("أسبوع " + w.number); });
+      headers.push("متوسط الفترة", "الأسابيع المكتملة", "نسبة الإكتمال %");
+
+      var sheetData = [headers];
+      reportRows.forEach(function (r) {
+        var row = [
+          r.rank || "—",
+          r.halaqa.name,
+          r.halaqa.teacher || "—",
+          r.halaqa.n
+        ];
+        r.weeklyTotals.forEach(function (wt) {
+          row.push(wt.submitted && wt.score !== null ? Number(wt.score.toFixed(2)) : "غير مكتمل");
+        });
+        row.push(
+          r.periodAverage !== null ? Number(r.periodAverage.toFixed(2)) : "—",
+          r.completedCount + " من " + r.totalWeeks,
+          r.completionPct + "%"
+        );
+        sheetData.push(row);
+      });
+
+      var wb = XLSX.utils.book_new();
+      var ws = XLSX.utils.aoa_to_sheet(sheetData);
+      XLSX.utils.book_append_sheet(wb, ws, "نتائج قمم الحلقات");
+      XLSX.writeFile(wb, "qimam-halaqat-report-" + new Date().toISOString().slice(0, 10) + ".xlsx");
+      showToast("تم تصدير التقرير بصيغة Excel");
+    }
+
+    /* ================= عمليات إدخال درجات المعلم ================= */
+    function getTeacherDraft(halaqaId, weekId) {
+      var key = halaqaId + "_" + weekId;
+      if (state.localDrafts[key]) return state.localDrafts[key];
+      var existing = state.weeklyEvals[key];
+      if (existing && existing.scores) return clone(existing.scores);
+      return {};
+    }
+
+    function handleTeacherScoreInput(halaqaId, weekId, itemId, val) {
+      var key = halaqaId + "_" + weekId;
+      var h = getHalaqa(halaqaId);
+      var w = getWeek(weekId);
+      if (!h || !w || !w.isOpen) return;
+
+      var weights = (w.weightsSnapshot && w.weightsSnapshot.length) ? w.weightsSnapshot : state.config.items;
+      var itemObj = weights.find(function (it) { return it.id === itemId; });
+      var maxAllowed = h.n * (parseFloat(itemObj && itemObj.w) || 100);
+
+      var draft = getTeacherDraft(halaqaId, weekId);
+      if (val === "") {
+        delete draft[itemId];
+      } else {
+        var num = parseFloat(val);
+        if (num < 0) num = 0;
+        if (num > maxAllowed) {
+          num = maxAllowed;
+          showToast("تم ضبط القيمة للحد الأقصى المسموح (" + maxAllowed + ")", true);
+        }
+        draft[itemId] = num;
+      }
+      state.localDrafts[key] = draft;
+      state.saveStatus[key] = "تم الحفظ محلياً (مسودة غير معتمدة)";
+
+      // Update live calculation DOM elements without losing input focus
+      var avgEl = document.getElementById("live-avg-" + weekId + "-" + itemId);
+      if (avgEl) {
+        var raw = parseFloat(draft[itemId]) || 0;
+        avgEl.textContent = (raw / Math.max(1, h.n)).toFixed(2);
+      }
+      var statusEl = document.getElementById("draft-status-" + weekId);
+      if (statusEl) {
+        statusEl.textContent = state.saveStatus[key];
+      }
+    }
+
+    function saveTeacherDraftCloud(halaqaId, weekId) {
+      if (!state.online) {
+        showToast("لا يوجد اتصال بالإنترنت حالياً؛ تم حفظ المسودة محلياً", true);
+        return;
+      }
+      var h = getHalaqa(halaqaId);
+      var w = getWeek(weekId);
+      if (!h || !w || !w.isOpen) return;
+      var key = halaqaId + "_" + weekId;
+      var scores = getTeacherDraft(halaqaId, weekId);
+      var existing = state.weeklyEvals[key];
+
+      fs.doc("weekly_evaluations/" + key).set({
+        halaqaId: halaqaId,
+        halaqaName: h.name,
+        weekId: weekId,
+        weekNumber: w.number,
+        studentCountSnapshot: h.n,
+        weightsSnapshot: (w.weightsSnapshot && w.weightsSnapshot.length) ? w.weightsSnapshot : state.config.items,
+        scores: scores,
+        status: existing && existing.status === "submitted" ? "submitted" : "draft",
+        submittedAt: existing && existing.submittedAt ? existing.submittedAt : null,
+        updatedAt: Date.now()
+      }).then(function () {
+        state.saveStatus[key] = "تم حفظ المسودة سحابياً ✓";
+        showToast("تم حفظ المسودة في قاعدة البيانات");
+        render();
+      }).catch(function () {
+        showToast("تعذّر حفظ المسودة سحابياً", true);
+      });
+    }
+
+    function confirmSubmitTeacherWeek(halaqaId, weekId) {
+      if (!state.online) {
+        showToast("لا يمكن اعتماد التقييم النهائي دون اتصال بالإنترنت ووصوله لقاعدة البيانات", true);
+        return;
+      }
+      var h = getHalaqa(halaqaId);
+      var w = getWeek(weekId);
+      if (!h || !w || !w.isOpen) return;
+
+      var weights = (w.weightsSnapshot && w.weightsSnapshot.length) ? w.weightsSnapshot : state.config.items;
+      var scores = getTeacherDraft(halaqaId, weekId);
+      var missingItems = weights.filter(function (it) {
+        return scores[it.id] === undefined || scores[it.id] === "" || isNaN(parseFloat(scores[it.id]));
+      });
+
+      if (missingItems.length > 0) {
+        showToast("يرجى إدخال مجموع درجات الطلاب في جميع البنود قبل الاعتماد (" + missingItems[0].n + ")", true);
+        return;
+      }
+
+      state.modal = {
+        title: "تأكيد اعتماد وإرسال التقييم الأسبوعي",
+        body: "أنت على وشك اعتماد وإرسال تقييم الأسبوع رقم (" + w.number + ") لحلقة «" + esc(h.name) + "». هل تؤكد صحة جميع الدرجات المدخلة؟",
+        confirmLabel: "اعتماد وإرسال نهائي",
+        danger: false,
+        onConfirm: function () {
+          var key = halaqaId + "_" + weekId;
+          var existing = state.weeklyEvals[key];
+          var now = Date.now();
+          fs.doc("weekly_evaluations/" + key).set({
+            halaqaId: halaqaId,
+            halaqaName: h.name,
+            weekId: weekId,
+            weekNumber: w.number,
+            studentCountSnapshot: h.n,
+            weightsSnapshot: weights,
+            scores: scores,
+            status: "submitted",
+            submittedAt: existing && existing.submittedAt ? existing.submittedAt : now,
+            updatedAt: now
+          }).then(function () {
+            delete state.localDrafts[key];
+            state.modal = null;
+            logAudit("اعتماد تقييم أسبوعي", "حلقة " + h.name + " — الأسبوع " + w.number);
+            showToast("تم اعتماد وإرسال تقييم الأسبوع " + w.number + " بنجاح ✓");
+            render();
+          }).catch(function () {
+            showToast("فشل الإرسال لقاعدة البيانات، تحقق من الاتصال", true);
+          });
+        }
+      };
+      render();
+    }
+
+    /* ================= واجهات العرض ================= */
+    function renderLoginView() {
+      return (
+        '<div class="login-container">' +
+          '<form class="login-card" onsubmit="handleLoginSubmit(event)">' +
+            '<img src="icon-192.png" alt="قمم الحلقات" />' +
+            '<h1 style="color:var(--primary);font-size:1.45rem;margin-bottom:4px;">قمم الحلقات</h1>' +
+            '<p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:22px;">نظام إدارة وتقييم حلقات تحفيظ القرآن الكريم</p>' +
+            '<div class="field-group" style="text-align:right;margin-bottom:14px;">' +
+              '<label class="field-label" for="login-code-input">رمز الدخول</label>' +
+              '<input id="login-code-input" type="password" dir="ltr" autocomplete="off" placeholder="••••" required />' +
+            '</div>' +
+            (state.loginError ? '<p style="color:var(--danger);font-size:0.86rem;margin-bottom:12px;">' + esc(state.loginError) + '</p>' : '') +
+            '<button type="submit" class="btn-primary" style="width:100%;padding:11px;" ' + (state.loginBusy ? 'disabled' : '') + '>' +
+              (state.loginBusy ? 'جارٍ التحقق...' : 'دخول') +
+            '</button>' +
+          '</form>' +
+        '</div>'
+      );
+    }
+
+    function renderTeacherView() {
+      var h = getHalaqa(state.teacherToken);
+      if (!h) {
+        return (
+          '<div class="main-wrap no-sidebar">' +
+            '<header class="topbar">' +
+              '<div style="display:flex;align-items:center;gap:10px;">' +
+                '<img src="icon-192.png" alt="شعار" style="width:34px;height:34px;border-radius:8px;" />' +
+                '<strong class="brand-title">قمم الحلقات</strong>' +
+              '</div>' +
+              '<button class="btn-sm" onclick="toggleTheme()">' + (state.theme === "dark" ? "☀️ نهاري" : "🌙 ليلي") + '</button>' +
+            '</header>' +
+            '<div class="content-area">' +
+              '<div class="alert-box alert-danger"><strong>الرابط غير صالح أو تم إيقاف الحلقة:</strong> يرجى التواصل مع مشرف الحلقات للحصول على رابطك المعتمد.</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      var openWeeks = state.weeks.filter(function (w) { return !!w.isOpen; });
+      var overdueWeeks = [];
+      var availableOpenWeeks = [];
+
+      openWeeks.forEach(function (w, idx) {
+        var ev = state.weeklyEvals[h.id + "_" + w.id];
+        var isDone = ev && ev.status === "submitted";
+        if (!isDone) {
+          if (idx < openWeeks.length - 1) {
+            overdueWeeks.push(w);
+          } else {
+            availableOpenWeeks.push(w);
+          }
+        }
+      });
+
+      var pendingWeeks = openWeeks.filter(function (w) {
+        var ev = state.weeklyEvals[h.id + "_" + w.id];
+        return !(ev && ev.status === "submitted");
+      });
+
+      // All open weeks remain editable until supervisor closes the week
+      var editableWeeks = openWeeks;
+      if (!state.selectedTeacherWeekId || !editableWeeks.some(function (w) { return w.id === state.selectedTeacherWeekId; })) {
+        state.selectedTeacherWeekId = pendingWeeks.length
+          ? pendingWeeks[0].id
+          : (editableWeeks.length ? editableWeeks[editableWeeks.length - 1].id : null);
+      }
+
+      var submittedHistory = state.weeks.filter(function (w) {
+        var ev = state.weeklyEvals[h.id + "_" + w.id];
+        return ev && ev.status === "submitted";
+      });
+
+      var headerHtml =
+        '<div class="card">' +
+          '<div class="card-header" style="margin-bottom:8px;">' +
+            '<div>' +
+              '<h2 style="font-size:1.25rem;color:var(--primary);">حلقة ' + esc(h.name) + '</h2>' +
+              '<p style="color:var(--text-muted);font-size:0.9rem;">المعلم: <strong>' + esc(h.teacher || "غير محدد") + '</strong> &nbsp;|&nbsp; عدد الطلاب: <strong>' + h.n + '</strong></p>' +
+            '</div>' +
+            '<span class="badge ' + (openWeeks.length ? 'badge-success' : 'badge-neutral') + '">' +
+              (openWeeks.length ? 'التقييم الأسبوعي مفتوح (' + openWeeks.length + ')' : 'التقييم الأسبوعي مغلق') +
+            '</span>' +
+          '</div>' +
+        '</div>';
+
+      var overdueBanner = "";
+      if (overdueWeeks.length > 0) {
+        var listItems = openWeeks.map(function (w) {
+          var ev = state.weeklyEvals[h.id + "_" + w.id];
+          var done = ev && ev.status === "submitted";
+          var isLate = overdueWeeks.some(function (ow) { return ow.id === w.id; });
+          var label = done ? "مكتمل ✓" : (isLate ? "متأخر" : "متاح للتقييم");
+          return '<li style="margin-top:4px;">الأسبوع ' + w.number + ' (' + formatDate(w.startDate) + '): <strong>' + label + '</strong></li>';
+        }).join("");
+
+        overdueBanner =
+          '<div class="alert-box alert-warning">' +
+            '<div>' +
+              '<strong>⚠️ لديك تقييمات أسبوعية متأخرة، يرجى استكمالها:</strong>' +
+              '<ul style="margin:6px 18px 0 0;font-size:0.9rem;">' + listItems + '</ul>' +
+            '</div>' +
+          '</div>';
+      }
+
+      var bodyHtml = "";
+      if (editableWeeks.length === 0) {
+        var lastDone = submittedHistory.length ? submittedHistory[submittedHistory.length - 1] : null;
+        bodyHtml =
+          '<div class="card" style="text-align:center;padding:34px 20px;">' +
+            '<h3 style="color:var(--primary);margin-bottom:8px;">التقييم الأسبوعي غير متاح حالياً</h3>' +
+            '<p style="color:var(--text-muted);max-width:480px;margin:0 auto 14px;">لم يتم فتح أسبوع تقييم جديد من إدارة النظام بعد. ستظهر استمارة إدخال الدرجات تلقائياً فور فتح التقييم.</p>' +
+            (lastDone
+              ? '<span class="badge badge-success">آخر أسبوع تم تقييمه: الأسبوع ' + lastDone.number + ' (' + formatDate(lastDone.startDate) + ')</span>'
+              : '<span class="badge badge-neutral">لا توجد تقييمات سابقة مسجلة لهذه الحلقة</span>') +
+          '</div>';
+      } else {
+        // Tabs for each open week so teacher can complete multiple overdue weeks independently in one session
+        var weekTabs = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">' +
+          editableWeeks.map(function (w) {
+            var ev = state.weeklyEvals[h.id + "_" + w.id];
+            var done = ev && ev.status === "submitted";
+            var isLate = overdueWeeks.some(function (ow) { return ow.id === w.id; });
+            var active = state.selectedTeacherWeekId === w.id;
+            return '<button class="' + (active ? 'btn-primary' : '') + '" onclick="state.selectedTeacherWeekId=\'' + w.id + '\';render()">' +
+              'الأسبوع ' + w.number +
+              (done ? ' (مُعتمد ✓)' : (isLate ? ' (متأخر)' : ' (متاح)')) +
+            '</button>';
+          }).join("") +
+        '</div>';
+
+        var activeWeek = getWeek(state.selectedTeacherWeekId) || editableWeeks[0];
+        var evDoc = state.weeklyEvals[h.id + "_" + activeWeek.id];
+        var weights = (activeWeek.weightsSnapshot && activeWeek.weightsSnapshot.length) ? activeWeek.weightsSnapshot : state.config.items;
+        var draft = getTeacherDraft(h.id, activeWeek.id);
+        var key = h.id + "_" + activeWeek.id;
+
+        var rows = weights.map(function (it) {
+          var val = draft[it.id] !== undefined ? draft[it.id] : "";
+          var avg = val !== "" ? ((parseFloat(val) || 0) / Math.max(1, h.n)).toFixed(2) : "0.00";
+          return (
+            '<tr>' +
+              '<td class="td-right"><strong>' + esc(it.n) + '</strong></td>' +
+              '<td>' + it.w + '%</td>' +
+              '<td style="min-width:130px;">' +
+                '<input type="number" inputmode="decimal" step="any" min="0" value="' + esc(val) + '" ' +
+                  'placeholder="مجموع درجات الطلاب" ' +
+                  'oninput="handleTeacherScoreInput(\'' + h.id + '\',\'' + activeWeek.id + '\',\'' + it.id + '\',this.value)" />' +
+              '</td>' +
+              '<td id="live-avg-' + activeWeek.id + '-' + it.id + '" style="font-weight:700;color:var(--primary);">' + avg + '</td>' +
+            '</tr>'
+          );
+        }).join("");
+
+        bodyHtml =
+          weekTabs +
+          '<div class="card">' +
+            '<div class="card-header">' +
+              '<div>' +
+                '<h3 class="card-title">استمارة تقييم الأسبوع رقم (' + activeWeek.number + ')</h3>' +
+                '<p style="font-size:0.85rem;color:var(--text-muted);">الفترة: من ' + formatDate(activeWeek.startDate) + ' إلى ' + formatDate(activeWeek.endDate) + ' &nbsp;|&nbsp; عدد طلاب الحلقة: ' + h.n + '</p>' +
+              '</div>' +
+              '<span class="badge ' + (evDoc && evDoc.status === 'submitted' ? 'badge-success' : 'badge-warning') + '">' +
+                (evDoc && evDoc.status === 'submitted' ? 'مُعتمد ومُرسل ✓' : 'بانتظار الاعتماد') +
+              '</span>' +
+            '</div>' +
+            '<div class="table-wrap" style="margin-bottom:14px;">' +
+              '<table>' +
+                '<thead><tr><th class="td-right">بند التقييم</th><th>الوزن</th><th>مجموع درجات الطلاب</th><th>متوسط الطالب</th></tr></thead>' +
+                '<tbody>' + rows + '</tbody>' +
+              '</table>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
+              '<span id="draft-status-' + activeWeek.id + '" style="font-size:0.85rem;color:var(--text-muted);">' +
+                esc(state.saveStatus[key] || (evDoc && evDoc.updatedAt ? 'آخر حفظ: ' + formatDateTime(evDoc.updatedAt) : 'أدخل مجموع درجات الطلاب لكل بند ثم اعتمد التقييم')) +
+              '</span>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                '<button onclick="saveTeacherDraftCloud(\'' + h.id + '\',\'' + activeWeek.id + '\')">حفظ كمسودة</button>' +
+                '<button class="btn-primary" onclick="confirmSubmitTeacherWeek(\'' + h.id + '\',\'' + activeWeek.id + '\')">' +
+                  (evDoc && evDoc.status === 'submitted' ? 'تحديث واعتماد التقييم' : 'اعتماد وإرسال التقييم') +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      var historyHtml = "";
+      if (submittedHistory.length > 0) {
+        var hRows = submittedHistory.slice().reverse().map(function (w) {
+          var ev = state.weeklyEvals[h.id + "_" + w.id];
+          var rkObj = computeWeekRanking(w.id);
+          var myRow = rkObj.rows.find(function (r) { return r.halaqa.id === h.id; });
+          return (
+            '<tr>' +
+              '<td>الأسبوع ' + w.number + '</td>' +
+              '<td>' + formatDate(w.startDate) + '</td>' +
+              '<td>' + (myRow && myRow.total !== null ? myRow.total.toFixed(2) + ' / ' + rkObj.totalMaxWeight : '—') + '</td>' +
+              '<td>' + (myRow && myRow.rank ? 'المركز ' + myRow.rank : '—') + '</td>' +
+              '<td>' + formatDateTime(ev && ev.submittedAt) + '</td>' +
+            '</tr>'
+          );
+        }).join("");
+
+        historyHtml =
+          '<div class="card">' +
+            '<div class="card-header"><h3 class="card-title">سجل التقييمات السابقة للحلقة</h3></div>' +
+            '<div class="table-wrap">' +
+              '<table>' +
+                '<thead><tr><th>الأسبوع</th><th>التاريخ</th><th>النتيجة النسبية</th><th>الترتيب</th><th>وقت الإرسال</th></tr></thead>' +
+                '<tbody>' + hRows + '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>';
+      }
+
+      return (
+        '<div class="main-wrap no-sidebar">' +
+          '<header class="topbar">' +
+            '<div style="display:flex;align-items:center;gap:10px;">' +
+              '<img src="icon-192.png" alt="شعار" style="width:36px;height:36px;border-radius:10px;" />' +
+              '<div><strong class="brand-title">قمم الحلقات</strong><div style="font-size:0.78rem;color:var(--text-muted);">بوابة المعلم</div></div>' +
+            '</div>' +
+            '<div class="topbar-actions">' +
+              '<span class="status-pill ' + (state.online ? '' : 'offline') + '"><span class="status-dot"></span>' + (state.online ? 'متصل بالسحابة' : 'غير متصل') + '</span>' +
+              '<button class="btn-sm" onclick="toggleTheme()">' + (state.theme === "dark" ? "☀️ نهاري" : "🌙 ليلي") + '</button>' +
+            '</div>' +
+          '</header>' +
+          '<div class="content-area">' + headerHtml + overdueBanner + bodyHtml + historyHtml + '</div>' +
+        '</div>'
+      );
+    }
+
+    function renderDashboardPage() {
+      var list = activeHalaqat();
+      var totalStudents = list.reduce(function (a, h) { return a + (parseInt(h.n) || 0); }, 0);
+      var openWeeks = state.weeks.filter(function (w) { return !!w.isOpen; });
+      var latestWeek = state.weeks.length ? state.weeks[state.weeks.length - 1] : null;
+
+      var completedLatest = 0;
+      var overdueList = [];
+      if (latestWeek && list.length) {
+        list.forEach(function (h) {
+          var ev = state.weeklyEvals[h.id + "_" + latestWeek.id];
+          if (ev && ev.status === "submitted") {
+            completedLatest++;
+          } else {
+            overdueList.push(h);
+          }
+        });
+      }
+      var completionPct = (latestWeek && list.length) ? Math.round((completedLatest / list.length) * 100) : 0;
+
+      var kpis =
+        '<div class="kpi-grid">' +
+          '<div class="kpi-card"><span class="kpi-label">الحلقات النشطة</span><span class="kpi-value">' + list.length + '</span><span class="kpi-meta">حلقات مسجلة ومفعّلة</span></div>' +
+          '<div class="kpi-card"><span class="kpi-label">إجمالي الطلاب</span><span class="kpi-value">' + totalStudents + '</span><span class="kpi-meta">موزعون على ' + list.length + ' حلقة</span></div>' +
+          '<div class="kpi-card"><span class="kpi-label">الأسبوع الحالي</span><span class="kpi-value">' + (latestWeek ? 'أسبوع ' + latestWeek.number : '—') + '</span><span class="kpi-meta">' + (latestWeek ? (latestWeek.isOpen ? 'مفتوح للتقييم' : 'مغلق') : 'لم يُنشأ أسبوع بعد') + '</span></div>' +
+          '<div class="kpi-card"><span class="kpi-label">إنجاز الأسبوع الحالي</span><span class="kpi-value">' + completionPct + '%</span><span class="kpi-meta">مكتمل: ' + completedLatest + ' | متأخر: ' + overdueList.length + '</span></div>' +
+        '</div>';
+
+      var alertsHtml = "";
+      if (latestWeek && overdueList.length > 0) {
+        alertsHtml =
+          '<div class="alert-box alert-warning">' +
+            '<div>' +
+              '<strong>تنبيه متابعة الأسبوع رقم (' + latestWeek.number + '):</strong> ' +
+              'توجد <strong>' + overdueList.length + '</strong> حلقات لم تُرسل تقييمها بعد: ' +
+              overdueList.map(function (h) { return esc(h.name); }).join("، ") +
+            '</div>' +
+            '<button class="btn-sm" onclick="state.activePage=\'weeks\';render()">إدارة التقييم الأسبوعي</button>' +
+          '</div>';
+      } else if (latestWeek && list.length > 0 && overdueList.length === 0) {
+        alertsHtml =
+          '<div class="alert-box alert-success">' +
+            '<strong>اكتملت جميع التقييمات للأسبوع رقم (' + latestWeek.number + ') بنسبة 100% ✓</strong>' +
+            '<button class="btn-sm" onclick="state.activePage=\'reports\';render()">عرض النتائج والترتيب</button>' +
+          '</div>';
+      }
+
+      var chartsHtml =
+        '<div class="charts-grid">' +
+          '<div class="card" style="margin-bottom:0;"><div class="card-header"><h3 class="card-title">مقارنة نتائج الحلقات (الأسبوع الأحدث)</h3></div><div class="chart-box"><canvas id="chart-ranking"></canvas></div></div>' +
+          '<div class="card" style="margin-bottom:0;"><div class="card-header"><h3 class="card-title">تطور مستوى الحلقات عبر الأسابيع</h3></div><div class="chart-box"><canvas id="chart-trend"></canvas></div></div>' +
+        '</div>';
+
+      var rankingSummaryHtml = "";
+      if (latestWeek && list.length) {
+        var rk = computeWeekRanking(latestWeek.id);
+        var topScore = rk.rows.length && rk.rows[0].submitted ? rk.rows[0].total : 0;
+        var rowsHtml = rk.rows.map(function (r) {
+          var diff = (r.submitted && r.rank > 1) ? (r.total - topScore).toFixed(2) : "—";
+          return (
+            '<tr class="' + (r.rank === 1 ? 'rank-first' : '') + '">' +
+              '<td>' + (r.rank || '—') + '</td>' +
+              '<td class="td-right"><a href="#" style="color:var(--primary);font-weight:700;text-decoration:none;" onclick="openHalaqaDetail(\'' + r.halaqa.id + '\');return false;">' + esc(r.halaqa.name) + '</a></td>' +
+              '<td>' + esc(r.halaqa.teacher || '—') + '</td>' +
+              '<td>' + (r.submitted ? '<span class="badge badge-success">مكتمل ✓</span>' : '<span class="badge badge-warning">لم يُقيّم</span>') + '</td>' +
+              '<td><strong>' + (r.submitted ? r.total.toFixed(2) : '—') + '</strong></td>' +
+              '<td style="color:var(--text-muted);">' + diff + '</td>' +
+            '</tr>'
+          );
+        }).join("");
+
+        rankingSummaryHtml =
+          '<div class="card" style="margin-top:18px;">' +
+            '<div class="card-header">' +
+              '<h3 class="card-title">ترتيب الحلقات — الأسبوع رقم (' + latestWeek.number + ')</h3>' +
+              '<button class="btn-soft btn-sm" onclick="state.activePage=\'reports\';render()">التقارير والفترات المتعددة</button>' +
+            '</div>' +
+            '<div class="table-wrap">' +
+              '<table>' +
+                '<thead><tr><th>المركز</th><th class="td-right">الحلقة</th><th>المعلم</th><th>الحالة</th><th>النتيجة من ' + rk.totalMaxWeight + '</th><th>الفارق عن الأول</th></tr></thead>' +
+                '<tbody>' + rowsHtml + '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>';
+      }
+
+      return kpis + alertsHtml + chartsHtml + rankingSummaryHtml;
+    }
+
+    function renderHalaqatPage() {
+      var activeList = activeHalaqat();
+      var archList = archivedHalaqat();
+
+      var addForm =
+        '<div class="card">' +
+          '<div class="card-header"><h3 class="card-title">إضافة حلقة جديدة</h3></div>' +
+          '<form class="form-grid" onsubmit="addHalaqa(event)">' +
+            '<div class="field-group"><label class="field-label">اسم الحلقة</label><input id="new-h-name" placeholder="مثال: حلقة أبي بكر الصديق" required /></div>' +
+            '<div class="field-group"><label class="field-label">اسم المعلم</label><input id="new-h-teacher" placeholder="اسم معلم الحلقة" /></div>' +
+            '<div class="field-group"><label class="field-label">عدد الطلاب</label><input id="new-h-count" type="number" min="1" placeholder="20" required /></div>' +
+            '<button type="submit" class="btn-primary">إضافة الحلقة</button>' +
+          '</form>' +
+        '</div>';
+
+      var rows = activeList.map(function (h) {
+        var url = teacherLink(h);
+        var waMsg = encodeURIComponent("السلام عليكم أستاذ " + (h.teacher || "") + "، هذا رابط التقييم الأسبوعي الخاص بحلقة (" + h.name + ") في منصة قمم الحلقات:\n" + url);
+        return (
+          '<tr>' +
+            '<td style="min-width:165px;"><input value="' + esc(h.name) + '" onchange="updateHalaqaField(\'' + h.id + '\',\'name\',this.value)" /></td>' +
+            '<td style="min-width:150px;"><input value="' + esc(h.teacher || '') + '" onchange="updateHalaqaField(\'' + h.id + '\',\'teacher\',this.value)" /></td>' +
+            '<td style="width:95px;"><input type="number" min="1" value="' + h.n + '" onchange="updateHalaqaField(\'' + h.id + '\',\'n\',this.value)" style="text-align:center;" /></td>' +
+            '<td>' +
+              '<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">' +
+                '<button class="btn-soft btn-sm" onclick="copyTeacherUrl(\'' + h.id + '\')">نسخ الرابط</button>' +
+                '<a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + waMsg + '">واتساب</a>' +
+                '<button class="btn-sm" onclick="openHalaqaDetail(\'' + h.id + '\')">السجل</button>' +
+                '<button class="btn-danger btn-sm" onclick="confirmArchiveHalaqa(\'' + h.id + '\')">أرشفة</button>' +
+              '</div>' +
+            '</td>' +
+          '</tr>'
+        );
+      }).join("");
+
+      var activeCard =
+        '<div class="card">' +
+          '<div class="card-header"><h3 class="card-title">الحلقات النشطة وروابط المعلمين (' + activeList.length + ')</h3></div>' +
+          (activeList.length
+            ? '<div class="table-wrap"><table><thead><tr><th>اسم الحلقة</th><th>المعلم</th><th>عدد الطلاب</th><th>رابط المعلم والإجراءات</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+            : '<p style="color:var(--text-muted);">لا توجد حلقات مسجلة حالياً.</p>') +
+        '</div>';
+
+      var archCard = "";
+      if (archList.length > 0) {
+        var archRows = archList.map(function (h) {
+          return (
+            '<tr>' +
+              '<td class="td-right">' + esc(h.name) + '</td>' +
+              '<td>' + esc(h.teacher || '—') + '</td>' +
+              '<td>' + formatDate(h.archivedAt) + '</td>' +
+              '<td>' +
+                '<button class="btn-sm" onclick="openHalaqaDetail(\'' + h.id + '\')">عرض السجل</button> ' +
+                '<button class="btn-soft btn-sm" onclick="restoreHalaqa(\'' + h.id + '\')">استعادة</button>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join("");
+        archCard =
+          '<div class="card">' +
+            '<div class="card-header"><h3 class="card-title">الحلقات المؤرشفة (' + archList.length + ')</h3></div>' +
+            '<div class="table-wrap"><table><thead><tr><th class="td-right">الحلقة</th><th>المعلم</th><th>تاريخ الأرشفة</th><th>إجراءات</th></tr></thead><tbody>' + archRows + '</tbody></table></div>' +
+          '</div>';
+      }
+
+      return addForm + activeCard + archCard;
+    }
+
+    function renderWeeksPage() {
+      var nextNum = state.weeks.length ? Math.max.apply(null, state.weeks.map(function (w) { return Number(w.number) || 0; })) + 1 : 1;
+      var today = new Date().toISOString().slice(0, 10);
+
+      var createCard =
+        '<div class="card">' +
+          '<div class="card-header">' +
+            '<h3 class="card-title">إنشاء أسبوع تقييم جديد</h3>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<button class="btn-soft btn-sm" onclick="bulkToggleAllWeeks(true)">فتح التقييم للجميع دفعة واحدة</button>' +
+              '<button class="btn-danger btn-sm" onclick="bulkToggleAllWeeks(false)">إغلاق التقييم للجميع دفعة واحدة</button>' +
+            '</div>' +
+          '</div>' +
+          '<form class="form-grid" onsubmit="createWeek(event)">' +
+            '<div class="field-group"><label class="field-label">رقم الأسبوع</label><input id="wk-num" type="number" min="1" value="' + nextNum + '" required /></div>' +
+            '<div class="field-group"><label class="field-label">تاريخ البداية</label><input id="wk-start" type="date" value="' + today + '" required /></div>' +
+            '<div class="field-group"><label class="field-label">تاريخ النهاية</label><input id="wk-end" type="date" value="' + today + '" required /></div>' +
+            '<div class="field-group" style="justify-content:center;">' +
+              '<label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px 0;">' +
+                '<input id="wk-open" type="checkbox" checked style="width:auto;" /> فتح التقييم مباشرة' +
+              '</label>' +
+            '</div>' +
+            '<button type="submit" class="btn-primary">إنشاء الأسبوع</button>' +
+          '</form>' +
+        '</div>';
+
+      var halaqatList = activeHalaqat();
+      var weeksHtml = state.weeks.slice().reverse().map(function (w) {
+        var doneCount = 0;
+        var statusCells = halaqatList.map(function (h) {
+          var ev = state.weeklyEvals[h.id + "_" + w.id];
+          var isDone = ev && ev.status === "submitted";
+          if (isDone) doneCount++;
+          return (
+            '<tr>' +
+              '<td class="td-right"><strong>' + esc(h.name) + '</strong></td>' +
+              '<td>' + esc(h.teacher || '—') + '</td>' +
+              '<td>' + (isDone ? '<span class="badge badge-success">مكتمل ✓</span>' : '<span class="badge badge-danger">متأخر / لم يُرسل</span>') + '</td>' +
+              '<td>' + (isDone && ev.submittedAt ? formatDateTime(ev.submittedAt) : '—') + '</td>' +
+            '</tr>'
+          );
+        }).join("");
+
+        return (
+          '<div class="card">' +
+            '<div class="card-header">' +
+              '<div>' +
+                '<h3 class="card-title">الأسبوع رقم (' + w.number + ') — ' + formatDate(w.startDate) + ' إلى ' + formatDate(w.endDate) + '</h3>' +
+                '<p style="font-size:0.85rem;color:var(--text-muted);">المكتمل: ' + doneCount + ' من ' + halaqatList.length + ' حلقة</p>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<span class="badge ' + (w.isOpen ? 'badge-success' : 'badge-neutral') + '">' + (w.isOpen ? 'مفتوح للمعلمين' : 'مغلق') + '</span>' +
+                (w.isOpen
+                  ? '<button class="btn-danger btn-sm" onclick="toggleWeekOpen(\'' + w.id + '\',false)">إغلاق الأسبوع</button>'
+                  : '<button class="btn-primary btn-sm" onclick="toggleWeekOpen(\'' + w.id + '\',true)">إعادة فتح الأسبوع</button>') +
+              '</div>' +
+            '</div>' +
+            (halaqatList.length
+              ? '<div class="table-wrap"><table><thead><tr><th class="td-right">الحلقة</th><th>المعلم</th><th>حالة التقييم</th><th>وقت الإرسال</th></tr></thead><tbody>' + statusCells + '</tbody></table></div>'
+              : '<p style="color:var(--text-muted);">لا توجد حلقات نشطة.</p>') +
+          '</div>'
+        );
+      }).join("");
+
+      return createCard + (weeksHtml || '<div class="card"><p style="color:var(--text-muted);">لم يتم إنشاء أي أسبوع تقييم بعد.</p></div>');
+    }
+
+    function renderCriteriaPage() {
+      ensureDraftItems();
+      var totalWeight = state.draftItems.reduce(function (a, b) { return a + (parseFloat(b.w) || 0); }, 0);
+      var isValid = Math.abs(totalWeight - 100) < 0.001;
+
+      var rows = state.draftItems.map(function (it, idx) {
+        return (
+          '<tr>' +
+            '<td style="width:90px;">' +
+              '<button class="btn-sm" onclick="moveDraftItem(' + idx + ',-1)" ' + (idx === 0 ? 'disabled' : '') + '>↑</button> ' +
+              '<button class="btn-sm" onclick="moveDraftItem(' + idx + ',1)" ' + (idx === state.draftItems.length - 1 ? 'disabled' : '') + '>↓</button>' +
+            '</td>' +
+            '<td style="min-width:220px;"><input value="' + esc(it.n) + '" oninput="updateDraftItem(' + idx + ',\'n\',this.value)" /></td>' +
+            '<td style="width:120px;"><input type="number" step="any" min="0" max="100" value="' + it.w + '" oninput="updateDraftItem(' + idx + ',\'w\',this.value)" style="text-align:center;" /></td>' +
+            '<td style="width:80px;"><button class="btn-danger btn-sm" onclick="removeDraftItem(' + idx + ')">حذف</button></td>' +
+          '</tr>'
+        );
+      }).join("");
+
+      return (
+        '<div class="card">' +
+          '<div class="card-header">' +
+            '<div>' +
+              '<h3 class="card-title">إعدادات بنود التقييم وأوزانها</h3>' +
+              '<p style="font-size:0.85rem;color:var(--text-muted);">يحتفظ النظام بنسخة تاريخية من الأوزان داخل كل تقييم أسبوعي لحماية النتائج السابقة من أي تغيير.</p>' +
+            '</div>' +
+            '<span class="badge ' + (isValid ? 'badge-success' : 'badge-danger') + '">مجموع الأوزان: ' + totalWeight + '%</span>' +
+          '</div>' +
+          '<div class="table-wrap" style="margin-bottom:14px;">' +
+            '<table>' +
+              '<thead><tr><th>الترتيب</th><th>اسم البند</th><th>الوزن (%)</th><th>إجراء</th></tr></thead>' +
+              '<tbody>' + rows + '</tbody>' +
+            '</table>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
+            '<button onclick="addDraftItem()">+ إضافة بند جديد</button>' +
+            '<div style="display:flex;gap:8px;align-items:center;">' +
+              (!isValid ? '<span style="color:var(--danger);font-size:0.86rem;font-weight:600;">يجب أن يساوي مجموع الأوزان 100% للاعتماد</span>' : '') +
+              '<button class="btn-primary" onclick="saveCriteriaWeights()" ' + (!isValid ? 'disabled' : '') + '>اعتماد وحفظ الأوزان</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function renderReportsPage() {
+      var filteredWeeks = getFilteredWeeksForReport();
+      var reportRows = computePeriodReport(filteredWeeks);
+
+      var filterCard =
+        '<div class="card no-print">' +
+          '<div class="card-header">' +
+            '<h3 class="card-title">النتائج والتقارير الدورية</h3>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<button class="btn-soft btn-sm" onclick="window.print()">طباعة / حفظ PDF</button>' +
+              '<button class="btn-primary btn-sm" id="btn-export-xlsx">تصدير Excel</button>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">' +
+            [
+              ["1w", "أسبوع واحد"],
+              ["2w", "أسبوعان"],
+              ["3w", "3 أسابيع"],
+              ["4w", "4 أسابيع"],
+              ["month", "الشهر الحالي"],
+              ["custom", "فترة مخصصة"]
+            ].map(function (p) {
+              return '<button class="btn-sm ' + (state.reportPreset === p[0] ? 'btn-primary' : '') + '" onclick="state.reportPreset=\'' + p[0] + '\';render()">' + p[1] + '</button>';
+            }).join("") +
+          '</div>' +
+          (state.reportPreset === "custom"
+            ? '<div class="form-grid" style="margin-top:8px;">' +
+                '<div class="field-group"><label class="field-label">من تاريخ</label><input type="date" value="' + esc(state.reportStartDate) + '" onchange="state.reportStartDate=this.value;render()" /></div>' +
+                '<div class="field-group"><label class="field-label">إلى تاريخ</label><input type="date" value="' + esc(state.reportEndDate) + '" onchange="state.reportEndDate=this.value;render()" /></div>' +
+              '</div>'
+            : '') +
+        '</div>';
+
+      var weekHeaders = filteredWeeks.map(function (w) {
+        return '<th>أسبوع ' + w.number + '<br><span style="font-weight:400;font-size:0.75rem;">' + formatDate(w.startDate) + '</span></th>';
+      }).join("");
+
+      var rowsHtml = reportRows.map(function (r) {
+        var wkCells = r.weeklyTotals.map(function (wt) {
+          return '<td>' + (wt.submitted && wt.score !== null ? wt.score.toFixed(2) : '<span class="badge badge-neutral">مستبعد</span>') + '</td>';
+        }).join("");
+
+        return (
+          '<tr class="' + (r.rank === 1 ? 'rank-first' : '') + '">' +
+            '<td>' + (r.rank || '—') + '</td>' +
+            '<td class="td-right"><a href="#" style="color:var(--primary);font-weight:700;text-decoration:none;" onclick="openHalaqaDetail(\'' + r.halaqa.id + '\');return false;">' + esc(r.halaqa.name) + '</a></td>' +
+            '<td>' + esc(r.halaqa.teacher || '—') + '</td>' +
+            wkCells +
+            '<td><strong>' + (r.periodAverage !== null ? r.periodAverage.toFixed(2) : '—') + '</strong></td>' +
+            '<td>' + r.completedCount + ' / ' + r.totalWeeks + '</td>' +
+            '<td><span class="badge ' + (r.completionPct === 100 ? 'badge-success' : 'badge-warning') + '">' + r.completionPct + '%</span></td>' +
+          '</tr>'
+        );
+      }).join("");
+
+      var tableCard =
+        '<div class="card">' +
+          '<div class="print-only"><h2>منصة قمم الحلقات — التقرير الدوري للنتائج والترتيب</h2><p>عدد الأسابيع المشمولة: ' + filteredWeeks.length + '</p></div>' +
+          '<div class="card-header"><h3 class="card-title">ترتيب الحلقات خلال الفترة المختارة (' + filteredWeeks.length + ' أسابيع)</h3></div>' +
+          (filteredWeeks.length && reportRows.length
+            ? '<div class="table-wrap"><table><thead><tr><th>المركز</th><th class="td-right">الحلقة</th><th>المعلم</th>' + weekHeaders + '<th>متوسط الفترة</th><th>المكتمل</th><th>نسبة الإكتمال</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>'
+            : '<p style="color:var(--text-muted);">لا توجد أسابيع أو بيانات مطابقة للفترة المختارة.</p>') +
+          '<p style="font-size:0.82rem;color:var(--text-muted);margin-top:10px;">ملاحظة: يُحسب متوسط الفترة على الأسابيع المكتملة فقط ولا يُحتسب الأسبوع غير المكتمل صفراً.</p>' +
+        '</div>';
+
+      // Store latest report data on window for the Excel export click handler
+      window.__latestReportExport = { weeks: filteredWeeks, rows: reportRows };
+
+      return filterCard + tableCard;
+    }
+
+    function openHalaqaDetail(hid) {
+      state.selectedHalaqaDetailId = hid;
+      state.activePage = "halaqa_detail";
+      render();
+    }
+
+    function renderHalaqaDetailPage() {
+      var h = getHalaqa(state.selectedHalaqaDetailId) || activeHalaqat()[0];
+      if (!h) {
+        return '<div class="card"><p>لا توجد حلقة محددة.</p></div>';
+      }
+
+      var weekRows = state.weeks.map(function (w) {
+        var ev = state.weeklyEvals[h.id + "_" + w.id];
+        var rkObj = computeWeekRanking(w.id);
+        var myRk = rkObj.rows.find(function (r) { return r.halaqa.id === h.id; });
+        var done = ev && ev.status === "submitted";
+        return (
+          '<tr>' +
+            '<td>الأسبوع ' + w.number + '</td>' +
+            '<td>' + formatDate(w.startDate) + '</td>' +
+            '<td>' + (done ? '<span class="badge badge-success">مكتمل</span>' : '<span class="badge badge-warning">غير مكتمل</span>') + '</td>' +
+            '<td><strong>' + (done && myRk && myRk.total !== null ? myRk.total.toFixed(2) : '—') + '</strong></td>' +
+            '<td>' + (done && myRk && myRk.rank ? 'المركز ' + myRk.rank : '—') + '</td>' +
+            '<td>' + (done ? formatDateTime(ev.updatedAt || ev.submittedAt) : '—') + '</td>' +
+          '</tr>'
+        );
+      }).join("");
+
+      return (
+        '<div class="card">' +
+          '<div class="card-header">' +
+            '<div>' +
+              '<h3 class="card-title">سجل أداء حلقة: ' + esc(h.name) + '</h3>' +
+              '<p style="font-size:0.88rem;color:var(--text-muted);">المعلم: ' + esc(h.teacher || '—') + ' &nbsp;|&nbsp; عدد الطلاب: ' + h.n + '</p>' +
+            '</div>' +
+            '<button class="btn-sm" onclick="state.activePage=\'halaqat\';render()">العودة للحلقات</button>' +
+          '</div>' +
+          '<div class="chart-box" style="margin-bottom:18px;"><canvas id="chart-halaqa-single"></canvas></div>' +
+          '<div class="table-wrap">' +
+            '<table>' +
+              '<thead><tr><th>الأسبوع</th><th>التاريخ</th><th>الحالة</th><th>النتيجة النسبية</th><th>الترتيب</th><th>آخر تحديث</th></tr></thead>' +
+              '<tbody>' + (weekRows || '<tr><td colspan="6">لا توجد أسابيع مسجلة بعد</td></tr>') + '</tbody>' +
+            '</table>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function renderSystemOwnerPage() {
+      // Strictly isolated to owner role
+      if (state.role !== "owner") {
+        return '<div class="alert-box alert-danger">غير مصرح بالوصول إلى هذه الصفحة.</div>';
+      }
+
+      var logsHtml = state.auditLogs.slice(0, 20).map(function (lg) {
+        return (
+          '<tr>' +
+            '<td>' + formatDateTime(lg.at) + '</td>' +
+            '<td><strong>' + esc(lg.action) + '</strong></td>' +
+            '<td class="td-right">' + esc(lg.details) + '</td>' +
+          '</tr>'
+        );
+      }).join("");
+
+      return (
+        '<div class="card">' +
+          '<div class="card-header">' +
+            '<div>' +
+              '<h3 class="card-title">النسخ الاحتياطي والاستعادة</h3>' +
+              '<p style="font-size:0.85rem;color:var(--text-muted);">آخر نسخة احتياطية: ' + (state.config.lastBackupAt ? formatDateTime(state.config.lastBackupAt) : 'لم تُسجّل بعد') + '</p>' +
+            '</div>' +
+            '<button class="btn-primary" onclick="exportBackupJson()">تصدير جميع البيانات (JSON)</button>' +
+          '</div>' +
+          '<div class="form-grid" style="margin-top:12px;">' +
+            '<div class="field-group"><label class="field-label">استعادة البيانات من ملف JSON</label><input id="import-json-file" type="file" accept=".json,application/json" /></div>' +
+            '<button class="btn-soft" onclick="importBackupJson()">استيراد واستعادة البيانات</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<div class="card-header"><h3 class="card-title">إدارة رموز الدخول السرية</h3></div>' +
+          '<div class="form-grid">' +
+            '<div class="field-group">' +
+              '<label class="field-label">رمز المشرف الجديد (الحالي افتراضياً 1111)</label>' +
+              '<div style="display:flex;gap:8px;"><input id="new-sup-code" dir="ltr" placeholder="رمز المشرف الجديد" /><button onclick="changeAccessCode(\'supervisor\')">تحديث</button></div>' +
+            '</div>' +
+            '<div class="field-group">' +
+              '<label class="field-label">رمز مدير النظام الجديد (الحالي افتراضياً 4455)</label>' +
+              '<div style="display:flex;gap:8px;"><input id="new-owner-code" dir="ltr" placeholder="رمز مدير النظام الجديد" /><button class="btn-primary" onclick="changeAccessCode(\'owner\')">تحديث</button></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<div class="card-header"><h3 class="card-title">سجل العمليات والتعديلات</h3></div>' +
+          '<div class="table-wrap">' +
+            '<table>' +
+              '<thead><tr><th>الوقت</th><th>العملية</th><th class="td-right">التفاصيل</th></tr></thead>' +
+              '<tbody>' + (logsHtml || '<tr><td colspan="3">لا توجد عمليات مسجلة بعد</td></tr>') + '</tbody>' +
+            '</table>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function renderSupervisorSecurityCard() {
+      // Allow supervisor to change supervisor code too without exposing owner controls
+      if (state.role !== "supervisor") return "";
+      return (
+        '<div class="card" style="margin-top:18px;">' +
+          '<div class="card-header"><h3 class="card-title">إعدادات رمز دخول المشرف</h3></div>' +
+          '<div class="form-grid">' +
+            '<div class="field-group">' +
+              '<label class="field-label">تغيير رمز المشرف</label>' +
+              '<div style="display:flex;gap:8px;"><input id="new-sup-code" dir="ltr" placeholder="أدخل الرمز الجديد" /><button class="btn-primary" onclick="changeAccessCode(\'supervisor\')">حفظ الرمز</button></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function renderCharts() {
+      chartInstances.forEach(function (c) { try { c.destroy(); } catch (e) {} });
+      chartInstances = [];
+      if (typeof Chart === "undefined") return;
+
+      var textColor = state.theme === "dark" ? "#eaf1ed" : "#16261f";
+      var gridColor = state.theme === "dark" ? "rgba(255,255,255,0.08)" : "rgba(15,74,55,0.08)";
+
+      if (state.activePage === "dashboard" && state.weeks.length && activeHalaqat().length) {
+        var latestWeek = state.weeks[state.weeks.length - 1];
+        var rk = computeWeekRanking(latestWeek.id);
+        var submittedRows = rk.rows.filter(function (r) { return r.submitted; });
+
+        var ctx1 = document.getElementById("chart-ranking");
+        if (ctx1) {
+          chartInstances.push(new Chart(ctx1, {
+            type: "bar",
+            data: {
+              labels: submittedRows.map(function (r) { return r.halaqa.name; }),
+              datasets: [{
+                label: "النتيجة النسبية (الأسبوع " + latestWeek.number + ")",
+                data: submittedRows.map(function (r) { return Number(r.total.toFixed(2)); }),
+                backgroundColor: "#1f6b4f",
+                borderRadius: 8
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { labels: { color: textColor } } },
+              scales: {
+                x: { ticks: { color: textColor }, grid: { display: false } },
+                y: { beginAtZero: true, max: 100, ticks: { color: textColor }, grid: { color: gridColor } }
+              }
+            }
+          }));
+        }
+
+        var ctx2 = document.getElementById("chart-trend");
+        if (ctx2) {
+          var palette = ["#0f4a37", "#b8892d", "#2f8b67", "#4f6d7a", "#8c5e35"];
+          var weeksSlice = state.weeks.slice(-6);
+          var datasets = activeHalaqat().slice(0, 5).map(function (h, i) {
+            return {
+              label: h.name,
+              data: weeksSlice.map(function (w) {
+                var rObj = computeWeekRanking(w.id);
+                var found = rObj.rows.find(function (x) { return x.halaqa.id === h.id; });
+                return (found && found.submitted) ? Number(found.total.toFixed(2)) : null;
+              }),
+              borderColor: palette[i % palette.length],
+              backgroundColor: palette[i % palette.length],
+              tension: 0.3,
+              spanGaps: true
+            };
+          });
+
+          chartInstances.push(new Chart(ctx2, {
+            type: "line",
+            data: {
+              labels: weeksSlice.map(function (w) { return "أسبوع " + w.number; }),
+              datasets: datasets
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { labels: { color: textColor } } },
+              scales: {
+                x: { ticks: { color: textColor }, grid: { display: false } },
+                y: { beginAtZero: true, max: 100, ticks: { color: textColor }, grid: { color: gridColor } }
+              }
+            }
+          }));
+        }
+      }
+
+      if (state.activePage === "halaqa_detail") {
+        var h = getHalaqa(state.selectedHalaqaDetailId) || activeHalaqat()[0];
+        var ctxSingle = document.getElementById("chart-halaqa-single");
+        if (h && ctxSingle && state.weeks.length) {
+          chartInstances.push(new Chart(ctxSingle, {
+            type: "line",
+            data: {
+              labels: state.weeks.map(function (w) { return "أسبوع " + w.number; }),
+              datasets: [{
+                label: "أداء حلقة " + h.name,
+                data: state.weeks.map(function (w) {
+                  var rObj = computeWeekRanking(w.id);
+                  var found = rObj.rows.find(function (x) { return x.halaqa.id === h.id; });
+                  return (found && found.submitted) ? Number(found.total.toFixed(2)) : null;
+                }),
+                borderColor: "#1f6b4f",
+                backgroundColor: "rgba(31, 107, 79, 0.15)",
+                fill: true,
+                tension: 0.3
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { labels: { color: textColor } } },
+              scales: {
+                x: { ticks: { color: textColor }, grid: { display: false } },
+                y: { beginAtZero: true, max: 100, ticks: { color: textColor }, grid: { color: gridColor } }
+              }
+            }
+          }));
+        }
+      }
+    }
+
+    function renderModal() {
+      if (!state.modal) return "";
+      return (
+        '<div class="modal-backdrop">' +
+          '<div class="modal-box">' +
+            '<h3 style="color:var(--primary);margin-bottom:10px;">' + esc(state.modal.title) + '</h3>' +
+            '<p style="color:var(--text);font-size:0.94rem;margin-bottom:18px;">' + state.modal.body + '</p>' +
+            '<div style="display:flex;justify-content:flex-end;gap:10px;">' +
+              '<button onclick="state.modal=null;render()">إلغاء</button>' +
+              '<button id="modal-confirm-btn" class="' + (state.modal.danger ? 'btn-danger' : 'btn-primary') + '">' + esc(state.modal.confirmLabel) + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function render() {
+      var root = document.getElementById("app");
+      if (!root) return;
+
+      if (!state.ready) {
+        root.innerHTML =
+          '<div class="login-container"><div class="login-card">' +
+            '<img src="icon-192.png" alt="قمم الحلقات" />' +
+            '<h2 style="color:var(--primary);">قمم الحلقات</h2>' +
+            '<p style="color:var(--text-muted);margin-top:6px;">جارٍ الاتصال بقاعدة البيانات السحابية...</p>' +
+          '</div></div>';
+        return;
+      }
+
+      if (state.role === "teacher") {
+        root.innerHTML = renderTeacherView() + renderModal();
+        bindDynamicEvents();
+        return;
+      }
+
+      if (!state.role) {
+        root.innerHTML = renderLoginView();
+        return;
+      }
+
+      var navItems = [
+        { id: "dashboard", label: "لوحة التحكم", short: "الرئيسية" },
+        { id: "halaqat", label: "إدارة الحلقات", short: "الحلقات" },
+        { id: "weeks", label: "التقييم الأسبوعي", short: "الأسابيع" },
+        { id: "criteria", label: "بنود التقييم", short: "البنود" },
+        { id: "reports", label: "النتائج والتقارير", short: "التقارير" }
+      ];
+      if (state.role === "owner") {
+        navItems.push({ id: "system", label: "إدارة النظام والنسخ", short: "النظام" });
+      }
+
+      if (state.activePage === "system" && state.role !== "owner") {
+        state.activePage = "dashboard";
+      }
+
+      var pageTitleObj = navItems.find(function (n) { return n.id === state.activePage; });
+      var pageTitle = pageTitleObj ? pageTitleObj.label : (state.activePage === "halaqa_detail" ? "سجل أداء الحلقة" : "لوحة التحكم");
+
+      var sidebarHtml =
+        '<aside class="sidebar no-print">' +
+          '<div class="brand-box">' +
+            '<img src="icon-192.png" alt="قمم الحلقات" />' +
+            '<div><div class="brand-title">قمم الحلقات</div><div class="brand-sub">' + (state.role === "owner" ? "مدير النظام" : "مشرف الحلقات") + '</div></div>' +
+          '</div>' +
+          '<nav class="nav-list">' +
+            navItems.map(function (n) {
+              return '<button class="nav-item ' + (state.activePage === n.id ? 'active' : '') + '" onclick="state.activePage=\'' + n.id + '\';render()">' + n.label + '</button>';
+            }).join("") +
+          '</nav>' +
+          '<div class="sidebar-footer">' +
+            '<button onclick="toggleTheme()">' + (state.theme === "dark" ? "☀️ الوضع النهاري" : "🌙 الوضع الليلي") + '</button>' +
+            '<button class="btn-danger" onclick="handleLogout()">تسجيل الخروج</button>' +
+          '</div>' +
+        '</aside>';
+
+      var mobileNavHtml =
+        '<nav class="mobile-nav no-print">' +
+          navItems.map(function (n) {
+            return '<button class="' + (state.activePage === n.id ? 'active' : '') + '" onclick="state.activePage=\'' + n.id + '\';render()">' + n.short + '</button>';
+          }).join("") +
+        '</nav>';
+
+      var pageHtml = "";
+      if (state.activePage === "dashboard") pageHtml = renderDashboardPage();
+      else if (state.activePage === "halaqat") pageHtml = renderHalaqatPage() + renderSupervisorSecurityCard();
+      else if (state.activePage === "weeks") pageHtml = renderWeeksPage();
+      else if (state.activePage === "criteria") pageHtml = renderCriteriaPage();
+      else if (state.activePage === "reports") pageHtml = renderReportsPage();
+      else if (state.activePage === "halaqa_detail") pageHtml = renderHalaqaDetailPage();
+      else if (state.activePage === "system") pageHtml = renderSystemOwnerPage();
+
+      root.innerHTML =
+        '<div class="app-shell">' +
+          sidebarHtml +
+          '<div class="main-wrap">' +
+            '<header class="topbar no-print">' +
+              '<h1 class="topbar-title">' + pageTitle + '</h1>' +
+              '<div class="topbar-actions">' +
+                '<span class="status-pill ' + (state.online ? '' : 'offline') + '"><span class="status-dot"></span>' + (state.online ? 'متصل بالسحابة' : 'غير متصل') + '</span>' +
+                '<button class="btn-sm" onclick="toggleTheme()">' + (state.theme === "dark" ? "☀️" : "🌙") + '</button>' +
+                '<button class="btn-danger btn-sm" onclick="handleLogout()">خروج</button>' +
+              '</div>' +
+            '</header>' +
+            '<main class="content-area">' + pageHtml + '</main>' +
+          '</div>' +
+          mobileNavHtml +
+        '</div>' +
+        renderModal();
+
+      bindDynamicEvents();
+      renderCharts();
+    }
+
+    function bindDynamicEvents() {
+      var confirmBtn = document.getElementById("modal-confirm-btn");
+      if (confirmBtn && state.modal && typeof state.modal.onConfirm === "function") {
+        confirmBtn.onclick = state.modal.onConfirm;
+      }
+      var xlsxBtn = document.getElementById("btn-export-xlsx");
+      if (xlsxBtn && window.__latestReportExport) {
+        xlsxBtn.onclick = function () {
+          exportReportExcel(window.__latestReportExport.weeks, window.__latestReportExport.rows);
+        };
+      }
+    }
+
+    /* ================= التشغيل الأولي ================= */
+    applyTheme(state.theme);
+
+    window.addEventListener("online", function () { state.online = true; render(); });
+    window.addEventListener("offline", function () { state.online = false; render(); });
+
+    firebase.initializeApp(FIREBASE_CONFIG);
+    fs = firebase.firestore();
+    au = firebase.auth();
+
+    // Enable offline persistence safely
+    fs.enablePersistence({ synchronizeTabs: true }).catch(function () {});
+
+    var hashMatch = /^#t-([a-z0-9]+)$/i.exec(location.hash || "");
+    if (hashMatch) {
+      loadTeacherSession(hashMatch[1]);
+    } else {
+      initDefaultSecurityDocs();
+      au.onAuthStateChanged(function (user) {
+        verifyAdminSession(user);
+      });
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
