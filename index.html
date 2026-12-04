@@ -135,7 +135,7 @@ function cfgView(){
  '<div class="c"><b>إضافة حلقة</b><div class="row"><input id="hn" placeholder="اسم الحلقة"><input id="ht" placeholder="المعلم (اختياري)"><input id="hc" type="number" min="1" placeholder="عدد الطلاب"><button class="p f" onclick="addH()">إضافة</button></div></div>'+(hs||'<p class="mu">لا توجد حلقات بعد.</p>')+'<p class="mu">لكل حلقة رابط خاص يُرسل للمعلم، ولا يحتاج المعلم لأي حساب.</p><div class="c"><b>تغيير رمز المشرف</b><div class="row"><input id="nc" placeholder="الرمز الجديد" dir="ltr" autocomplete="off"><button class="f" onclick="setCode()">تغيير</button></div><p id="cm" class="mu">حروف إنجليزية وأرقام فقط. الأجهزة المسجّلة حالياً تبقى مفتوحة.</p></div><button onclick="au.signOut()">تسجيل الخروج</button>'
 }
 
-var WK="",RS="all",HS="";
+var WK="",RF="",RT="",HS="";
 function $(i){return document.getElementById(i)}
 function fx(c){c.wk=c.wk||{};c.ps=c.ps||"";c.pe=c.pe||"";return c}
 fx(CFG);
@@ -187,8 +187,8 @@ function wkView(){var ws=weeks();
  var on=ws.filter(function(w){return isOpen(w.k)}).length;
  var st='<div class="kp"><div><b>'+ws.length+'</b><span>أسبوع</span></div><div><b>'+on+'</b><span>مفتوح للتقييم</span></div><div><b>'+HL.length+'</b><span>حلقة</span></div></div>';
  var rows=ws.map(function(w){var dn=HL.filter(function(h){return isDone(h.id,w.k)}).length,o=isOpen(w.k);
-  return '<tr class="'+(o?"op":"")+'"><td>'+w.n+'</td><td>'+wl(w)+'</td><td><label class="sw"><input type="checkbox" '+(o?"checked":"")+' onchange="tg(\''+w.k+'\')"><span></span></label></td><td>'+(o?'<span class="ch '+(dn==HL.length&&dn?"ok":"wn")+'">'+dn+' / '+HL.length+'</span>':"—")+'</td><td><button onclick="RS=\''+w.k+'\';tab(3)">النتيجة</button></td></tr>'}).join("");
- return top+st+'<div class="c sc"><table><tr><th>#</th><th>التاريخ</th><th>السماح بالتقييم</th><th>المعتمد</th><th></th></tr>'+rows+'</table></div><div class="row"><button onclick="opAll(1)">فتح كل الأسابيع</button><button onclick="opAll(0)">إغلاق الكل</button><button class="p" onclick="RS=\'all\';tab(3)">نتيجة المدة</button></div>'+follow()+'<p class="mu">السماح جماعي لكل الحلقات. إذا تُرك أسبوع مفتوح بلا تقييم وفُتح الذي بعده، يظهر للمعلم تنبيه «متأخر في التقييم» ويقيّم كل أسبوع على حدة.</p>'}
+  return '<tr class="'+(o?"op":"")+'"><td>'+w.n+'</td><td>'+wl(w)+'</td><td><label class="sw"><input type="checkbox" '+(o?"checked":"")+' onchange="tg(\''+w.k+'\')"><span></span></label></td><td>'+(o?'<span class="ch '+(dn==HL.length&&dn?"ok":"wn")+'">'+dn+' / '+HL.length+'</span>':"—")+'</td><td><button onclick="RF=\''+ds(w.s)+'\';RT=\''+ds(w.e)+'\';tab(3)">النتيجة</button></td></tr>'}).join("");
+ return top+st+'<div class="c sc"><table><tr><th>#</th><th>التاريخ</th><th>السماح بالتقييم</th><th>المعتمد</th><th></th></tr>'+rows+'</table></div><div class="row"><button onclick="opAll(1)">فتح كل الأسابيع</button><button onclick="opAll(0)">إغلاق الكل</button><button class="p" onclick="RF=\'\';RT=\'\';tab(3)">نتائج المدة</button></div>'+follow()+'<p class="mu">السماح جماعي لكل الحلقات. إذا تُرك أسبوع مفتوح بلا تقييم وفُتح الذي بعده، يظهر للمعلم تنبيه «متأخر في التقييم» ويقيّم كل أسبوع على حدة.</p>'}
 function follow(){var o=openW();if(!o.length||!HL.length)return"";
  return '<div class="c sc"><b>متابعة المعلمين</b><table><tr><th>الحلقة</th><th>المعلم</th><th>المعتمد</th><th>الحالة</th></tr>'+HL.map(function(h){var d=o.filter(function(w){return isDone(h.id,w.k)}).length,l=late(h.id).length;return '<tr><td class="nm">'+esc(h.name)+'</td><td>'+esc(h.teacher||"")+'</td><td>'+d+' / '+o.length+'</td><td><span class="ch '+(d==o.length?"ok":l?"er":"wn")+'">'+(d==o.length?"مكتمل":l?"متأخر "+l:"بانتظار")+'</span></td></tr>'}).join("")+'</table></div>'}
 function adminEntry(){if(!HL.length)return '<p class="mu">أضف حلقة أولاً.</p>';var ws=weeks();
@@ -198,20 +198,21 @@ function adminEntry(){if(!HL.length)return '<p class="mu">أضف حلقة أول
  b='<select onchange="WK=this.value;draw()">'+ws.map(function(w){return '<option value="'+w.k+'"'+(w.k==WK?" selected":"")+'>الأسبوع '+w.n+' — '+wl(w)+(isOpen(w.k)?"":" (مغلق)")+'</option>'}).join("")+'</select>';
  return '<div class="c"><div class="row" style="margin-top:0">'+a+b+'</div></div>'+entry(H(HS),WK)}
 /* ---- النتائج ---- */
-function RW(){return RS=="all"?openW():weeks().filter(function(w){return w.k==RS})}
-function PL(){var w=RW();if(RS=="all")return "المدة "+fd(pd(CFG.ps))+" – "+fd(pd(CFG.pe))+" ("+w.length+" أسابيع)";return w[0]?"الأسبوع "+w[0].n+" ("+wl(w[0])+")":""}
+function RW(){return weeks().filter(function(w){return(!RF||ds(w.e)>=RF)&&(!RT||ds(w.s)<=RT)})}
+function PL(){var w=RW();if(!w.length)return"";return"الفترة "+fd(w[0].s)+" – "+fd(w[w.length-1].e)+(w.length==1?" (الأسبوع "+w[0].n+")":" ("+w.length+" أسابيع، من الأسبوع "+w[0].n+" إلى "+w[w.length-1].n+")")}
 function rank(){var ws=RW();
  var av=HL.map(function(h){var a=ws.filter(function(w){return isDone(h.id,w.k)}),o={};
   CFG.items.forEach(function(t){var q=0;a.forEach(function(w){q+=parseFloat(((sd(h.id,w.k).t)||{})[t.id])||0});o[t.id]=a.length?q/h.n/a.length:0});return{o:o,c:a.length}});
  var mx={};CFG.items.forEach(function(t){mx[t.id]=Math.max.apply(null,av.filter(function(a){return a.c}).map(function(a){return a.o[t.id]}).concat([0]))});
  return HL.map(function(h,k){var p=CFG.items.map(function(t){return mx[t.id]>0?av[k].o[t.id]/mx[t.id]*(parseFloat(t.w)||0):0});return{h:h,p:p,c:av[k].c,t:p.reduce(function(a,b){return a+b},0)}}).sort(function(a,b){return(b.c>0)-(a.c>0)||b.t-a.t})}
-function setRS(v){RS=v;draw()}
+function setR(){RF=$("rf").value;RT=$("rt").value;if(RF&&RT&&RT<RF){alert("تاريخ النهاية قبل البداية");RT=RF}draw()}
+function allR(){RF="";RT="";draw()}
 function rankView(){var ws=weeks();
  if(!ws.length)return '<div class="c emp"><div class="ic">🏆</div><p class="mu">حدّد مدة التقويم من تبويب «الأسابيع» لتظهر النتائج.</p></div>';
- var sel='<select onchange="setRS(this.value)"><option value="all"'+(RS=="all"?" selected":"")+'>نتيجة المدة كاملة (الأسابيع المفتوحة)</option>'+ws.map(function(w){return '<option value="'+w.k+'"'+(RS==w.k?" selected":"")+'>الأسبوع '+w.n+' — '+wl(w)+'</option>'}).join("")+'</select>';
- var hd='<div class="c np"><div class="row" style="margin-top:0">'+sel+'</div><div class="row"><button class="p" onclick="doPrint()">🖨️ طباعة</button><button onclick="shareImg()">📷 حفظ كصورة</button></div></div>';
+ var sel='<b>الفترة المطلوب عرض نتيجتها</b><div class="row"><label class="fl">من<input type="date" id="rf" value="'+(RF||CFG.ps)+'" onchange="setR()"></label><label class="fl">إلى<input type="date" id="rt" value="'+(RT||CFG.pe)+'" onchange="setR()"></label></div><div class="row"><button onclick="allR()">كل المدة</button></div>';
+ var hd='<div class="c np">'+sel+'<div class="row"><button class="p" onclick="doPrint()">🖨️ طباعة</button><button onclick="shareImg()">📷 حفظ كصورة</button></div></div>';
  if(!HL.length)return hd+'<p class="mu">لا توجد حلقات.</p>';
- if(!RW().length)return hd+'<div class="c emp"><div class="ic">🔒</div><p class="mu">لا توجد أسابيع مفتوحة ضمن المدة. افتح أسبوعاً من تبويب «الأسابيع».</p></div>';
+ if(!RW().length)return hd+'<div class="c emp"><div class="ic">🔒</div><p class="mu">لا توجد أسابيع ضمن الفترة المختارة. غيّر التاريخ أو اضغط «كل المدة».</p></div>';
  var ra=rank(),r=ra.filter(function(x){return x.c}),W=wsum(),th=CFG.items.map(function(t){return '<th>'+esc(t.n)+'<br>('+esc(t.w)+')</th>'}).join("");
  var pod='<div class="pod np">'+[1,0,2].map(function(i){return r[i]?'<div class="pdm p'+(i+1)+'"><span class="md">'+(i+1)+'</span><b>'+esc(r[i].h.name)+'</b><small>'+esc(r[i].h.teacher||"")+'</small><em>'+r[i].t.toFixed(1)+'</em><div class="bar"></div></div>':""}).join("")+'</div>';
  var rows=ra.map(function(x,i){return '<tr class="'+(i==0&&x.c?"t1":"")+'"><td>'+(x.c?i+1:"—")+'</td><td class="nm">'+esc(x.h.name)+'</td><td>'+esc(x.h.teacher)+'</td>'+x.p.map(function(v){return '<td>'+(x.c?v.toFixed(2):"—")+'</td>'}).join("")+'<td><b>'+(x.c?x.t.toFixed(2):"—")+'</b></td><td><span class="ch '+(x.c==RW().length?"ok":x.c?"wn":"er")+'">'+x.c+' / '+RW().length+'</span></td></tr>'}).join("");
@@ -321,12 +322,12 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden&&TOK
 var FIREBASE_CONFIG={apiKey:"AIzaSyBZtC-nugoqWPbZqiV1UpYAScuMDF4iRBU",authDomain:"gmam-93aec.firebaseapp.com",projectId:"gmam-93aec",storageBucket:"gmam-93aec.firebasestorage.app",messagingSenderId:"518119061144",appId:"1:518119061144:web:3f10f56b33b8c8cfcc02ed"};
 try{var _sv=JSON.parse(localStorage.getItem("qimam_fb")||"null");if(_sv&&_sv.apiKey&&!FIREBASE_CONFIG.apiKey)FIREBASE_CONFIG=_sv}catch(e){}
 function parseCfg(t){var o={};["apiKey","authDomain","projectId","storageBucket","messagingSenderId","appId"].forEach(function(k){var m=t.match(new RegExp("[\"']?"+k+"[\"']?\\s*:\\s*[\"']([^\"']+)[\"']"));if(m)o[k]=m[1]});return o}
-function saveCfg(){var o=parseCfg($("fbt").value);if(!o.apiKey||!o.projectId||!o.appId){$("fbe").textContent="الإعدادات ناقصة: تأكد من نسخ كل المتغير firebaseConfig كما هو من Firebase.";return}localStorage.setItem("qimam_fb",JSON.stringify(o));location.reload()}
+function saveFbCfg(){var o=parseCfg($("fbt").value);if(!o.apiKey||!o.projectId||!o.appId){$("fbe").textContent="الإعدادات ناقصة: تأكد من نسخ كل المتغير firebaseConfig كما هو من Firebase.";return}localStorage.setItem("qimam_fb",JSON.stringify(o));location.reload()}
 function resetCfg(){localStorage.removeItem("qimam_fb");location.reload()}
 function net(){var e=$("ol");if(e)e.style.display=navigator.onLine?"none":"block"}
 window.addEventListener("online",net);window.addEventListener("offline",net);net();
 (function(){
- if(!FIREBASE_CONFIG.apiKey||typeof firebase=="undefined"){ready=true;$("v").innerHTML='<div class="c emp"><div class="ic">⚙️</div><h3>إعدادات Firebase غير مضبوطة</h3><p class="mu">من Firebase ← Project settings ← Your apps ← Web انسخ المتغير firebaseConfig كاملاً والصقه هنا:</p><textarea id="fbt" dir="ltr" rows="8" placeholder="const firebaseConfig = { apiKey: ..., projectId: ..., appId: ... }" style="width:100%;margin:10px 0;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 10px;color:inherit;font:inherit"></textarea><div id="fbe" class="er"></div><button class="p f" onclick="saveCfg()">حفظ وتشغيل</button></div>';return}
+ if(!FIREBASE_CONFIG.apiKey||typeof firebase=="undefined"){ready=true;$("v").innerHTML='<div class="c emp"><div class="ic">⚙️</div><h3>إعدادات Firebase غير مضبوطة</h3><p class="mu">من Firebase ← Project settings ← Your apps ← Web انسخ المتغير firebaseConfig كاملاً والصقه هنا:</p><textarea id="fbt" dir="ltr" rows="8" placeholder="const firebaseConfig = { apiKey: ..., projectId: ..., appId: ... }" style="width:100%;margin:10px 0;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 10px;color:inherit;font:inherit"></textarea><div id="fbe" class="er"></div><button class="p f" onclick="saveFbCfg()">حفظ وتشغيل</button></div>';return}
  firebase.initializeApp(FIREBASE_CONFIG);fs=firebase.firestore();au=firebase.auth();
  au.onAuthStateChanged(function(u){
   if(TOK){if(!u){au.signInAnonymously().catch(function(e){console.error(e);ready=true;$("v").innerHTML='<div class="c er">تعذّر الاتصال بالخادم، تحقق من الإنترنت ثم حدّث الصفحة.</div>'});return}user=u;loadTeacher();return}
