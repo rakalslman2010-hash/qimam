@@ -1407,6 +1407,24 @@
             </div>
           </div>
 
+          <!-- فتح / إغلاق التقييم بضغطة واحدة -->
+          <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+            <div>
+              <div class="text-sm font-bold text-brand-dark dark:text-emerald-300">
+                ${currentWeek && currentWeek.isOpen ? "التقييم مفتوح: " + esc(currentWeek.title) : "التقييم مغلق حالياً"}
+              </div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                ${currentWeek && currentWeek.isOpen ? "المعلمون يشوفون نموذج التقييم الآن" : "المعلمون لا يرون نموذج التقييم حتى تفتح أسبوعاً"}
+              </div>
+            </div>
+            ${currentWeek && currentWeek.isOpen
+              ? `<button onclick="bulkToggleAllWeeks(false)" class="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-bold shadow-sm transition">إغلاق التقييم</button>`
+              : `<div class="flex flex-wrap gap-2">
+                   <button onclick="quickOpenNewWeek()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow-sm transition">+ فتح أسبوع جديد</button>
+                   ${currentWeek ? `<button onclick="toggleSingleWeek('${currentWeek.id}')" class="px-4 py-2.5 rounded-xl bg-amber-100 text-amber-900 text-sm font-bold transition">إعادة فتح ${esc(currentWeek.title)}</button>` : ""}
+                 </div>`}
+          </div>
+
           <!-- البطاقات الإحصائية -->
           <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-4 shadow-sm">
@@ -2034,6 +2052,38 @@ ${link}`);
       `;
     }
 
+    // فتح أسبوع جديد بضغطة واحدة: رقم وعنوان وتواريخ تلقائية
+    function quickOpenNewWeek() {
+      const sorted = [...STATE.weeks].sort((a, b) => a.number - b.number);
+      const last = sorted.length ? sorted[sorted.length - 1] : null;
+      if (last && last.isOpen) {
+        showToast("التقييم مفتوح حالياً: " + last.title, "info");
+        return;
+      }
+      const num = last ? last.number + 1 : 1;
+      const fmt = d => {
+        const p = n => String(n).padStart(2, "0");
+        return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+      };
+      const start = new Date();
+      const end = new Date(); end.setDate(end.getDate() + 6);
+      const newWeek = {
+        id: "w" + num + "_" + Date.now().toString(36),
+        number: num,
+        title: "الأسبوع " + num,
+        startDate: fmt(start),
+        endDate: fmt(end),
+        isOpen: true,
+        weightsSnapshot: clone(STATE.config.items),
+        createdAt: new Date().toISOString()
+      };
+      STATE.weeks.push(newWeek);
+      saveWeekToStore(newWeek);
+      logAudit("إنشاء وفتح أسبوع جديد: " + newWeek.title);
+      showToast("تم فتح " + newWeek.title + " لجميع المعلمين ✓");
+      render();
+    }
+
     function handleCreateNewWeek(e) {
       e.preventDefault();
       const num = parseInt(document.getElementById("wk-num").value);
@@ -2084,6 +2134,7 @@ ${link}`);
         onConfirm: () => {
           if (openState) {
             const sorted = [...STATE.weeks].sort((a, b) => a.number - b.number);
+            if (!sorted.length) { quickOpenNewWeek(); return; }
             if (sorted.length) {
               const last = sorted[sorted.length - 1];
               last.isOpen = true;
