@@ -323,21 +323,7 @@
     }
 
     // 7. سجل العمليات والتعديلات (Audit Log)
-    function logAudit(action, actor = null) {
-      const who = actor || (STATE.role === "owner" ? "مدير النظام" : STATE.role === "supervisor" ? "المشرف" : "معلم حلقة");
-      const entry = {
-        id: "log_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-        action,
-        actor: who,
-        timestamp: new Date().toISOString()
-      };
-      STATE.auditLogs.unshift(entry);
-      if (STATE.auditLogs.length > 200) STATE.auditLogs.pop();
-      saveLocalCache();
-      if (fs) {
-        fs.collection("audit_logs").doc(entry.id).set(entry).catch(() => {});
-      }
-    }
+    function logAudit() { /* تم حذف سجل العمليات */ }
 
     // 8. طبقة التخزين والمزامنة السحابية الدائمة (Firebase Firestore)
     function isOwnerDoc(docId, data) {
@@ -659,7 +645,7 @@
         const isOwn = isOwnerDoc(admSnap.id, admSnap.data());
         STATE.currentCode = code;
         STATE.role = isOwn ? "owner" : "supervisor";
-        STATE.activeTab = "dashboard";
+        STATE.activeTab = isOwn ? "admin" : "dashboard";
         try { localStorage.removeItem("qk"); } catch (err) {}
 
         startAdminRealtimeListeners();
@@ -672,7 +658,7 @@
           const isOwn = isOwnerDoc(cachedAdm.id, cachedAdm.data);
           STATE.currentCode = code;
           STATE.role = isOwn ? "owner" : "supervisor";
-          STATE.activeTab = "dashboard";
+          STATE.activeTab = isOwn ? "admin" : "dashboard";
           showToast("تم الدخول في وضع عدم الاتصال ✓", "info");
           render();
           return;
@@ -765,7 +751,7 @@
           items,
           totalWeight,
           itemScores,
-          totalScore: s.status === "submitted" ? totalScore : null
+          totalScore: s.status === "submitted" ? totalScore : (week.isOpen ? null : 0)
         };
       });
 
@@ -822,17 +808,18 @@
           const found = (weekResultsMap[w.id] || []).find(r => r.halaqa.id === h.id);
           return {
             week: w,
-            score: found && found.status === "submitted" ? found.totalScore : null,
+            // قاعدة العدالة: الأسبوع غير المقيَّم بعد إغلاقه يُحسب صفراً بدل حذفه
+            score: found ? found.totalScore : (w.isOpen ? null : 0),
             rank: found ? found.rank : null,
             status: found ? found.status : "pending"
           };
         });
 
-        const completedScores = perWeek.filter(x => x.score != null).map(x => x.score);
-        const completedCount = completedScores.length;
+        const countedScores = perWeek.filter(x => x.score != null).map(x => x.score);
+        const completedCount = perWeek.filter(x => x.status === "submitted").length;
         const missingCount = weeksList.length - completedCount;
-        const periodAverage = completedCount > 0
-          ? completedScores.reduce((a, b) => a + b, 0) / completedCount
+        const periodAverage = countedScores.length > 0
+          ? countedScores.reduce((a, b) => a + b, 0) / countedScores.length
           : null;
         const completionRate = weeksList.length > 0
           ? Math.round((completedCount / weeksList.length) * 100)
@@ -865,13 +852,22 @@
     }
 
     // 11. الشريط العلوي الموحد (بدون أي أزرار ربط سحابي أو قوائم تبديل معاينة)
+    let _logoTaps = 0, _logoTimer = null;
+    function secretLogoTap() {
+      if (STATE.role !== "owner") return;
+      _logoTaps++;
+      clearTimeout(_logoTimer);
+      _logoTimer = setTimeout(() => { _logoTaps = 0; }, 1500);
+      if (_logoTaps >= 5) { _logoTaps = 0; STATE.activeTab = "admin"; render(); }
+    }
+
     function renderTopHeader() {
       const isConnected = STATE.online && STATE.cloudState !== "offline";
       return `
         <header class="sticky top-0 z-40 bg-brand-dark text-white shadow-md no-print border-b border-white/10">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <!-- الهوية والشعار -->
-            <div class="flex items-center gap-3 min-w-0">
+            <div class="flex items-center gap-3 min-w-0" onclick="secretLogoTap()">
               ${ICONS.logo}
               <div class="min-w-0">
                 <h1 class="text-base sm:text-lg font-bold tracking-tight truncate leading-tight">قمم الحلقات</h1>
@@ -1282,16 +1278,12 @@
     function renderAdminShell() {
       const isOwner = STATE.role === "owner";
       const navItems = [
-        { id: "dashboard", label: "لوحة التحكم", icon: ICONS.dashboard },
-        { id: "halaqat", label: "إدارة الحلقات", icon: ICONS.halaqat },
-        { id: "criteria", label: "بنود التقييم", icon: ICONS.criteria },
-        { id: "weekly", label: "التقييم الأسبوعي", icon: ICONS.weekly },
-        { id: "reports", label: "النتائج والتقارير", icon: ICONS.reports },
-        { id: "history", label: "سجل الحلقات", icon: ICONS.history }
+        { id: "dashboard", label: "لوحة التحكم", short: "الرئيسية", icon: ICONS.dashboard },
+        { id: "halaqat", label: "إدارة الحلقات", short: "الحلقات", icon: ICONS.halaqat },
+        { id: "criteria", label: "بنود التقييم", short: "البنود", icon: ICONS.criteria },
+        { id: "weekly", label: "التقييم الأسبوعي", short: "التقييم", icon: ICONS.weekly },
+        { id: "reports", label: "النتائج والتقارير", short: "النتائج", icon: ICONS.reports }
       ];
-      if (isOwner) {
-        navItems.push({ id: "admin", label: "إدارة النظام", icon: ICONS.admin });
-      }
 
       // حماية إضافية: منع وصول المشرف لتبويب إدارة النظام
       if (STATE.activeTab === "admin" && !isOwner) {
@@ -1304,7 +1296,6 @@
       else if (STATE.activeTab === "criteria") contentHtml = renderCriteriaTab();
       else if (STATE.activeTab === "weekly") contentHtml = renderWeeklyTab();
       else if (STATE.activeTab === "reports") contentHtml = renderReportsTab();
-      else if (STATE.activeTab === "history") contentHtml = renderHistoryTab();
       else if (STATE.activeTab === "admin" && isOwner) contentHtml = renderOwnerAdminTab();
 
       return `
@@ -1326,18 +1317,18 @@
           </aside>
 
           <!-- منطقة المحتوى الرئيسية -->
-          <main class="flex-1 p-4 sm:p-6 pb-24 lg:pb-10 min-w-0">
+          <main class="flex-1 p-4 sm:p-6 pb-32 lg:pb-10 min-w-0">
             ${contentHtml}
           </main>
 
-          <!-- شريط التنقل السفلي المتجاوب للجوال والآيباد -->
-          <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#15201B]/95 backdrop-blur-md border-t border-[#E2DDD0] dark:border-[#25362E] px-1 py-1.5 shadow-lg no-print">
-            <div class="grid ${isOwner ? 'grid-cols-7' : 'grid-cols-6'} gap-0.5 max-w-2xl mx-auto">
+          <!-- شريط التنقل السفلي: أزرار كبيرة لسهولة اللمس -->
+          <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#15201B] border-t border-[#E2DDD0] dark:border-[#25362E] px-2 pt-2 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] no-print" style="padding-bottom:max(0.5rem, env(safe-area-inset-bottom))">
+            <div class="grid grid-cols-5 gap-1.5 max-w-2xl mx-auto">
               ${navItems.map(item => `
-                <button onclick="STATE.activeTab='${item.id}'; render()"
-                  class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-bold transition min-w-0 ${STATE.activeTab === item.id ? 'text-brand-primary dark:text-emerald-400 bg-brand-light/80 dark:bg-emerald-950/70' : 'text-gray-500 dark:text-gray-400'}">
-                  ${item.icon}
-                  <span class="mt-0.5 truncate w-full text-center">${item.label.split(" ")[0]}</span>
+                <button onclick="STATE.activeTab='${item.id}'; STATE.openWeekId=null; render(); window.scrollTo(0,0)"
+                  class="flex flex-col items-center justify-center gap-1 min-h-[64px] rounded-2xl text-[12px] font-bold transition active:scale-95 min-w-0 ${STATE.activeTab === item.id ? 'bg-brand-primary text-white shadow-md' : 'text-gray-600 dark:text-gray-300 bg-[#F6F4EE] dark:bg-white/5'}">
+                  ${item.icon.replace("w-5 h-5", "w-7 h-7")}
+                  <span class="truncate w-full text-center leading-none">${item.short || item.label.split(" ")[0]}</span>
                 </button>
               `).join("")}
             </div>
@@ -1695,10 +1686,6 @@ ${link}`);
                       <span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${h.archived ? 'bg-amber-100 text-amber-800' : 'bg-brand-light text-brand-dark'}">
                         ${h.archived ? "مؤرشفة (السجل محفوظ)" : "نشطة"}
                       </span>
-                      <button onclick="STATE.selectedHalaqaHistory='${esc(h.id)}'; STATE.activeTab='history'; render()"
-                        class="text-xs text-brand-primary dark:text-emerald-400 font-bold hover:underline">
-                        سجل أداء الحلقة ◂
-                      </button>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -1927,13 +1914,42 @@ ${link}`);
     }
 
     // 18. تبويب 4: إدارة التقييم الأسبوعي والتحكم الجماعي
+    function fmtLocalDate(d) {
+      const p = n => String(n).padStart(2, "0");
+      return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+    }
+
+    // يعيد الأحد الحالي أو القادم، والأربعاء الذي يليه
+    function defaultWeekDates() {
+      const d = new Date();
+      d.setDate(d.getDate() + ((7 - d.getDay()) % 7));
+      const e = new Date(d); e.setDate(e.getDate() + 3);
+      return { start: fmtLocalDate(d), end: fmtLocalDate(e) };
+    }
+
+    // عند اختيار تاريخ البداية: الأحد ← النهاية الأربعاء تلقائياً (وأي يوم آخر ← أقرب أربعاء)
+    function autoWeekEnd(startVal) {
+      if (!startVal) return;
+      const d = new Date(startVal + "T00:00:00");
+      const add = (3 - d.getDay() + 7) % 7;
+      d.setDate(d.getDate() + add);
+      document.getElementById("wk-end").value = fmtLocalDate(d);
+    }
+
     function renderWeeklyTab() {
       const sortedWeeks = [...STATE.weeks].sort((a, b) => b.number - a.number);
       const activeHalaqat = STATE.halaqat.filter(h => !h.archived);
       const nextWeekNum = sortedWeeks.length ? Math.max(...sortedWeeks.map(w => w.number)) + 1 : 1;
 
-      const todayStr = new Date().toISOString().slice(0, 10);
-      const plus7Str = new Date(Date.now() + 6 * 86400000).toISOString().slice(0, 10);
+      const dd = defaultWeekDates();
+      const todayStr = dd.start;
+      const plus7Str = dd.end;
+
+      if (STATE.openWeekId) {
+        const ow = STATE.weeks.find(x => x.id === STATE.openWeekId);
+        if (ow) return renderWeekDetail(ow, activeHalaqat);
+        STATE.openWeekId = null;
+      }
 
       return `
         <div class="space-y-6">
@@ -1970,14 +1986,14 @@ ${link}`);
                   class="w-full px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-[#F6F4EE]/50 dark:bg-[#0D1411] text-sm" />
               </div>
               <div>
-                <label class="block text-[11px] text-gray-400 mb-1">تاريخ البداية</label>
-                <input id="wk-start" type="date" required value="${todayStr}"
-                  class="w-full px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-[#F6F4EE]/50 dark:bg-[#0D1411] text-sm" />
+                <label class="block text-[11px] text-gray-400 mb-1">تاريخ البداية (اختر الأحد ← تنتهي الأربعاء تلقائياً)</label>
+                <input id="wk-start" type="date" required value="${todayStr}" onchange="autoWeekEnd(this.value)"
+                  class="w-full min-w-0 max-w-full appearance-none block h-12 px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-[#F6F4EE]/50 dark:bg-[#0D1411] text-sm" />
               </div>
               <div>
                 <label class="block text-[11px] text-gray-400 mb-1">تاريخ النهاية</label>
                 <input id="wk-end" type="date" required value="${plus7Str}"
-                  class="w-full px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-[#F6F4EE]/50 dark:bg-[#0D1411] text-sm" />
+                  class="w-full min-w-0 max-w-full appearance-none block h-12 px-3 py-2 rounded-xl border border-[#E2DDD0] dark:border-[#25362E] bg-[#F6F4EE]/50 dark:bg-[#0D1411] text-sm" />
               </div>
               <div class="sm:col-span-2 lg:col-span-5 flex justify-end pt-1">
                 <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-dark text-white text-xs font-bold shadow-sm transition">
@@ -1994,32 +2010,53 @@ ${link}`);
                 لا توجد أسابيع منشأة بعد. أنشئ الأسبوع الأول من النموذج أعلاه.
               </div>
             ` : sortedWeeks.map(w => {
-              const submitted = activeHalaqat.filter(h => {
+              const done = activeHalaqat.filter(h => {
                 const ev = STATE.evaluations[`${h.id}_${w.id}`];
                 return ev && ev.status === "submitted";
-              });
+              }).length;
               return `
-                <div class="card-surface bg-white dark:bg-[#15201B] border ${w.isOpen ? 'border-brand-primary/50' : 'border-[#E2DDD0] dark:border-[#25362E]'} rounded-2xl p-5 shadow-sm">
-                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-3 border-b border-[#E2DDD0] dark:border-[#25362E]">
-                    <div>
-                      <div class="flex flex-wrap items-center gap-2">
-                        <h4 class="text-base font-bold text-brand-dark dark:text-emerald-300">${esc(w.title)}</h4>
-                        <span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${w.isOpen ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-200 dark:bg-white/10 text-gray-700 dark:text-gray-300'}">
-                          ${w.isOpen ? "مفتوح لجميع المعلمين" : "مغلق"}
-                        </span>
-                      </div>
-                      <p class="text-xs text-gray-500 mt-1">
-                        الفترة: ${formatDateAr(w.startDate)} إلى ${formatDateAr(w.endDate)} • المنجز: <b>${submitted.length} من ${activeHalaqat.length}</b>
-                      </p>
+                <button onclick="STATE.openWeekId='${esc(w.id)}'; render(); window.scrollTo(0,0)"
+                  class="w-full text-right card-surface bg-white dark:bg-[#15201B] border ${w.isOpen ? 'border-brand-primary/60' : 'border-[#E2DDD0] dark:border-[#25362E]'} rounded-2xl p-5 shadow-sm active:scale-[0.99] transition flex items-center justify-between gap-3 min-h-[84px]">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h4 class="text-base font-bold text-brand-dark dark:text-emerald-300">${esc(w.title)}</h4>
+                      <span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${w.isOpen ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-200 dark:bg-white/10 text-gray-700 dark:text-gray-300'}">${w.isOpen ? "مفتوح" : "مغلق"}</span>
                     </div>
-
-                    <button onclick="toggleSingleWeek('${esc(w.id)}')"
-                      class="px-3.5 py-2 rounded-xl text-xs font-bold transition self-start sm:self-auto shrink-0 ${w.isOpen ? 'bg-amber-100 text-amber-900 hover:bg-amber-200' : 'bg-brand-primary text-white hover:bg-brand-dark'}">
-                      ${w.isOpen ? "إغلاق هذا الأسبوع" : "إعادة فتح هذا الأسبوع"}
-                    </button>
+                    <p class="text-xs text-gray-500 mt-1">${formatDateAr(w.startDate)} إلى ${formatDateAr(w.endDate)} • المنجز: <b>${done} من ${activeHalaqat.length}</b></p>
                   </div>
+                  <span class="text-2xl text-brand-primary shrink-0">◂</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
 
-                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+    // تفاصيل أسبوع واحد
+    function renderWeekDetail(w, activeHalaqat) {
+      const done = activeHalaqat.filter(h => {
+        const ev = STATE.evaluations[`${h.id}_${w.id}`];
+        return ev && ev.status === "submitted";
+      }).length;
+      return `
+        <div class="space-y-4">
+          <button onclick="STATE.openWeekId=null; render()" class="px-4 py-3 rounded-xl bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] text-sm font-bold text-brand-primary dark:text-emerald-300">▸ رجوع إلى الأسابيع</button>
+          <div class="card-surface bg-white dark:bg-[#15201B] border ${w.isOpen ? 'border-brand-primary/50' : 'border-[#E2DDD0] dark:border-[#25362E]'} rounded-2xl p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-3 border-b border-[#E2DDD0] dark:border-[#25362E]">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="text-lg font-bold text-brand-dark dark:text-emerald-300">${esc(w.title)}</h4>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${w.isOpen ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-200 dark:bg-white/10 text-gray-700 dark:text-gray-300'}">${w.isOpen ? "مفتوح لجميع المعلمين" : "مغلق"}</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">الفترة: ${formatDateAr(w.startDate)} إلى ${formatDateAr(w.endDate)} • المنجز: <b>${done} من ${activeHalaqat.length}</b></p>
+              </div>
+              <button onclick="toggleSingleWeek('${esc(w.id)}')"
+                class="px-4 py-3 rounded-xl text-sm font-bold transition self-start sm:self-auto shrink-0 ${w.isOpen ? 'bg-amber-100 text-amber-900 hover:bg-amber-200' : 'bg-brand-primary text-white hover:bg-brand-dark'}">
+                ${w.isOpen ? "إغلاق هذا الأسبوع" : "إعادة فتح هذا الأسبوع"}
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                     ${activeHalaqat.map(h => {
                       const ev = STATE.evaluations[`${h.id}_${w.id}`];
                       const st = ev ? ev.status : "pending";
@@ -2044,9 +2081,6 @@ ${link}`);
                       `;
                     }).join("")}
                   </div>
-                </div>
-              `;
-            }).join("")}
           </div>
         </div>
       `;
@@ -2065,8 +2099,9 @@ ${link}`);
         const p = n => String(n).padStart(2, "0");
         return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
       };
-      const start = new Date();
-      const end = new Date(); end.setDate(end.getDate() + 6);
+      const dq = defaultWeekDates();
+      const start = new Date(dq.start + "T00:00:00");
+      const end = new Date(dq.end + "T00:00:00");
       const newWeek = {
         id: "w" + num + "_" + Date.now().toString(36),
         number: num,
@@ -2445,121 +2480,13 @@ ${link}`);
       }, "image/png");
     }
 
-    // 20. تبويب 6: سجل أداء الحلقات التفصيلي
-    function renderHistoryTab() {
-      const allHalaqat = STATE.halaqat;
-      if (!allHalaqat.length) {
-        return `<div class="card-surface bg-white dark:bg-[#15201B] rounded-2xl p-8 text-center text-sm text-gray-500">لا توجد حلقات لعرض سجلها.</div>`;
-      }
-      if (!STATE.selectedHalaqaHistory || !allHalaqat.some(h => h.id === STATE.selectedHalaqaHistory)) {
-        STATE.selectedHalaqaHistory = allHalaqat[0].id;
-      }
-
-      const h = allHalaqat.find(x => x.id === STATE.selectedHalaqaHistory);
-      const sortedWeeks = [...STATE.weeks].sort((a, b) => a.number - b.number);
-
-      const timeline = sortedWeeks.map(w => {
-        const resList = calculateWeekResults(w.id);
-        const found = resList.find(r => r.halaqa.id === h.id);
-        return { week: w, data: found || null };
-      });
-
-      const completedScores = timeline.filter(x => x.data && x.data.totalScore != null).map(x => x.data.totalScore);
-      const overallAvg = completedScores.length
-        ? (completedScores.reduce((a, b) => a + b, 0) / completedScores.length).toFixed(2)
-        : "—";
-
-      const legacyKeys = Object.keys(STATE.legacyScores).filter(k => k.startsWith(h.id + "_"));
-
-      return `
-        <div class="space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 class="text-xl font-bold text-brand-dark dark:text-emerald-300">سجل أداء الحلقات التاريخي</h2>
-              <p class="text-xs text-gray-500 dark:text-gray-400">عرض تفصيلي لمسيرة الحلقة والترتيب الأسبوعي ومتوسط الأداء</p>
-            </div>
-            <select onchange="STATE.selectedHalaqaHistory=this.value; render()"
-              class="px-4 py-2.5 rounded-xl bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] text-sm font-bold min-w-[220px]">
-              ${allHalaqat.map(x => `<option value="${esc(x.id)}" ${x.id === h.id ? "selected" : ""}>${esc(x.name)} ${x.archived ? "(مؤرشفة)" : ""}</option>`).join("")}
-            </select>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-4">
-              <div class="text-xs text-gray-400">الحلقة والمعلم</div>
-              <div class="text-sm font-bold mt-1 truncate">${esc(h.name)}</div>
-              <div class="text-xs text-gray-500 truncate">${esc(h.teacher || "—")}</div>
-            </div>
-            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-4">
-              <div class="text-xs text-gray-400">عدد الطلاب</div>
-              <div class="text-2xl font-bold text-brand-dark dark:text-emerald-300 mt-1">${h.n}</div>
-            </div>
-            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-4">
-              <div class="text-xs text-gray-400">الأسابيع المقيمة</div>
-              <div class="text-2xl font-bold text-brand-dark dark:text-emerald-300 mt-1">${completedScores.length} / ${sortedWeeks.length}</div>
-            </div>
-            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-4">
-              <div class="text-xs text-gray-400">متوسط الأداء العام</div>
-              <div class="text-2xl font-bold text-brand-primary dark:text-emerald-400 mt-1">${overallAvg}${overallAvg !== "—" ? "%" : ""}</div>
-            </div>
-          </div>
-
-          <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
-            <h3 class="text-sm font-bold text-brand-dark dark:text-emerald-300 mb-3">السجل الأسبوعي المفصل</h3>
-            <div class="overflow-x-auto">
-              <table class="w-full min-w-[540px] text-xs text-center">
-                <thead>
-                  <tr class="bg-brand-light dark:bg-emerald-950/60 text-brand-dark dark:text-emerald-200">
-                    <th class="p-3 text-right">الأسبوع</th>
-                    <th class="p-3">الحالة</th>
-                    <th class="p-3">الترتيب</th>
-                    <th class="p-3">النتيجة النسبية</th>
-                    <th class="p-3">تاريخ الإرسال</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[#E2DDD0] dark:divide-[#25362E]">
-                  ${timeline.map(row => `
-                    <tr>
-                      <td class="p-3 text-right font-bold">${esc(row.week.title)}</td>
-                      <td class="p-3">
-                        ${row.data && row.data.status === "submitted"
-                          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">معتمد</span>`
-                          : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">غير مكتمل</span>`}
-                      </td>
-                      <td class="p-3 font-bold">${row.data && row.data.rank ? "المركز " + row.data.rank : "—"}</td>
-                      <td class="p-3 font-bold text-brand-primary dark:text-emerald-400">
-                        ${row.data && row.data.totalScore != null ? row.data.totalScore.toFixed(2) + "%" : "—"}
-                      </td>
-                      <td class="p-3 text-gray-500">
-                        ${row.data && row.data.eval && row.data.eval.submittedAt ? formatDateTimeAr(row.data.eval.submittedAt) : "—"}
-                      </td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          ${legacyKeys.length ? `
-            <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
-              <h3 class="text-sm font-bold text-brand-dark dark:text-emerald-300 mb-2">السجل التاريخي المرحّل (البيانات الشهرية السابقة)</h3>
-              <p class="text-xs text-gray-500 mb-3">تمت المحافظة على جميع السجلات السابقة المسجلة قبل الانتقال إلى نظام الأسابيع المستقلة:</p>
-              <div class="flex flex-wrap gap-2">
-                ${legacyKeys.map(k => `<span class="px-3 py-1.5 rounded-xl bg-[#F6F4EE] dark:bg-white/5 text-xs font-semibold">سجل ${esc(k.split("_")[1])}</span>`).join("")}
-              </div>
-            </div>
-          ` : ""}
-        </div>
-      `;
-    }
-
     // 21. تبويب 7: صفحة مدير النظام السرية (تُفتح برمز 4455 فقط)
     function renderOwnerAdminTab() {
       return `
         <div class="space-y-6">
           <div>
             <h2 class="text-xl font-bold text-brand-dark dark:text-emerald-300">إدارة النظام والنسخ الاحتياطي</h2>
-            <p class="text-xs text-gray-500 dark:text-gray-400">تنزيل نسخة كاملة من المشروع، تصدير واستيراد البيانات، تعديل رموز الدخول، وسجل العمليات</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">تنزيل نسخة كاملة من المشروع، تصدير واستيراد البيانات، تعديل رموز الدخول</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2626,22 +2553,6 @@ ${link}`);
               </div>
             </div>
           </div>
-
-          <!-- سجل العمليات والتعديلات -->
-          <div class="card-surface bg-white dark:bg-[#15201B] border border-[#E2DDD0] dark:border-[#25362E] rounded-2xl p-5 shadow-sm">
-            <h3 class="text-sm font-bold text-brand-dark dark:text-emerald-300 mb-3">سجل العمليات والتعديلات</h3>
-            <div class="max-h-64 overflow-y-auto divide-y divide-[#E2DDD0] dark:divide-[#25362E] text-xs">
-              ${STATE.auditLogs.length === 0 ? `<p class="text-gray-400 py-3">لا توجد عمليات مسجلة بعد.</p>` : STATE.auditLogs.map(log => `
-                <div class="py-2.5 flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <span class="font-bold text-gray-800 dark:text-gray-200">${esc(log.action)}</span>
-                    <span class="text-gray-400 mr-2">(${esc(log.actor)})</span>
-                  </div>
-                  <span class="text-gray-400 shrink-0">${formatDateTimeAr(log.timestamp)}</span>
-                </div>
-              `).join("")}
-            </div>
-          </div>
         </div>
       `;
     }
@@ -2701,7 +2612,7 @@ ${link}`);
         weeks: STATE.weeks,
         evaluations: STATE.evaluations,
         legacyScores: STATE.legacyScores,
-        auditLogs: STATE.auditLogs
+        auditLogs: []
       };
     }
 
