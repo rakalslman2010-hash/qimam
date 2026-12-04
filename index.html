@@ -623,52 +623,65 @@
     }
 
     // تسجيل الدخول بالرمز (1111 للمشرف، 4455 لمدير النظام، أو الرمز المعدّل)
-    function handleLoginSubmit(e) {
+    async function handleLoginSubmit(e) {
       e.preventDefault();
       const input = document.getElementById("login-code-input");
       const btn = document.getElementById("login-submit-btn");
-      const code = input.value.trim();
+      const code = (input.value || "").trim();
       if (!code) return;
 
       btn.disabled = true;
       btn.textContent = "جارٍ التحقق…";
 
-      ensureDefaultAdminCodes()
-        .then(() => (au.currentUser ? Promise.resolve(au.currentUser) : au.signInAnonymously().then(r => r.user)))
-        .then(u => {
-          if (!u) throw new Error("no_auth");
-          return fs.doc("admins/" + u.uid).set({ code }).then(() => fs.doc("adm/" + code).get());
-        })
-        .then(admDoc => {
-          if (!admDoc.exists) {
-            throw new Error("invalid_code");
-          }
-          const isOwn = isOwnerDoc(admDoc.id, admDoc.data());
+      try {
+        if (!fs || !au) throw new Error("firebase_not_ready");
+
+        if (!au.currentUser) {
+          await au.signInAnonymously();
+        }
+        const uid = au.currentUser.uid;
+
+        await ensureDefaultAdminCodes();
+
+        let admSnap = await fs.doc("adm/" + code).get();
+        if (!admSnap.exists && (code === "1111" || code === "4455")) {
+          const payload = code === "4455" ? { o: 1 } : { s: 1 };
+          await fs.doc("adm/" + code).set(payload, { merge: true });
+          admSnap = await fs.doc("adm/" + code).get();
+        }
+
+        if (!admSnap.exists) {
+          throw new Error("invalid_code");
+        }
+
+        await fs.doc("admins/" + uid).set({ code, updatedAt: new Date().toISOString() }, { merge: true });
+
+        const isOwn = isOwnerDoc(admSnap.id, admSnap.data());
+        STATE.currentCode = code;
+        STATE.role = isOwn ? "owner" : "supervisor";
+        STATE.activeTab = "dashboard";
+        try { localStorage.removeItem("qk"); } catch (err) {}
+
+        startAdminRealtimeListeners();
+        logAudit("تسجيل دخول إلى المنصة", isOwn ? "مدير النظام" : "المشرف");
+        showToast("تم تسجيل الدخول بنجاح ✓");
+        render();
+      } catch (err) {
+        const cachedAdm = STATE.admDocs.find(x => x.id === code);
+        if (!STATE.online && cachedAdm) {
+          const isOwn = isOwnerDoc(cachedAdm.id, cachedAdm.data);
           STATE.currentCode = code;
           STATE.role = isOwn ? "owner" : "supervisor";
           STATE.activeTab = "dashboard";
-          try { localStorage.removeItem("qk"); } catch (err) {}
-          startAdminRealtimeListeners();
-          logAudit("تسجيل دخول إلى المنصة", isOwn ? "مدير النظام" : "المشرف");
-          showToast("تم تسجيل الدخول بنجاح ✓");
+          showToast("تم الدخول في وضع عدم الاتصال ✓", "info");
           render();
-        })
-        .catch(() => {
-          // دعم احتياطي في حال انقطاع الشبكة التام ومطابقة الرمز المخزن محلياً
-          const cachedAdm = STATE.admDocs.find(x => x.id === code);
-          if (!STATE.online && cachedAdm) {
-            const isOwn = isOwnerDoc(cachedAdm.id, cachedAdm.data);
-            STATE.currentCode = code;
-            STATE.role = isOwn ? "owner" : "supervisor";
-            STATE.activeTab = "dashboard";
-            showToast("تم الدخول في وضع عدم الاتصال ✓", "info");
-            render();
-            return;
-          }
-          btn.disabled = false;
-          btn.textContent = "دخول";
-          showToast("رمز الدخول غير صحيح", "error");
-        });
+          return;
+        }
+
+        btn.disabled = false;
+        btn.textContent = "دخول";
+        showToast("تعذّر تسجيل الدخول: تحقق من الرمز أو قواعد Firestore", "error");
+      }
     }
 
     function handleLogout() {
