@@ -678,9 +678,12 @@
           return;
         }
 
+        console.error("LOGIN_ERROR", err);
         btn.disabled = false;
         btn.textContent = "دخول";
-        showToast("تعذّر تسجيل الدخول: تحقق من الرمز أو قواعد Firestore", "error");
+        const why = err && err.message === "invalid_code" ? "الرمز غير صحيح"
+          : (err && err.code ? "رمز الخطأ: " + err.code : (err && err.message) || "");
+        showToast("تعذّر تسجيل الدخول — " + why, "error");
       }
     }
 
