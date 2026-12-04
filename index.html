@@ -461,13 +461,6 @@
         saveLocalCache();
         render();
       }, () => {}));
-
-      // 7. سجل العمليات
-      fbUnsubs.push(fs.collection("audit_logs").orderBy("timestamp", "desc").limit(100).onSnapshot(qs => {
-        STATE.auditLogs = qs.docs.map(d => d.data());
-        saveLocalCache();
-        render();
-      }, () => {}));
     }
 
     // تحميل بيانات المعلم المستقلة فقط (عزل تام عن باقي الحلقات)
@@ -523,7 +516,7 @@
         au = firebase.auth();
 
         // تفعيل التخزين المؤقت لـ Firestore لدعم العمل عند ضعف الشبكة
-        fs.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+        // تم إلغاء enablePersistence: يسبب failed-precondition في بعض الأجهزة، والتطبيق يحفظ نسخة محلية بنفسه
 
         // التحقق من حالة الرابط (هل هو رابط معلم أم دخول إداري)
         if (STATE.teacherToken) {
@@ -627,9 +620,20 @@
         }
         const uid = au.currentUser.uid;
 
+        const retry = async (fn) => {
+          try { return await fn(); }
+          catch (e) {
+            if (e && e.code === "failed-precondition") {
+              await new Promise(r => setTimeout(r, 600));
+              return await fn();
+            }
+            throw e;
+          }
+        };
+
         await ensureDefaultAdminCodes();
 
-        let admSnap = await fs.doc("adm/" + code).get();
+        let admSnap = await retry(() => fs.doc("adm/" + code).get());
         if (!admSnap.exists && (code === "1111" || code === "4455")) {
           const payload = code === "4455" ? { o: 1 } : { s: 1 };
           await fs.doc("adm/" + code).set(payload, { merge: true });
