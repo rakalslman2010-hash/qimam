@@ -2303,8 +2303,7 @@ ${link}`);
 
       const csvContent = "﻿" + [headers, ...rows]
         .map(line => line.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(","))
-        .join("
-");
+        .join("\n");
 
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -2800,8 +2799,7 @@ ${link}`);
       STATE.lastBackupAt = payload.exportedAt;
       localStorage.setItem("qimam_last_backup", STATE.lastBackupAt);
 
-      const htmlSource = "<!DOCTYPE html>
-" + document.documentElement.outerHTML;
+      const htmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
       const manifestJson = JSON.stringify({
         name: "قمم الحلقات",
         short_name: "قمم الحلقات",
@@ -2816,13 +2814,7 @@ ${link}`);
 
       const swSource = `const CACHE_NAME="qimam-v3";self.addEventListener("install",e=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});`;
 
-      const readme = "منصة قمم الحلقات - نسخة كاملة جاهزة للنشر
-
-المحتويات:
-- index.html: التطبيق الكامل مرتبط بقاعدة بيانات Firebase
-- manifest.webmanifest & sw.js: ملفات تطبيق الويب PWA
-- data.json: نسخة احتياطية كاملة من الحلقات والأسابيع والتقييمات
-";
+      const readme = "منصة قمم الحلقات - نسخة كاملة جاهزة للنشر\n\nالمحتويات:\n- index.html: التطبيق الكامل مرتبط بقاعدة بيانات Firebase\n- manifest.webmanifest & sw.js: ملفات تطبيق الويب PWA\n- data.json: نسخة احتياطية كاملة من الحلقات والأسابيع والتقييمات\n";
 
       const zipBlob = createZipBlob([
         { name: "index.html", data: htmlSource },
