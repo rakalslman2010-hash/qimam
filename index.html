@@ -659,6 +659,35 @@ input[type=file],input[type=checkbox],input[type=radio]{min-height:0}
       }
     }
 
+    function deleteWeekFromStore(id) {
+      const keys = Object.keys(STATE.evaluations).filter(k => (STATE.evaluations[k] && STATE.evaluations[k].weekId === id) || k.endsWith("_" + id));
+      STATE.weeks = STATE.weeks.filter(w => w.id !== id);
+      keys.forEach(k => delete STATE.evaluations[k]);
+      saveLocalCache();
+      if (fs) {
+        fs.doc("weeks/" + id).delete().catch(() => showToast("تعذّر حذف الأسبوع من السحابة", "warn"));
+        keys.forEach(k => fs.doc("weekly_evaluations/" + k).delete().catch(() => {}));
+      }
+    }
+
+    function confirmDeleteWeek(weekId) {
+      const w = STATE.weeks.find(x => x.id === weekId);
+      if (!w) return;
+      openConfirmModal({
+        title: "تأكيد حذف الأسبوع",
+        message: `سيتم حذف (${w.title}) نهائياً مع جميع التقييمات المرتبطة به لكل الحلقات. لا يمكن التراجع عن هذا الإجراء.`,
+        confirmText: "حذف الأسبوع نهائياً",
+        danger: true,
+        onConfirm: () => {
+          deleteWeekFromStore(weekId);
+          STATE.openWeekId = null;
+          logAudit(`حذف أسبوع: ${w.title}`);
+          showToast("تم حذف الأسبوع", "warn");
+          render();
+        }
+      });
+    }
+
     function saveEvaluationToStore(key, evalObj) {
       STATE.evaluations[key] = evalObj;
       saveLocalCache();
@@ -2355,6 +2384,10 @@ ${link}`);
               <button onclick="toggleSingleWeek('${esc(w.id)}')"
                 class="px-4 py-3 rounded-xl text-sm font-bold transition self-start sm:self-auto shrink-0 ${w.isOpen ? 'bg-amber-100 text-amber-900 hover:bg-amber-200' : 'bg-brand-primary text-white hover:bg-brand-dark'}">
                 ${w.isOpen ? "إغلاق هذا الأسبوع" : "إعادة فتح هذا الأسبوع"}
+              </button>
+              <button onclick="confirmDeleteWeek('${esc(w.id)}')"
+                class="px-4 py-3 rounded-xl text-sm font-bold transition self-start sm:self-auto shrink-0 bg-red-700 hover:bg-red-800 text-white">
+                🗑 حذف الأسبوع
               </button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
