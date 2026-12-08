@@ -326,7 +326,7 @@ input[type=file],input[type=checkbox],input[type=radio]{min-height:0}
                   تصدير البيانات (data.json)
                 </button>
                 <div class="flex items-center gap-2">
-                  <input id="json-import-file" type="file" accept=".json,application/json" class="flex-1 min-w-0 text-xs file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-brand-light file:text-brand-dark file:font-bold">
+                  <input id="json-import-file" type="file" accept=".json,.zip,application/json,application/zip" class="flex-1 min-w-0 text-xs file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-brand-light file:text-brand-dark file:font-bold">
                   <button onclick="importJsonBackup()" class="px-4 py-2 rounded-xl bg-brand-dark text-white text-xs font-bold shrink-0">
                     استعادة
                   </button>
@@ -2855,7 +2855,7 @@ ${link}`);
                   تصدير البيانات (data.json)
                 </button>
                 <div class="flex items-center gap-2">
-                  <input id="json-import-file" type="file" accept=".json,application/json"
+                  <input id="json-import-file" type="file" accept=".json,.zip,application/json,application/zip"
                     class="flex-1 min-w-0 text-xs file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-brand-light file:text-brand-dark file:font-bold" />
                   <button onclick="importJsonBackup()" class="px-4 py-2 rounded-xl bg-brand-dark text-white text-xs font-bold shrink-0">
                     استعادة
@@ -2967,14 +2967,47 @@ ${link}`);
       render();
     }
 
+    // قراءة نص النسخة الاحتياطية من ملف JSON أو من ملف ZIP يحتوي data.json
+    async function readBackupText(file) {
+      const isZip = /\.zip$/i.test(file.name) || file.type.indexOf("zip") >= 0;
+      if (!isZip) return file.text();
+      const buf = new Uint8Array(await file.arrayBuffer());
+      const dv = new DataView(buf.buffer);
+      let eocd = -1;
+      for (let i = buf.length - 22; i >= 0; i--) { if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
+      if (eocd < 0) throw new Error("bad_zip");
+      const count = dv.getUint16(eocd + 10, true);
+      let off = dv.getUint32(eocd + 16, true);
+      for (let n = 0; n < count; n++) {
+        if (dv.getUint32(off, true) !== 0x02014b50) break;
+        const method = dv.getUint16(off + 10, true);
+        const csize = dv.getUint32(off + 20, true);
+        const nlen = dv.getUint16(off + 28, true);
+        const elen = dv.getUint16(off + 30, true);
+        const clen = dv.getUint16(off + 32, true);
+        const lho = dv.getUint32(off + 42, true);
+        const name = new TextDecoder().decode(buf.subarray(off + 46, off + 46 + nlen));
+        if (name.split("/").pop() === "data.json") {
+          const start = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true);
+          const raw = buf.subarray(start, start + csize);
+          if (method === 0) return new TextDecoder().decode(raw);
+          const ds = new DecompressionStream("deflate-raw");
+          const out = await new Response(new Blob([raw]).stream().pipeThrough(ds)).arrayBuffer();
+          return new TextDecoder().decode(out);
+        }
+        off += 46 + nlen + elen + clen;
+      }
+      throw new Error("no_data_json");
+    }
+
     function importJsonBackup() {
       const fileInput = document.getElementById("json-import-file");
       const file = fileInput && fileInput.files[0];
       if (!file) {
-        showToast("اختر ملف JSON أولاً", "warn");
+        showToast("اختر ملف النسخة الاحتياطية (ZIP أو JSON) أولاً", "warn");
         return;
       }
-      file.text().then(text => {
+      readBackupText(file).then(text => {
         const data = JSON.parse(text);
         if (!data || !data.config || !Array.isArray(data.halaqat)) {
           throw new Error("invalid_schema");
