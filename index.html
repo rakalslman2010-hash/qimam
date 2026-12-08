@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>قمم الحلقات | نظام إدارة وتقييم حلقات تحفيظ القرآن الكريم</title>
-  <meta name="theme-color" content="#153B2F" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="قمم الحلقات" />
-  <link id="dynamic-manifest" rel="manifest" />
+  <meta name="theme-color" content="#153B2F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="قمم الحلقات">
+  <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest">
 
   <!-- الخط العربي الاحترافي: IBM Plex Sans Arabic -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -160,17 +159,80 @@
       th { background-color: transparent !important; color: #153B2F !important; border-bottom: 1.5px solid #153B2F !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
+<style id="design-v2">
+/* ===== قمم الحلقات — تحسين التصميم v2 ===== */
+:root{--bg-main:#F4EFE3;--bg-card:#FCFAF4;--border-color:#DCD3BE;--ink:#123A2E;--hero:#123A2E;--gold:#A87A1E;--text-muted:#665F4F}
+.dark{--bg-main:#0E1412;--bg-card:#15201B;--border-color:#2A3A32;--ink:#9FD2B9;--hero:#0E2A21;--text-muted:#97AAA1}
+html{scroll-behavior:smooth}
+body{line-height:1.75;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
+::selection{background:var(--gold);color:#fff}
+
+/* الخطوط والعناوين */
+h2{font-size:1.7rem!important;line-height:1.4!important;color:var(--ink)!important}
+h3{font-family:var(--serif);font-weight:700;color:var(--ink)}
+.card-surface h3{font-size:1.2rem!important;line-height:1.5}
+.brand-name{font-size:1.75rem}
+p,li{line-height:1.8}
+
+/* الأسطح */
+.card-surface{border-radius:12px!important;padding-top:1.4rem;padding-bottom:1.4rem}
+.card-surface.border-2{border-width:1.5px!important}
+.app-header{background:color-mix(in srgb,var(--bg-card) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.nav-link{border-radius:0 8px 8px 0;transition:background .15s,color .15s}
+
+/* الأزرار */
+button.bg-brand-primary,button.bg-brand-dark{box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)!important;min-height:44px}
+button.bg-brand-primary:hover,button.bg-brand-dark:hover{filter:brightness(1.08)}
+button.border-brand-primary{min-height:44px}
+
+/* الحقول */
+input,select,textarea{min-height:44px;border-radius:10px!important}
+input[type=file],input[type=checkbox],input[type=radio]{min-height:0}
+@media(max-width:639px){input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{font-size:16px!important}}
+
+/* بوابة المعلم: إطار صفحة المصحف المزدوج (العنصر المميز) */
+.teacher-hero,.login-side{background-color:var(--hero);box-shadow:inset 0 0 0 7px var(--hero),inset 0 0 0 8px rgba(201,151,58,.6)!important;outline:1px solid rgba(201,151,58,.3);outline-offset:-14px}
+.teacher-hero{padding:2.25rem 2rem!important}
+.teacher-hero h2{color:#fff!important;font-size:2.1rem!important}
+
+/* خانات الدرجات */
+.score-input{width:100%!important;max-width:9rem;height:3.2rem;font-size:1.3rem!important;font-weight:700;border-width:1.5px!important;font-variant-numeric:tabular-nums}
+.score-input:focus{border-color:var(--gold)!important}
+
+/* جدول الإدخال: بطاقات متراصة على الجوال بدل التمرير الأفقي */
+@media(max-width:639px){
+  .tw-table.tw-table{min-width:0!important}
+  .tw-table thead{display:none}
+  .tw-table,.tw-table tbody{display:block}
+  .tw-table tr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.4rem .75rem;padding:1rem 0}
+  .tw-table td{padding:0!important;text-align:right!important}
+  .tw-table td:nth-child(2){grid-column:2;grid-row:1;text-align:left!important}
+  .tw-table td:nth-child(3){grid-column:1;grid-row:2}
+  .tw-table td:nth-child(4){grid-column:2;grid-row:2;text-align:left!important;font-size:1.05rem}
+  .tw-table td:nth-child(4)::before{content:"المتوسط";display:block;font-size:10px;font-weight:500;color:var(--text-muted)}
+}
+
+/* الشريط السفلي العائم */
+@media(max-width:1023px){
+  .tab-bar{left:10px!important;right:10px!important;bottom:max(8px,env(safe-area-inset-bottom))!important;padding:.35rem .4rem!important;border:1px solid var(--border-color);border-radius:16px;box-shadow:0 12px 30px -14px rgba(18,58,46,.45)!important}
+  .tab-btn{min-height:54px;border-radius:12px}
+  .tab-btn.active{background:rgba(168,122,30,.13)}
+  .tab-btn.active::before{top:0;left:32%;right:32%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-brand-primary selection:text-white">
 
   <!-- حاوية التطبيق الرئيسية -->
-  <div id="app" class="flex-1 flex flex-col min-w-0"></div>
+  <div id="app" class="flex-1 flex flex-col min-w-0"><main class="flex-1 flex items-center justify-center p-6"><div class="w-10 h-10 border-4 border-brand-primary border-t-transparent rounded-full animate-spin"></div></main></div>
 
   <!-- حاوية النوافذ المنبثقة (Modals) -->
   <div id="modal-root"></div>
 
   <!-- حاوية الإشعارات العائمة (Toasts) -->
-  <div id="toast-root" class="fixed bottom-20 lg:bottom-5 left-4 right-4 sm:right-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+  <div id="toast-root" class="fixed bottom-20 lg:bottom-5 left-4 right-4 sm:right-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none no-print"><div class="pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transition-all duration-300 transform bg-brand-dark text-white border-brand-medium"><span class="leading-snug">تم تسجيل الدخول بنجاح ✓</span><button onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100 text-xs shrink-0 p-1">✕</button></div></div>
 
   <script>
     /**
@@ -505,6 +567,7 @@
       fbUnsubs.push(fs.collection("weekly_evaluations").onSnapshot(qs => {
         const map = {};
         qs.docs.forEach(d => { map[d.id] = d.data(); });
+        mergeDirty(map);
         STATE.evaluations = map;
         saveLocalCache();
         render();
@@ -566,6 +629,7 @@
       fbUnsubs.push(fs.collection("weekly_evaluations").where("halaqaId", "==", tokenId).onSnapshot(qs => {
         const map = {};
         qs.docs.forEach(d => { map[d.id] = d.data(); });
+        mergeDirty(map);
         STATE.evaluations = map;
         render();
       }, () => {}));
@@ -1177,7 +1241,7 @@
           </div>
 
           <div class="overflow-x-auto">
-            <table class="w-full min-w-[460px] text-sm">
+            <table class="tw-table w-full min-w-[460px] text-sm">
               <thead>
                 <tr class="bg-brand-light dark:bg-emerald-950/60 text-brand-dark dark:text-emerald-200 text-xs">
                   <th class="p-3 text-right rounded-tr-xl">البند</th>
@@ -1198,10 +1262,10 @@
                         <span class="px-2.5 py-1 rounded-lg bg-brand-beige dark:bg-white/10 text-xs font-bold">${it.w}%</span>
                       </td>
                       <td class="p-3 text-center">
-                        <input type="number" inputmode="decimal" step="any" min="0" max="${maxAllowed}"
-                          value="${val}" placeholder="0"
-                          oninput="handleTeacherScoreInput('${esc(halaqa.id)}', '${esc(week.id)}', '${esc(it.id)}', this.value, ${halaqa.n})"
-                          class="w-28 sm:w-32 px-3 py-2 text-center font-bold rounded-xl border border-[#D9D0BC] dark:border-[#2A3A32] bg-white dark:bg-[#0F1512] focus:outline-none focus:ring-2 focus:ring-brand-primary" />
+                        <input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" id="sc-${esc(key)}-${esc(it.id)}"
+                          value="${val}" placeholder="0" aria-label="${esc(it.n)}"
+                          oninput="var v=normNum(this.value);if(v!==this.value)this.value=v;handleTeacherScoreInput('${esc(halaqa.id)}', '${esc(week.id)}', '${esc(it.id)}', this.value, ${halaqa.n})"
+                          class="score-input w-28 px-3 py-2 text-center font-bold rounded-xl border border-[#D9D0BC] dark:border-[#2A3A32] bg-white dark:bg-[#0F1512] focus:outline-none focus:ring-2 focus:ring-brand-primary" />
                       </td>
                       <td class="p-3 text-center font-bold text-brand-primary dark:text-emerald-400" id="avg-${esc(key)}-${esc(it.id)}">
                         ${avg}
@@ -1233,6 +1297,13 @@
     }
 
     let draftTimers = {};
+    const DIRTY = {};
+    function mergeDirty(map) { Object.keys(DIRTY).forEach(k => { if (STATE.evaluations[k]) map[k] = STATE.evaluations[k]; }); }
+    function normNum(v) {
+      v = String(v).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776)
+        .replace(/[٫،,]/g, ".").replace(/[^0-9.]/g, "");
+      const i = v.indexOf("."); return i < 0 ? v : v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, "");
+    }
     function handleTeacherScoreInput(halaqaId, weekId, itemId, rawVal, studentCount) {
       const key = `${halaqaId}_${weekId}`;
       const week = STATE.weeks.find(w => w.id === weekId);
@@ -1246,6 +1317,7 @@
         return;
       }
 
+      if (rawVal === ".") return;
       let num = parseFloat(rawVal);
       if (rawVal !== "" && (isNaN(num) || num < 0)) {
         showToast("لا يُسمح بالقيم السالبة أو غير المنطقية", "warn");
@@ -1280,10 +1352,12 @@
         STATE.evaluations[key].t[itemId] = num;
       }
       STATE.evaluations[key].updatedAt = new Date().toISOString();
+      const stamp = DIRTY[key] = Date.now();
 
       clearTimeout(draftTimers[key]);
       draftTimers[key] = setTimeout(() => {
         saveEvaluationToStore(key, STATE.evaluations[key]).then(() => {
+          if (DIRTY[key] === stamp) delete DIRTY[key];
           const el = document.getElementById(`save-ind-${key}`);
           if (el) el.textContent = "تم الحفظ التلقائي ✓";
         });
@@ -2887,7 +2961,25 @@ ${link}`);
         bodyView = renderAdminShell();
       }
 
+      const ae = document.activeElement, sy = window.scrollY;
+      let fk = null;
+      if (ae && app.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae.type !== "file") {
+        fk = { tag: ae.tagName, id: ae.id, idx: [].indexOf.call(app.querySelectorAll(ae.tagName), ae), val: ae.value, ss: null, se: null };
+        try { fk.ss = ae.selectionStart; fk.se = ae.selectionEnd; } catch (e) {}
+      }
+      const typed = {};
+      app.querySelectorAll("input[id],textarea[id]").forEach(el => { if (el.type !== "file" && el.value) typed[el.id] = el.value; });
       app.innerHTML = renderTopHeader() + bodyView;
+      Object.keys(typed).forEach(id => { const el = document.getElementById(id); if (el && el.type !== "file" && !el.value) el.value = typed[id]; });
+      if (fk) {
+        const el = (fk.id && document.getElementById(fk.id)) || app.querySelectorAll(fk.tag)[fk.idx];
+        if (el) {
+          el.focus({ preventScroll: true });
+          if (el.value !== fk.val) el.value = fk.val;
+          try { if (fk.ss != null) el.setSelectionRange(fk.ss, fk.se); } catch (e) {}
+        }
+      }
+      if (window.scrollY !== sy) window.scrollTo(0, sy);
     }
 
     // 23. تهيئة PWA ومراقبة حالة الشبكة
@@ -2927,5 +3019,5 @@ ${link}`);
     render();
     initPermanentFirebase();
   </script>
-</body>
-</html>
+
+<iframe ng-non-bindable="" frameborder="0" hspace="0" marginheight="0" marginwidth="0" scrolling="no" tabindex="-1" vspace="0" width="100%" aria-hidden="true" id="I0_1796733460794" name="I0_1796733460794" src="https://gmam-93aec.firebaseapp.com/__/auth/iframe?apiKey=AIzaSyBZtC-nugoqWPbZqiV1UpYAScuMDF4iRBU&amp;appName=%5BDEFAULT%5D&amp;v=10.12.2&amp;eid=p&amp;usegapi=1&amp;jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.ar.72AGBDZhTXc.O%2Fd%3D1%2Frs%3DAHpOoo-QDds4cTph4aXi5Lh_Q_KyuP2iMA%2Fm%3D__features__#id=I0_1796733460794&amp;_gfid=I0_1796733460794&amp;parent=https%3A%2F%2Fqimam-eight.vercel.app&amp;pfname=&amp;rpctoken=46002371" style="position: absolute; top: -100px; width: 1px; height: 1px;"></iframe></body></html>
